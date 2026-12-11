@@ -451,7 +451,11 @@ body.atable .inroom{display:inline-block!important}
 
  /* ฮีโร่: ชิปเดิมพันขึ้นไปอยู่เหนือไพ่ นาฬิกาใช้ของแถบล่างพอ */
  .p.hero .bet{top:-19px}
- .p.hero .clk{display:none}
+ .clk{width:36px;height:36px;top:-9px}
+ .clk b{font-size:14px}
+ .p.hero .clk{display:grid;width:46px;height:46px;
+  top:auto;bottom:2px;left:auto;right:calc(100% + 7px);transform:none}
+ .p.hero .clk b{font-size:18px}
  .p.hero .bdg{top:-19px;right:0}
 }
 
@@ -523,7 +527,12 @@ body.atable .inroom{display:inline-block!important}
  .s4{top:26%;right:8%;bottom:auto;left:auto;transform:none}
  .s5{bottom:20%;right:18%;top:auto;left:auto;transform:none}
 
- .p.hero .av,.p.hero .clk{display:none}
+ .p.hero .av{display:none}
+ .clk{width:32px;height:32px;top:-8px}
+ .clk b{font-size:13px}
+ .p.hero .clk{display:grid;width:40px;height:40px;
+  top:auto;bottom:0;left:auto;right:calc(100% + 6px);transform:none}
+ .p.hero .clk b{font-size:16px}
  .p.hero .pc{margin:0 0 -6px;gap:4px}
  .p.hero .pc .c{width:40px;border-radius:6px;box-shadow:0 6px 14px #000b,inset 0 0 0 2px #fff}
  .p.hero .pc .c i{font-size:11px;left:4px;top:3px}
@@ -640,6 +649,31 @@ body.atable .emoq{display:block}
  #rq button .v{font-size:14px}
  body.betopen .emoq,body.betopen #rq.on{display:none}
 }
+
+/* ==================================================================
+   V8 — นาฬิกาวงแหวน และหน้าจอตอนชนะ
+   ================================================================== */
+/* นาฬิกาเป็นวงแหวนนับถอยหลัง เลขอยู่กลาง วงลดลงตามเวลา */
+.clk{--p:100%;--rc:#51d58b;
+ width:38px;height:38px;border-radius:50%;padding:0;border:0;background:none;
+ display:grid;place-items:center;font-size:0;
+ filter:drop-shadow(0 3px 8px #000a)}
+.clk:before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:conic-gradient(var(--rc) var(--p),#ffffff1c 0)}
+.clk:after{content:"";position:absolute;inset:3px;border-radius:50%;
+ background:radial-gradient(circle at 50% 35%,#16232e,#0a131b)}
+.clk b{position:relative;z-index:1;font-size:15px;font-weight:900;color:#fff;
+ font-style:normal;letter-spacing:0}
+.clk.w{--rc:#e8615f}
+.clk.w b{color:#ffd4d4}
+
+/* ตอนจบมือ: ป้ายกลางโต๊ะเปลี่ยนเป็นชื่อไพ่ที่ชนะ และยอดที่ได้ */
+.mid .pot.won i{color:#f3cf7d;letter-spacing:2px}
+.mid .pot.won b{color:#ffe6a8;border-color:#f3cf7d;
+ background:linear-gradient(#3a2d08e8,#1d1604e8);box-shadow:0 0 18px #f3cf7d2e}
+/* ป้าย WINNER ใต้ชื่อผู้ชนะ */
+.hn{color:#9ff0c2}
+.hn b{display:block;color:#f3cf7d;font-size:8px;letter-spacing:2px;font-weight:900}
 </style>
 
 </head>
@@ -946,6 +980,17 @@ function render(){
  $("p2").textContent=F(h?(h.complete?0:h.pot):0);
  $("sr").textContent=h?(h.complete?"COMPLETE":h.street):"—";
 
+ /* จบมือแล้วป้ายกลางโต๊ะบอกว่าชนะด้วยไพ่อะไร และได้ไปเท่าไหร่ */
+ const potEl=document.querySelector(".mid .pot"),potI=potEl?potEl.querySelector("i"):null;
+ if(potEl&&potI){
+  if(h&&h.complete&&h.result&&win&&win.length){
+   const scw=h.result.scores?h.result.scores[String(win[0])]:null;
+   potI.textContent=scw?scw.name:(h.result.uncontested?"คนอื่นหมอบหมด":"ผู้ชนะ");
+   $("pt").textContent="+"+F(h.result.bySeat[String(win[0])]||0);
+   potEl.classList.add("won");
+  }else{potI.textContent="TOTAL POT";potEl.classList.remove("won");}
+ }
+
  /* ---- บอร์ด ---- */
  best=[];
  if(h&&h.complete&&h.result&&h.result.scores&&win&&win.length){
@@ -1006,11 +1051,11 @@ function render(){
   let clk="";
   if(h&&!h.complete&&h.actor_seat===seat&&h.act_deadline){
    const left=Math.max(0,Math.round((new Date(h.act_deadline)-Date.now())/1000));
-   clk=`<div class="clk ${left<=10?"w":""}">${left}s</div>`;
+   const tot=(room&&room.turn_seconds)||30;
+   clk=`<div class="clk ${left<=10?"w":""}" style="--p:${Math.min(100,left/tot*100)}%"><b>${left}</b></div>`;
   }
   const stt=pl?(pl.allin?"ALL-IN":pl.folded?"FOLD":""):row.sitting_out?"พักตา":"";
-  const netTxt=won&&h.result?`<div class="hn">+${F(h.result.bySeat[String(seat)])}</div>`:
-               (pl&&pl.status==="WINNER"?"":"");
+  const netTxt=won&&h.result?`<div class="hn"><b>WINNER</b>+${F(h.result.bySeat[String(seat)])}</div>`:"";
 
   html+=`<div class="${cls}" data-seat="${seat}">${pos}${dealer}${betv}${clk}
    <div class="av">${AV[seat%AV.length]}</div>
@@ -1240,7 +1285,12 @@ function paintClock(){
  }else sndTick=-1;
  /* วาดนาฬิกาเล็กที่ที่นั่งด้วย */
  const c=document.querySelector(".p.act .clk");
- if(c){c.textContent=Math.ceil(left)+"s";c.className="clk"+(warn?" w":"");}
+ if(c){
+  const bb=c.querySelector("b");
+  if(bb)bb.textContent=Math.ceil(left);else c.innerHTML="<b>"+Math.ceil(left)+"</b>";
+  c.className="clk"+(warn?" w":"");
+  c.style.setProperty("--p",Math.min(100,left/total*100)+"%");
+ }
 }
 
 /* ---------- ป๊อบอัพผู้ชนะ ---------- */
