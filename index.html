@@ -674,6 +674,8 @@ body.atable .emoq{display:block}
 /* ป้าย WINNER ใต้ชื่อผู้ชนะ */
 .hn{color:#9ff0c2}
 .hn b{display:block;color:#f3cf7d;font-size:8px;letter-spacing:2px;font-weight:900}
+/* นาฬิกาเดิมที่แถบล่างไม่ต้องแล้ว ใช้วงแหวนที่ตัวผู้เล่นแทน (เก็บ element ไว้ให้สคริปต์เดิมทำงานได้) */
+.tm{display:none!important}
 </style>
 
 </head>
@@ -1051,7 +1053,8 @@ function render(){
   let clk="";
   if(h&&!h.complete&&h.actor_seat===seat&&h.act_deadline){
    const left=Math.max(0,Math.round((new Date(h.act_deadline)-Date.now())/1000));
-   const tot=(room&&room.turn_seconds)||30;
+   const arow=seats.find(z=>z.seat===h.actor_seat);
+   const tot=arow&&arow.is_bot?3:((room&&room.turn_seconds)||30);
    clk=`<div class="clk ${left<=10?"w":""}" style="--p:${Math.min(100,left/tot*100)}%"><b>${left}</b></div>`;
   }
   const stt=pl?(pl.allin?"ALL-IN":pl.folded?"FOLD":""):row.sitting_out?"พักตา":"";
@@ -1215,10 +1218,12 @@ function renderActions(){
  /* จบมือหรือยังไม่เริ่ม -> โชว์ปุ่มเริ่มมือต่อไป แทนปุ่มเดิมพัน */
  const idle=!!room&&(!h||h.complete);
  const ready=seats.filter(s=>!s.sitting_out).length>=2;
- const canStart=idle&&ready&&mySeat!==null;
+ /* ระหว่างนับถอยหลังแจกมือใหม่ ไม่ต้องมีปุ่มอะไรมาบัง ปล่อยให้ดูผลบนโต๊ะ */
+ const pending=nextInMs!==null&&nextInMs>0;
+ const canStart=idle&&ready&&mySeat!==null&&!pending;
  NX.style.display=canStart?"":"none";
  NX.disabled=busyAct;
- [F_,K,Rb,BT].forEach(b=>b.style.display=canStart?"none":"");
+ [F_,K,Rb,BT].forEach(b=>b.style.display=idle?"none":"");
 
  [F_,K,Rb,BT].forEach(b=>b.disabled=!turn||busyAct);
  sl.disabled=am.disabled=!turn||busyAct;
@@ -1273,7 +1278,8 @@ function paintClock(){
  if(!h||h.complete||h.actor_seat===null||h.actor_seat===undefined||!h.act_deadline){
   el.className="tm";el.innerHTML="&#9201; --<u></u>";return;
  }
- const total=(room&&room.turn_seconds)||30;
+ const arow=seats.find(z=>z.seat===h.actor_seat);
+ const total=arow&&arow.is_bot?3:((room&&room.turn_seconds)||30);
  const left=Math.max(0,(new Date(h.act_deadline)-Date.now())/1000);
  const warn=left<=10;
  el.className="tm"+(warn?" w":"");
@@ -1294,7 +1300,13 @@ function paintClock(){
 }
 
 /* ---------- ป๊อบอัพผู้ชนะ ---------- */
+/* จบมือแล้วอ่านผลจากบนโต๊ะได้เลย (ชื่อไพ่กลางโต๊ะ + ป้าย WINNER + ชิปวิ่งเข้าผู้ชนะ)
+   จึงไม่ต้องมีป๊อปอัพมาบังโต๊ะอีก */
 function renderWinPopup(){
+ const el=$("wpop");
+ if(el)el.classList.add("hide");
+}
+function renderWinPopupOld(){
  const h=hand,el=$("wpop");
  const win=winnersOf(h);
  if(!h||!h.complete||!win||!win.length){el.classList.add("hide");return;}
@@ -1334,7 +1346,8 @@ function renderWinPopup(){
  $("wpX").onclick=()=>el.classList.add("hide");
  paintPopupCountdown();
 }
-function paintPopupCountdown(){
+function paintPopupCountdown(){return;}
+function paintPopupCountdownOld(){
  const n=$("wpN");if(!n)return;
  n.textContent=nextInMs!==null&&nextInMs>0?`มือต่อไปใน ${Math.ceil(nextInMs/1000)} วินาที`:"";
 }
@@ -1502,13 +1515,19 @@ $("bInv").onclick=async()=>{
    3 ปุ่มลงเงินด่วนด้านขวา
    4 อีโมจิตอบโต้ ส่งผ่านช่อง realtime เดิม ไม่แตะฐานข้อมูลและไม่แตะตรรกะเกม
    ===================================================================== */
-let tapEl=null,tapAt=0;
+let tapKey=null,tapAt=0;
+function tapIdOf(b){
+ if(b.id)return b.id;
+ if(b.dataset&&b.dataset.p)return (b.closest("#rq")?"rq:":"pre:")+b.dataset.p;
+ if(b.classList&&b.classList.contains("p"))return "seat:"+(b.dataset.seat||"");
+ return b.className||"x";
+}
 document.addEventListener("click",e=>{
  const b=e.target.closest("button,.p.empty");
  if(!b)return;
- const now=Date.now();
- if(b===tapEl&&now-tapAt<350){e.stopImmediatePropagation();e.preventDefault();return;}
- tapEl=b;tapAt=now;
+ const k=tapIdOf(b),now=Date.now();
+ if(k===tapKey&&now-tapAt<350){e.stopImmediatePropagation();e.preventDefault();return;}
+ tapKey=k;tapAt=now;
 },true);
 
 /* แตะที่นั่งว่าง */
@@ -1518,13 +1537,14 @@ $("ps").addEventListener("click",e=>{
  else $("bInv").click();
 });
 
-/* ปุ่มลงเงินด่วน: ตั้งจำนวนอย่างเดียว ยังไม่ส่งคำสั่ง */
+/* ปุ่มลงเงินด่วน: กดทีเดียวลงเงินทันที (ตัวกันกดซ้ำ 350ms ยังทำงานอยู่) */
 $("rq").addEventListener("click",e=>{
  const b=e.target.closest("button");
- if(!b||!legal)return;
+ if(!b||!legal||busyAct)return;
  const v=presetVal(b.dataset.p);
  $("am").value=v;$("sl").value=v;
- renderActions();
+ if(legal.canBet)act("BET",v);
+ else if(legal.canRaise)act("RAISE",v);
 });
 
 /* อีโมจิ */
@@ -1568,8 +1588,10 @@ document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{
  const v=presetVal(b.dataset.p);
  $("am").value=v;$("sl").value=v;
 });
+let actLock=0;
 async function act(type,amount){
- if(busyAct)return;
+ if(busyAct||Date.now()<actLock)return;
+ actLock=Date.now()+700;
  busyAct=true;renderActions();
  try{applyState(await call("act",{room_id:room.id,action:type,amount}));}
  catch(e){log("ส่งคำสั่งไม่สำเร็จ: "+esc(e.message),"e");scheduleSync(50);}
