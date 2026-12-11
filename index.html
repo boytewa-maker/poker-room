@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111c27">
+<title>POKER ROOM — Online</title>
+<style>
+:root{--gold:#d5b77a;--line:#ffffff22}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);color:#f4f5f4;
+ font-family:Inter,"Noto Sans Thai",system-ui,sans-serif;overflow-x:hidden}
+.app{max-width:1500px;margin:auto;padding:10px}
+.top{height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 10px;
+ background:#0d151dcc;border:1px solid var(--line);border-radius:8px;margin-bottom:9px}
+.brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:#8fc3d6}
+.top .r{display:flex;gap:6px;align-items:center}
+.top button,.top .code{background:#1c2a34;border:1px solid var(--line);color:#eef4f5;padding:7px 10px;border-radius:6px;font-size:11px}
+.ws{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:9px}
+.scene{position:relative;min-height:700px;overflow:hidden;border-radius:12px;
+ background:radial-gradient(ellipse at 50% 28%,#65736f,#39494a 42%,#202b32 75%,#11191f 100%);
+ border:1px solid var(--line);box-shadow:inset 0 0 100px #0008}
+.wall{position:absolute;inset:0 0 46%;background:linear-gradient(90deg,#26353a,#65716b 48%,#27363a);opacity:.95}
+.wall:after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;
+ background:linear-gradient(90deg,transparent,#e2d29a,transparent);box-shadow:0 0 20px #f5d99b}
+.lamp{position:absolute;top:3%;left:50%;transform:translateX(-50%);width:150px;height:70px;
+ border:3px solid #c6a45f;border-top:0;border-radius:0 0 50% 50%;filter:drop-shadow(0 0 12px #e9c77a)}
+.lamp:after{content:"";position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);width:60px;height:14px;
+ border-radius:50%;background:#f7d994;box-shadow:0 0 20px 9px #dcb76888}
+.art{position:absolute;top:9%;width:11%;height:19%;border:3px double #b99555;
+ background:linear-gradient(145deg,#111a18,#3a3427 50%,#111715);box-shadow:inset 0 0 0 5px #080e0d,0 0 18px #0009;
+ display:grid;place-items:center;color:#d8bd7e;font-size:clamp(22px,3vw,40px);text-shadow:0 0 15px #d4b46c}
+.art.l{left:3%}.art.r{right:3%}
+.felt{position:absolute;left:6%;right:6%;top:30%;height:48%;border-radius:50%;
+ transform:perspective(950px) rotateX(17deg);border:2px solid #d5c29a;
+ background:linear-gradient(180deg,#d8c18e 0 5%,#55442d 5.5% 9%,#174638 10% 100%);
+ box-shadow:0 18px 20px #0009,inset 0 3px 5px #fff8,inset 0 -18px 30px #071d17}
+.felt:before{content:"";position:absolute;inset:5% 4%;border-radius:50%;border:2px solid #c7b47d99}
+.felt:after{content:"POKER ROOM";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+ font-size:clamp(16px,2.6vw,30px);font-weight:900;letter-spacing:5px;color:#d4e2e6;opacity:.13;white-space:nowrap}
+.mid{position:absolute;z-index:3;top:45%;left:50%;transform:translate(-50%,-50%);text-align:center;width:56%}
+.pot{display:inline-block;padding:6px 14px;background:#101c26c9;border:1px solid var(--line);
+ border-radius:20px;color:#f1d28d;font-size:12px;font-weight:700}
+.board{display:flex;justify-content:center;gap:5px;margin-top:11px}
+.note{font-size:11px;margin-top:9px;color:#edf0e9;text-shadow:0 2px 4px #000}
+.c{width:clamp(30px,4vw,48px);aspect-ratio:.7;position:relative;border-radius:5px;font-weight:900;
+ background:linear-gradient(145deg,#fff,#f8f8f4 58%,#e4e7e4);color:#151b20;border:1px solid #d4d8d6;
+ box-shadow:0 4px 8px #0008,inset 0 0 0 2px #fff}
+.c.red{color:#d52d35}
+.c i{position:absolute;left:4px;top:3px;font-style:normal;font-size:clamp(9px,1.1vw,13px);line-height:1}
+.c b{position:absolute;inset:9px 3px 3px;display:grid;place-items:center;font-size:clamp(20px,2.8vw,32px)}
+.c.back{border:2px solid #e6edf3;color:#eaf3ff;
+ background:repeating-linear-gradient(45deg,#09234e 0 3px,#17477b 3px 6px,#0d2f60 6px 9px);
+ box-shadow:0 4px 8px #0009,inset 0 0 0 2px #8fb9df}
+.c.back:after{content:"PR";position:absolute;inset:0;display:grid;place-items:center;font-size:10px;text-shadow:0 1px 3px #001}
+.c.best{box-shadow:0 0 0 2px #f3cf7d,0 0 14px #f3cf7daa,0 4px 8px #0008;z-index:2}
+.c.dim{opacity:.45;filter:grayscale(.5)}
+.deal{animation:dz .32s cubic-bezier(.2,.9,.3,1.3) both}
+@keyframes dz{from{opacity:0;transform:translateY(-100px) scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
+.flip{animation:fz .4s ease both}
+@keyframes fz{0%{transform:rotateY(90deg) scale(.9);opacity:.2}60%{transform:rotateY(-10deg) scale(1.04)}100%{transform:none;opacity:1}}
+.p{position:absolute;z-index:6;width:150px;min-height:100px;display:flex;flex-direction:column;align-items:center;
+ filter:drop-shadow(0 6px 5px #0007);transition:.18s}
+.p .av{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:27px;
+ background:radial-gradient(circle at 35% 30%,#44596a,#1b2730);border:2px solid #ffffff22}
+.pc{display:flex;gap:3px;margin:-8px 0 -3px;z-index:2}
+.pc .c{width:27px;border-radius:3px}.pc .c i{font-size:8px;left:3px;top:2px}.pc .c b{font-size:17px;inset:7px 2px 2px}
+.p.hero .pc .c{width:40px}.p.hero .pc .c i{font-size:12px}.p.hero .pc .c b{font-size:26px;inset:11px 2px 2px}
+.np{margin-top:-2px;min-width:124px;text-align:center;border-radius:5px;padding:5px 8px;
+ background:linear-gradient(180deg,#17212aee,#0b1118f2);border:1px solid #ffffff35;box-shadow:0 4px 9px #0007}
+.nm{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st{font-size:14px;font-weight:900;margin-top:2px}
+.sl{font-size:9px;color:#b8c5c9;margin-top:2px}
+.sl:empty{display:none}
+.hn{font-size:9px;color:#8fe0b4;font-weight:700;margin-top:2px}
+.p.me .np{border-color:var(--gold);box-shadow:0 0 0 2px #d5b77a33,0 4px 9px #0007}
+.p.act .np{border-color:#51d58b;box-shadow:0 0 0 2px #51d58b33;animation:ag 1.6s ease-in-out infinite}
+@keyframes ag{50%{box-shadow:0 0 0 3px #51d58b44,0 4px 9px #0007}}
+.p.fold{filter:grayscale(.85) brightness(.55)}
+.p.win .np{border-color:#f3cf7d;box-shadow:0 0 0 3px #f3cf7d55,0 0 26px #f3cf7d88}
+.p.empty .av{border:1px dashed #e3e1d5aa;background:#172b35aa;font-size:24px;cursor:pointer}
+.p.empty .np{background:#17232ac9;border-style:dashed}
+.bdg{position:absolute;top:-6px;right:6px;background:#0e1a22;border:1px solid var(--gold);color:var(--gold);
+ border-radius:3px;padding:2px 5px;font-size:8px;font-weight:900;z-index:4}
+.btn-d{position:absolute;top:46%;right:-4px;width:22px;height:22px;border-radius:50%;z-index:7;
+ background:radial-gradient(circle at 35% 30%,#fff,#d9d2bd 60%,#9c9276);color:#1b2a33;
+ font-size:10px;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 6px #000a}
+/* ---------- ชิปเคลื่อนไหว ---------- */
+#fx{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
+.chip{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;
+ will-change:transform,opacity;
+ background:repeating-conic-gradient(var(--cd) 0 18deg,var(--cl) 18deg 36deg);
+ box-shadow:0 2px 5px #000a,inset 0 0 0 3px var(--cl),inset 0 0 0 4px #0000004d}
+.chip.c0{--cd:#8c959b;--cl:#e8eef1}
+.chip.c1{--cd:#1f6f3f;--cl:#49c77f}
+.chip.c5{--cd:#1d4e86;--cl:#4f9ae8}
+.chip.k1{--cd:#7a1f1f;--cl:#e05a5a}
+.chip.k5{--cd:#6b5410;--cl:#f0cf7c}
+.fxtx{position:absolute;left:0;top:0;font-size:13px;font-weight:900;color:#f3cf7d;
+ text-shadow:0 2px 6px #000,0 0 12px #f3cf7d55;white-space:nowrap;will-change:transform,opacity}
+@media(max-width:650px){.chip{width:13px;height:13px;box-shadow:0 1px 3px #000a,inset 0 0 0 2px var(--cl)}
+ .fxtx{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.chip,.fxtx{transition-duration:1ms!important}}
+.bet{position:absolute;z-index:7;background:#0d1a22e8;border:1px solid #d5b77a88;color:#f2d79b;
+ font-size:10px;font-weight:900;padding:3px 8px;border-radius:12px;white-space:nowrap}
+.s0 .bet,.s1 .bet,.s5 .bet{top:-13px;left:50%;transform:translateX(-50%)}
+.s2 .bet,.s3 .bet,.s4 .bet{bottom:-14px;left:50%;transform:translateX(-50%)}
+.clk{position:absolute;top:-6px;left:50%;transform:translateX(-50%);z-index:5;background:#0d1a22ee;
+ border:1px solid #51d58b;color:#9ff0c2;font-size:9px;font-weight:900;padding:2px 7px;border-radius:10px}
+.clk.w{border-color:#e06161;color:#ffc9c9;animation:tw .9s ease-in-out infinite}
+@keyframes tw{50%{opacity:.5}}
+.s0{bottom:9%;left:50%;transform:translateX(-50%)}.s1{bottom:15%;left:7%}.s2{top:27%;left:1%}
+.s3{top:11%;left:50%;transform:translateX(-50%)}.s4{top:27%;right:1%}.s5{bottom:15%;right:7%}
+.bar{position:absolute;z-index:9;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:7px}
+.tm{background:#173e55;border:1px solid var(--line);padding:10px;border-radius:7px;font-size:12px;
+ white-space:nowrap;min-width:72px;text-align:center;position:relative;overflow:hidden}
+.tm.w{background:#5c1f23;border-color:#e0616188;color:#ffd9d9;animation:tw 1s ease-in-out infinite}
+.tm u{position:absolute;left:0;bottom:0;height:3px;background:#51d58b;transition:width 1s linear}
+.tm.w u{background:#e06161}
+.a{flex:1;min-height:50px;border:0;border-radius:7px;color:#fff;font-weight:900;font-size:14px;box-shadow:0 4px 0 #0005}
+.a.f{background:linear-gradient(#d94b4b,#8d2026)}.a.k{background:linear-gradient(#347f9f,#1c4c67)}
+.a.r{background:linear-gradient(#d7b66e,#9c7637);color:#1c2428}
+.a.n{background:linear-gradient(#5bbd83,#24794c);flex:2}
+.a:disabled{opacity:.35}
+.bx{grid-column:1/-1;background:#131f28;border:1px solid var(--line);border-radius:9px;padding:10px;
+ display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
+.bx label{font-size:10px;color:#bdc9cc}
+.bx input[type=range]{flex:1;min-width:70px;accent-color:#d4b56d}
+.bx input[type=number]{width:90px;background:#091219;color:#fff;border:1px solid var(--line);padding:8px;border-radius:5px}
+.pre{display:flex;gap:5px;flex-wrap:wrap}
+.pre button{background:#1d2c36;border:1px solid var(--line);color:#dfe8ea;border-radius:5px;padding:7px 9px;font-size:10px;font-weight:700}
+.pre button:disabled{opacity:.35}
+.info{font-size:10px;color:#9fb0b6;width:100%}
+.side{background:linear-gradient(160deg,#202d35,#111a22);border:1px solid var(--line);border-radius:10px;padding:12px}
+.side h3{font-size:11px;letter-spacing:1px;margin:0 0 9px}
+.rw{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid #ffffff12;font-size:11px;color:#b6c1c6}
+.rw b{color:#f1f4f1}
+.log{margin-top:10px;max-height:240px;overflow:auto;font-size:10px;line-height:1.75;color:#b6c1c6}
+.log b{color:#f0d18b}.log .g{color:#9ff0c2}.log .e{color:#ff9f9f}
+.ban{position:absolute;z-index:12;left:50%;top:2%;transform:translateX(-50%);background:#0d1a22f2;
+ border:1px solid var(--gold);border-radius:10px;padding:11px 18px;text-align:center;
+ box-shadow:0 14px 40px #000b;max-width:min(460px,86%)}
+.ban b{color:#f3cf7d;font-size:14px;letter-spacing:1px}
+.ban div{font-size:11px;color:#cdd8da;margin-top:3px;line-height:1.5}
+.ban.hide{display:none}
+.badge{position:absolute;z-index:10;top:9px;left:11px;background:#0d1a22d9;border:1px solid #51d58b55;
+ color:#9ff0c2;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:14px}
+.hcount{position:absolute;z-index:10;top:9px;right:11px;background:#0d1a22d9;border:1px solid var(--line);
+ color:#cfe0e4;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:14px}
+.lob{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:14px;
+ background:radial-gradient(ellipse at 50% 0,#3a4d55,#0d141a 70%);overflow:auto}
+.lob.hide{display:none}
+.lc{width:min(700px,100%);background:linear-gradient(160deg,#1d2a33,#0f171e);border:1px solid var(--line);
+ border-radius:14px;box-shadow:0 30px 80px #000c;padding:20px;margin:auto}
+.lc h1{margin:0;font-size:19px;letter-spacing:2px}.lc h1 span{color:#8fc3d6}
+.lc p{margin:5px 0 14px;font-size:11px;color:#9fb0b6}
+.lc .f{display:flex;flex-direction:column;gap:4px}
+.lc label{font-size:10px;color:#8b9a9e;letter-spacing:1px}
+.lc select{background:#0d151c;border:1px solid var(--line);color:#fff;border-radius:6px;
+ padding:10px;font-size:12px;min-height:42px}
+.lc input{background:#0d151c;border:1px solid var(--line);color:#fff;border-radius:6px;padding:10px;font-size:12px}
+.lc .row{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
+.lc button{border:0;border-radius:8px;padding:11px 18px;font-weight:800;font-size:12px}
+.lc .pri{background:linear-gradient(#d7b66e,#9c7637);color:#1c2428}
+.lc .sec{background:#26343b;border:1px solid var(--line);color:#e4e9e7}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.ls div{background:#111b23;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px}
+.ls div.t{border-color:#d5b77a66}
+.warn{margin-top:12px;background:#1a2029;border-left:3px solid var(--gold);border-radius:6px;
+ padding:9px 12px;font-size:10px;color:#c9b894;line-height:1.7}
+.stx{display:inline-block;font-size:10px;padding:4px 9px;border-radius:12px;border:1px solid var(--line);
+ background:#0d151c;margin-right:6px}
+.stx.ok{border-color:#51d58b66;color:#9ff0c2}.stx.bad{border-color:#e0616166;color:#ffc9c9}
+@media(max-width:1050px){.ws{grid-template-columns:1fr}}
+@media(max-width:650px){
+ .top{height:auto;min-height:40px;padding:4px 6px;gap:5px;flex-wrap:nowrap}
+ .brand{font-size:11px;letter-spacing:1px;white-space:nowrap}
+ .top .r{gap:4px;flex-shrink:0}
+ .top .code{font-size:9px;padding:5px 6px;white-space:nowrap}
+ .top button{padding:6px 8px;line-height:1}
+ #bHist{font-size:0}#bHist:after{content:"\23F1";font-size:14px}
+ #bInv{font-size:0}#bInv:after{content:"\1F517";font-size:13px}
+ #bLob{font-size:0}#bLob:after{content:"\2630";font-size:14px}
+}
+@media(max-width:650px){
+ .app{padding:6px}.scene{height:calc(100svh - 190px);min-height:470px;max-height:700px}
+ .wall{inset:0 0 50%}.felt{left:1%;right:1%;top:29%;height:41%}
+ .mid{top:44%;width:76%}.c{width:clamp(26px,8vw,36px)}
+ .p{width:clamp(94px,28vw,118px);min-height:72px}.p .av{width:48px;height:48px;font-size:20px}
+ .pc .c{width:22px}.pc .c i{font-size:7px}.pc .c b{font-size:14px}
+ .p.hero .pc .c{width:32px}.p.hero .pc .c b{font-size:21px}
+ .np{min-width:86px;padding:4px 5px}.nm{font-size:9px}.st{font-size:11px}.sl{font-size:8px}
+ .s0{bottom:11%}.s1{bottom:25%;left:0}.s2{top:18%;left:0}.s3{top:2%}.s4{top:18%;right:0}.s5{bottom:25%;right:0}
+ .bar{left:5px;right:5px;bottom:5px;gap:4px}.a{min-height:44px;font-size:12px}.tm{padding:9px 5px;font-size:10px;min-width:58px}
+ .bx input[type=number]{width:70px}
+}
+@media(prefers-reduced-motion:reduce){.deal,.flip,.p.act .np,.clk.w,.tm.w{animation:none!important}}
+/* ---------- v2: จบตา ผู้ไม่ชนะเป็นเงาเทา ---------- */
+.p.lose{filter:grayscale(1) brightness(.42) contrast(.95) drop-shadow(0 6px 5px #0007)}
+.p.lose .np{border-color:#ffffff1a;background:linear-gradient(180deg,#141a1eee,#0a0e12f2)}
+.p.lose .pc .c{filter:grayscale(1) brightness(.8)}
+.p.lose .bdg{border-color:#ffffff22;color:#9aa4a8}
+.p.win{filter:drop-shadow(0 0 18px #f3cf7d55) drop-shadow(0 6px 5px #0007);z-index:8}
+.p.win .av{border-color:#f3cf7d;box-shadow:0 0 18px #f3cf7d66}
+/* ---------- v2: ป๊อบอัพผู้ชนะ ---------- */
+.wpop{position:absolute;z-index:20;left:50%;top:2.5%;transform:translateX(-50%);
+ width:min(460px,92%);background:linear-gradient(165deg,#1d2a33f7,#0b1218fa);
+ border:1px solid var(--gold);border-radius:16px;padding:12px 16px;text-align:center;
+ box-shadow:0 26px 70px #000c,0 0 0 1px #f3cf7d22 inset;animation:wp .42s cubic-bezier(.2,.9,.3,1.25) both}
+@keyframes wp{from{opacity:0;transform:translateX(-50%) translateY(-26px) scale(.9)}
+ to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+.wpop.hide{display:none}
+.wpop .ttl{font-size:10px;letter-spacing:3px;color:#8fc3d6;font-weight:800}
+.wpop .who{display:flex;align-items:center;justify-content:center;gap:10px;margin:7px 0 4px}
+.wpop .who .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:24px;
+ background:radial-gradient(circle at 35% 30%,#44596a,#1b2730);border:2px solid var(--gold)}
+.wpop .who .n{font-size:17px;font-weight:900;color:#f6f8f6;text-align:left}
+.wpop .who .n small{display:block;font-size:10px;font-weight:700;color:#9ff0c2;letter-spacing:1px}
+.wpop .amt{font-size:24px;font-weight:900;color:#f3cf7d;letter-spacing:1px;margin:1px 0 3px}
+.wpop .hd{font-size:12px;color:#cdd8da;margin-bottom:7px}
+.wpop .cs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
+.wpop .cs .c{width:32px}
+.wpop .cs .c i{font-size:9px}.wpop .cs .c b{font-size:21px;inset:10px 2px 2px}
+.wpop .more{font-size:10px;color:#9fb0b6;margin-bottom:9px;line-height:1.6}
+.wpop .x{border:0;border-radius:8px;padding:7px 15px;font-weight:800;font-size:11px;
+ background:#26343b;border:1px solid var(--line);color:#e4e9e7}
+.wpop .nx{font-size:10px;color:#8fc3d6;margin-top:6px;letter-spacing:1px}
+
+/* ---------- v2: ประวัติแฮนด์ ---------- */
+.hov{position:fixed;inset:0;z-index:40;background:#070b0ee8;display:flex;padding:14px;overflow:auto}
+.hov.hide{display:none}
+.hc2{width:min(760px,100%);margin:auto;background:linear-gradient(165deg,#1b2730,#0e151b);
+ border:1px solid var(--line);border-radius:14px;box-shadow:0 30px 80px #000c;padding:16px}
+.hc2 .hh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.hc2 h2{margin:0;font-size:14px;letter-spacing:2px}
+.hc2 .cl{border:0;border-radius:7px;padding:8px 14px;background:#26343b;border:1px solid var(--line);
+ color:#e4e9e7;font-weight:800;font-size:11px}
+.hi{background:#101a21;border:1px solid var(--line);border-radius:10px;padding:11px;margin-bottom:9px}
+.hi .r1{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.hi .no{font-size:11px;font-weight:900;letter-spacing:1px;color:#f3cf7d}
+.hi .wnr{font-size:11px;color:#9ff0c2;font-weight:800}
+.hi .bo{display:flex;gap:4px;margin-bottom:9px;flex-wrap:wrap}
+.hi .bo .c{width:30px}.hi .bo .c i{font-size:8px}.hi .bo .c b{font-size:18px;inset:9px 2px 2px}
+.hi .sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
+.hi .sr{display:flex;align-items:center;gap:6px;background:#0b1319;border:1px solid #ffffff12;
+ border-radius:7px;padding:6px 8px;font-size:10px}
+.hi .sr.w{border-color:#f3cf7d66;background:#171a14}
+.hi .sr.l{opacity:.5;filter:grayscale(1)}
+.hi .sr .nmx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.hi .sr .net{font-weight:900}
+.hi .sr .net.up{color:#9ff0c2}.hi .sr .net.dn{color:#ff9f9f}
+.hi .sr .mc{display:flex;gap:2px}
+.hi .sr .mc .c{width:19px;border-radius:3px}
+.hi .sr .mc .c i{font-size:6px;left:2px;top:1px}.hi .sr .mc .c b{font-size:12px;inset:6px 1px 1px}
+.hi .acts{margin-top:8px;font-size:10px;color:#93a3a9;line-height:1.7}
+.hi .acts b{color:#cfe0e4}
+.hempty{text-align:center;font-size:11px;color:#9fb0b6;padding:22px}
+.top button.hbtn{border-color:#d5b77a66;color:#f1d28d}
+.ownly{display:none!important}
+body.owner .ownly{display:flex!important}
+body.owner .ownly.inroom{display:none!important}
+body.owner.atable .ownly.inroom{display:inline-block!important}
+body.owner .ownly.blk{display:block!important}
+.obadge{display:none;font-size:9px;font-weight:800;letter-spacing:1px;color:#1c2428;
+ background:linear-gradient(#d7b66e,#9c7637);border-radius:12px;padding:2px 8px;margin-left:7px}
+body.owner .obadge{display:inline-block}
+body.owner #ownerLine{display:none}
+.inroom{display:none!important}
+body.atable .inroom{display:inline-block!important}
+.claim{margin-top:12px;background:#121a22;border:1px dashed #ffffff22;border-radius:8px;padding:10px 12px}
+.claim.hide{display:none}
+.lk{color:#8fc3d6;text-decoration:underline;cursor:pointer}
+.codebox{margin-top:14px;background:linear-gradient(135deg,#1f2a22,#141c20);border:1px solid #d5b77a66;
+ border-radius:10px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.codebox.hide{display:none}
+.codebox .cc{font-size:24px;font-weight:900;letter-spacing:3px;color:#f3cf7d}
+.codebox .tx{flex:1;min-width:150px;font-size:10px;color:#9fb0b6;line-height:1.6}
+.codebox button{border:0;border-radius:7px;padding:9px 14px;font-weight:800;font-size:11px;
+ background:#26343b;border:1px solid var(--line);color:#e4e9e7}
+@media(max-width:650px){
+ .wpop{width:95%;padding:9px 11px;top:1.5%}.wpop .amt{font-size:19px}.wpop .cs .c{width:25px}
+ .wpop .who .av{width:38px;height:38px;font-size:19px}.wpop .who .n{font-size:14px}
+ .wpop .hd{font-size:11px;margin-bottom:5px}.wpop .cs{margin-bottom:6px}
+ .hi .sq{grid-template-columns:1fr}
+}
+/* ==================================================================
+   V6 — PREMIUM VERTICAL MOBILE TABLE
+   เปลี่ยนเฉพาะหน้าตาและการจัดวาง ไม่แตะตรรกะเกม
+   คลาสและ id ที่สคริปต์ใช้ยังอยู่ครบ: .mid .pot / .p[data-seat] / .av / .clk / .pre button
+   ================================================================== */
+
+/* ป้าย TOTAL POT ใช้ร่วมกันทั้งจอใหญ่จอเล็ก */
+.pot i{font-style:normal;margin-right:7px;opacity:.75;letter-spacing:1.5px;font-size:10px}
+.pre button i{display:block;font-style:normal;font-size:9px;color:#f3cf7d;margin-top:2px;letter-spacing:.5px}
+.a.bt{display:none;flex:0 0 46px;background:linear-gradient(#2b3d4a,#17242e);border:1px solid #ffffff22;font-size:16px}
+.bxg{display:none}
+
+@media (max-width:760px) and (orientation:portrait){
+
+ /* ---------- 1. โครงหน้า เต็มจอ ไม่มีเลื่อน ---------- */
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+ body{background:#04070d}
+ .app{height:100vh;height:100svh;max-width:none;padding:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);
+  padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+ .ws{display:block;flex:1;min-height:0}
+ .ws>section{position:relative;height:100%;display:block}
+ .side{display:none}
+
+ /* ---------- แถบบน ลอยบนฉาก ---------- */
+ .top{height:40px;min-height:0;margin:5px 9px 3px;padding:0;background:transparent;border:0;flex:0 0 auto}
+ .brand{font-size:11px;letter-spacing:1px}
+ .top .r{gap:5px}
+ .top .code{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;font-size:9px;padding:6px 10px}
+ .top button{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;
+  width:34px;height:34px;padding:0;display:grid;place-items:center}
+ #bSnd{font-size:14px}
+
+ /* ---------- 2. ฉากคาสิโน ---------- */
+ .scene{height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;
+  background:
+   radial-gradient(ellipse 120% 55% at 50% 4%,#1d4785 0%,#0d1e39 38%,#070e1b 70%,#03060c 100%)}
+ .wall{inset:0 0 60%;opacity:1;
+  background:
+   radial-gradient(ellipse 80% 70% at 50% 0,#3a7fd055,transparent 65%),
+   repeating-linear-gradient(74deg,transparent 0 17px,#6cb4ff12 17px 18px),
+   repeating-linear-gradient(-74deg,transparent 0 21px,#6cb4ff0e 21px 22px)}
+ .wall:after{display:none}
+ .lamp,.art{display:none}
+ .badge,.hcount{top:7px;font-size:8px;letter-spacing:1px;padding:3px 8px;background:#0b1422cc}
+ .badge{left:50%;transform:translateX(-50%);top:calc(100% - 0px);display:none}
+ .hcount{right:50%;transform:translateX(50%);top:2px;display:none}
+
+ /* ---------- 3. โต๊ะวงรีแนวตั้ง ---------- */
+ .felt{left:5%;right:5%;top:7%;height:57%;transform:none;border:0;
+  border-radius:48% / 33%;
+  background:
+   radial-gradient(ellipse 85% 70% at 50% 38%,#1d8468 0%,#13705a 42%,#0b5044 78%,#083f36 100%);
+  box-shadow:
+   0 0 0 8px #0e1d33,
+   0 0 0 10px #3179c9,
+   0 0 0 12px #0a1527,
+   0 0 40px 14px #3179c92e,
+   inset 0 12px 30px #00000055,
+   inset 0 -22px 44px #05231c}
+ .felt:before{inset:4.5% 5.5%;border:1px solid #d9c48c2e;border-radius:47%/32%}
+ .felt:after{top:23%;font-size:12px;letter-spacing:6px;opacity:.11}
+
+ /* ---------- 4. กลางโต๊ะ: กองกลาง + ไพ่กอง ---------- */
+ .mid{top:37%;width:86%}
+ .mid .pot{display:inline-flex;flex-direction:column;align-items:center;gap:4px;
+  background:none;border:0;padding:0}
+ .mid .pot i{margin:0;font-size:9px;letter-spacing:2.5px;color:#a8bfcd;font-weight:800;opacity:1}
+ .mid .pot b{background:#0a2b22e8;border:1px solid #d5b77a55;border-radius:9px;
+  padding:4px 15px;font-size:15px;color:#f3cf7d;letter-spacing:.5px}
+ .board{gap:4px;margin-top:11px}
+ .c{width:clamp(33px,10.4vw,46px)}
+ .note{font-size:10px;margin-top:10px;line-height:1.5}
+
+ /* ---------- 5. ที่นั่ง 6 คน รอบวงรี ---------- */
+ .p{width:clamp(92px,26.5vw,118px);min-height:0}
+ .p .av{width:48px;height:48px;font-size:21px;border:2px solid #ffffff2b;
+  box-shadow:0 5px 14px #000a}
+ .np{min-width:0;width:100%;margin-top:-9px;padding:4px 7px;border-radius:9px;
+  background:#101925f0;border:1px solid #ffffff17;box-shadow:0 5px 12px #0008}
+ .nm{font-size:9.5px;color:#e9eff4}
+ .st{font-size:13px;margin-top:1px;color:#7cc3ff}
+ .sl{font-size:7.5px;margin-top:1px}
+ .hn{font-size:8px}
+ .pc{margin:-6px 0 -2px}
+ .pc .c{width:21px}.pc .c i{font-size:6.5px;left:2px;top:1px}.pc .c b{font-size:13px;inset:6px 1px 1px}
+ .bdg{top:-5px;right:3px;font-size:7px;padding:1px 4px}
+ .btn-d{width:19px;height:19px;font-size:9px;top:40%}
+ .bet{font-size:9px;padding:2px 7px}
+ .clk{font-size:8px;padding:2px 6px;top:-5px}
+
+ .p.act .av{border-color:#f3cf7d;box-shadow:0 0 0 2px #f3cf7d4d,0 0 20px #f3cf7d55,0 5px 14px #000a}
+ .p.empty .av{width:42px;height:42px;font-size:20px}
+
+ .s0{bottom:calc(72px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:auto}
+ .s1{bottom:30%;left:1%;top:auto;right:auto;transform:none}
+ .s2{top:21%;left:0;bottom:auto;right:auto;transform:none}
+ .s3{top:0;left:50%;bottom:auto;right:auto;transform:translateX(-50%)}
+ .s4{top:21%;right:0;bottom:auto;left:auto;transform:none}
+ .s5{bottom:30%;right:1%;top:auto;left:auto;transform:none}
+
+ /* ---------- ผู้เล่นปัจจุบัน: ไพ่ใหญ่ ไม่มีรูปโปรไฟล์ ---------- */
+ .p.hero .av{display:none}
+ .p.hero .pc{margin:0 0 -7px;gap:5px}
+ .p.hero .pc .c{width:52px;border-radius:7px;box-shadow:0 7px 16px #000b,inset 0 0 0 2px #fff}
+ .p.hero .pc .c i{font-size:13px;left:5px;top:4px}
+ .p.hero .pc .c b{font-size:33px;inset:16px 3px 3px}
+ .p.hero .pc .c:first-child{transform:rotate(-6deg)}
+ .p.hero .pc .c:last-child{transform:rotate(6deg)}
+ .p.hero .np{min-width:138px;margin-top:0;padding:5px 11px;border-color:#d5b77a66}
+ .p.hero .nm{font-size:10px}
+ .p.hero .st{font-size:15px}
+
+ /* ---------- 6. แถบปุ่มล่าง ในระยะนิ้วโป้ง ---------- */
+ .bar{left:9px;right:9px;bottom:calc(8px + env(safe-area-inset-bottom));gap:5px;z-index:12}
+ .tm{flex:0 0 54px;min-width:0;padding:9px 3px;font-size:10px;border-radius:9px}
+ .a{min-height:52px;font-size:13px;border-radius:11px;letter-spacing:.5px}
+ .a.n{font-size:13px}
+ .a.bt{display:block}
+ .top button{width:40px;height:40px}
+ .pre button{min-height:46px}
+
+ /* ---------- แผงเดิมพัน: bottom sheet ---------- */
+ .bx{position:absolute;left:9px;right:9px;z-index:11;margin:0;
+  bottom:calc(192px + env(safe-area-inset-bottom));
+  background:#0a1320f7;border:1px solid #ffffff1c;border-radius:14px;padding:11px 11px 9px;
+  box-shadow:0 -10px 40px #000a;gap:7px;
+  transform:translateY(calc(100% + 90px));opacity:0;pointer-events:none;
+  transition:transform .26s cubic-bezier(.2,.8,.3,1),opacity .2s ease}
+ .bx.open{transform:none;opacity:1;pointer-events:auto}
+ .bxg{display:block;width:40px;height:4px;border-radius:3px;background:#ffffff2e;margin:-4px auto 4px}
+ .bx>label{font-size:9px;letter-spacing:1px}
+ .bx input[type=number]{width:84px;padding:9px;font-size:13px}
+ .pre{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+ .pre button{padding:7px 2px;font-size:10px;line-height:1.1;border-radius:8px}
+ .info{font-size:9px;line-height:1.5}
+
+ /* ---------- ป๊อปอัพผู้ชนะ / ประวัติ ---------- */
+ .wpop{top:12%}
+ .lob{padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom))}
+ .hov{padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
+}
+
+/* ---------- ปรับจูนรอบสอง ---------- */
+@media (max-width:760px) and (orientation:portrait){
+ /* วงรีผอมและยาวลงมา ขอบล่างมาใกล้ไพ่ฮีโร่แบบในภาพตัวอย่าง */
+ .felt{left:8%;right:8%;top:4%;height:68%;border-radius:46% / 31%}
+ .felt:before{border-radius:45%/30%}
+ .felt:after{top:17%}
+ .mid{top:48%}
+ .s1,.s5{bottom:22%}
+ .s2,.s4{top:21%}
+ .s3{top:7px}
+
+ /* ไพ่ของคนอื่น: โผล่ข้างรูปโปรไฟล์ ไม่ทับชื่อ */
+ .p .av{position:relative;z-index:2}
+ .p:not(.hero) .pc{position:absolute;top:6px;left:calc(50% + 4px);margin:0;gap:4px;z-index:1}
+ .p:not(.hero) .pc .c{width:19px;box-shadow:0 3px 7px #000b,inset 0 0 0 2px #8fb9df}
+ .p:not(.hero) .pc .c:first-child{transform:rotate(-10deg) translateY(1px)}
+ .p:not(.hero) .pc .c:last-child{transform:rotate(8deg) translateY(1px)}
+
+ /* ป้ายชื่อไม่ชิดขอบจอ */
+ .p{width:clamp(88px,25vw,112px)}
+ .s1{left:5px}.s2{left:4px}.s4{right:4px}.s5{right:5px}
+ .btn-d{right:1px}
+
+ /* ฮีโร่: ชิปเดิมพันขึ้นไปอยู่เหนือไพ่ นาฬิกาใช้ของแถบล่างพอ */
+ .p.hero .bet{top:-19px}
+ .p.hero .clk{display:none}
+ .p.hero .bdg{top:-19px;right:0}
+}
+
+/* ---------- แนวนอนบนมือถือ: โต๊ะวงรีแนวนอนย่อส่วน ---------- */
+@media (orientation:landscape) and (max-height:560px){
+ html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+ body{background:#04070d}
+ .app{height:100vh;height:100svh;max-width:none;padding:0;display:flex;flex-direction:column;
+  padding-top:env(safe-area-inset-top);
+  padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+ .ws{display:block;flex:1;min-height:0}
+ .ws>section{position:relative;height:100%;display:block}
+ .side{display:none}
+
+ .top{height:34px;min-height:0;margin:4px 4px 2px;padding:0 4px;background:transparent;border:0;flex:0 0 auto}
+ .brand{font-size:11px}
+ .top .code{font-size:9px;padding:5px 9px;border-radius:999px;background:#0d1726d9}
+ .top button{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;
+  width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:0}
+ #bHist:after{content:"\23F1";font-size:13px}
+ #bInv:after{content:"\1F517";font-size:12px}
+ #bLob:after{content:"\2630";font-size:13px}
+ #bSnd{font-size:13px}
+
+ .scene{height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;
+  background:radial-gradient(ellipse 110% 70% at 50% 2%,#1d4785 0%,#0d1e39 40%,#070e1b 74%,#03060c 100%)}
+ .wall{inset:0 0 58%;opacity:1;
+  background:radial-gradient(ellipse 70% 80% at 50% 0,#3a7fd04d,transparent 66%),
+   repeating-linear-gradient(74deg,transparent 0 17px,#6cb4ff12 17px 18px)}
+ .wall:after,.lamp,.art,.badge,.hcount{display:none}
+
+ .felt{left:17%;right:17%;top:14%;height:58%;transform:none;border:0;border-radius:44% / 50%;
+  background:radial-gradient(ellipse 85% 75% at 50% 38%,#1d8468 0%,#13705a 44%,#0b5044 100%);
+  box-shadow:0 0 0 7px #0e1d33,0 0 0 9px #3179c9,0 0 0 11px #0a1527,
+   0 0 32px 12px #3179c92e,inset 0 10px 26px #00000055,inset 0 -18px 36px #05231c}
+ .felt:before{inset:7% 4%;border:1px solid #d9c48c2e;border-radius:43%/49%}
+ .felt:after{display:none}
+
+ .mid{top:46%;width:40%}
+ .mid .pot{display:inline-flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;padding:0}
+ .mid .pot i{margin:0;font-size:8px;letter-spacing:2px;color:#a8bfcd;font-weight:800;opacity:1}
+ .mid .pot b{background:#0a2b22e8;border:1px solid #d5b77a55;border-radius:8px;padding:3px 12px;font-size:13px;color:#f3cf7d}
+ .board{gap:3px;margin-top:7px}
+ .c{width:clamp(26px,3.8vw,34px)}
+ .note{font-size:9px;margin-top:6px}
+
+ .p{width:clamp(86px,12vw,104px);min-height:0}
+ .p .av{width:36px;height:36px;font-size:17px;border:2px solid #ffffff2b;position:relative;z-index:2;box-shadow:0 4px 11px #000a}
+ .np{min-width:0;width:100%;margin-top:-7px;padding:3px 6px;border-radius:8px;
+  background:#101925f0;border:1px solid #ffffff17;box-shadow:0 4px 10px #0008}
+ .nm{font-size:9px;color:#e9eff4}
+ .st{font-size:12px;margin-top:1px;color:#7cc3ff}
+ .sl{font-size:7px}
+ .hn{font-size:8px}
+ .bdg{top:-4px;right:2px;font-size:7px;padding:1px 4px}
+ .btn-d{width:17px;height:17px;font-size:8px;right:1px;top:36%}
+ .bet{font-size:9px;padding:2px 6px}
+ .clk{font-size:8px;padding:1px 5px;top:-4px}
+ .p.act .av{border-color:#f3cf7d;box-shadow:0 0 0 2px #f3cf7d4d,0 0 18px #f3cf7d55}
+ .p:not(.hero) .pc{position:absolute;top:4px;left:calc(50% + 3px);margin:0;gap:3px;z-index:1}
+ .p:not(.hero) .pc .c{width:16px;box-shadow:0 2px 6px #000b,inset 0 0 0 2px #8fb9df}
+ .p:not(.hero) .pc .c:first-child{transform:rotate(-10deg)}
+ .p:not(.hero) .pc .c:last-child{transform:rotate(8deg)}
+
+ .s0{bottom:46px;left:50%;transform:translateX(-50%);width:auto}
+ .s1{bottom:20%;left:18%;top:auto;right:auto;transform:none}
+ .s2{top:26%;left:8%;bottom:auto;right:auto;transform:none}
+ .s3{top:4px;left:50%;bottom:auto;right:auto;transform:translateX(-50%)}
+ .s4{top:26%;right:8%;bottom:auto;left:auto;transform:none}
+ .s5{bottom:20%;right:18%;top:auto;left:auto;transform:none}
+
+ .p.hero .av,.p.hero .clk{display:none}
+ .p.hero .pc{margin:0 0 -6px;gap:4px}
+ .p.hero .pc .c{width:40px;border-radius:6px;box-shadow:0 6px 14px #000b,inset 0 0 0 2px #fff}
+ .p.hero .pc .c i{font-size:11px;left:4px;top:3px}
+ .p.hero .pc .c b{font-size:26px;inset:13px 3px 3px}
+ .p.hero .pc .c:first-child{transform:rotate(-6deg)}
+ .p.hero .pc .c:last-child{transform:rotate(6deg)}
+ .p.hero .np{min-width:130px;margin-top:0;padding:4px 10px;border-color:#d5b77a66}
+ .p.hero .st{font-size:13px}
+ .p.hero .bet{top:-17px}
+ .p.hero .bdg{top:-17px;right:0}
+
+ .bar{left:6px;right:6px;bottom:calc(5px + env(safe-area-inset-bottom));gap:5px;z-index:12}
+ .tm{flex:0 0 50px;min-width:0;padding:8px 2px;font-size:9px;border-radius:9px}
+ .a{min-height:38px;font-size:12px;border-radius:10px}
+ .a.bt{display:block;flex:0 0 40px;font-size:14px}
+ .pre button{min-height:42px}
+
+ .bx{position:absolute;left:6px;right:6px;z-index:11;margin:0;
+  bottom:calc(50px + env(safe-area-inset-bottom));
+  background:#0a1320f7;border:1px solid #ffffff1c;border-radius:13px;padding:8px 10px;
+  box-shadow:0 -10px 36px #000a;gap:7px;
+  transform:translateY(calc(100% + 70px));opacity:0;pointer-events:none;
+  transition:transform .24s cubic-bezier(.2,.8,.3,1),opacity .18s ease}
+ .bx.open{transform:none;opacity:1;pointer-events:auto}
+ .bxg{display:none}
+ .bx>label{font-size:9px;letter-spacing:1px}
+ .bx input[type=number]{width:78px;padding:7px;font-size:12px}
+ .pre{display:flex;gap:5px}
+ .pre button{padding:6px 10px;font-size:10px;line-height:1.1;border-radius:8px}
+ .info{font-size:9px}
+
+ .wpop{top:3%;width:min(420px,70%)}
+ .wpop .who .av{width:34px;height:34px;font-size:17px}
+ .wpop .amt{font-size:18px}.wpop .cs .c{width:24px}
+ .lob{padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+ .hov{padding:calc(10px + env(safe-area-inset-top)) 12px calc(10px + env(safe-area-inset-bottom))}
+}
+
+/* ==================================================================
+   V7 — ระบบสัมผัส
+   กันดับเบิลแตะซูม กันกดซ้ำ กันแถบเลือกข้อความโผล่
+   ยังหยิกสองนิ้วซูมได้ตามปกติ (manipulation ปิดเฉพาะ double-tap zoom)
+   ================================================================== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent}
+.scene,.bar,.bx,.top,.lob,.hov,.wpop,.emoq,#rq{touch-action:manipulation}
+button,.p,.lk,.codebox,.ls div{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.scene,.top,.bar,.wpop,.p,.a,.pre button,.tm,.badge,.hcount,#rq,.emoq{
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select,.log,.hi{-webkit-user-select:auto;user-select:auto}
+input,select{touch-action:manipulation}
+/* สไลเดอร์: หัวจับใหญ่พอนิ้ว และกันหน้าเลื่อนแย่งการลาก */
+input[type=range]{-webkit-appearance:none;appearance:none;background:transparent;
+ height:40px;touch-action:none;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;
+ background:linear-gradient(#2b3b47,#1b2831);border:1px solid #ffffff14}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;
+ width:28px;height:28px;border-radius:50%;margin-top:-12px;border:2px solid #0b1118;
+ background:radial-gradient(circle at 35% 30%,#f6e6bd,#cda45a 70%);box-shadow:0 3px 8px #000b}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2b3b47;border:1px solid #ffffff14}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:2px solid #0b1118;
+ background:radial-gradient(circle at 35% 30%,#f6e6bd,#cda45a 70%);box-shadow:0 3px 8px #000b}
+input[type=range]:disabled::-webkit-slider-thumb{filter:grayscale(.7);opacity:.5}
+/* กดแล้วรู้สึกว่าติด */
+.a:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #0005}
+.pre button:active:not(:disabled),.top button:active,.lc button:active{filter:brightness(1.35)}
+.p.empty{cursor:pointer}
+.p.empty:active .av{border-color:var(--gold);background:#1d3542cc}
+
+/* ---------- อีโมจิตอบโต้เร็ว ---------- */
+.emoq{position:absolute;z-index:12;left:10px;bottom:70px;display:none}
+body.atable .emoq{display:block}
+.emoq>button{width:44px;height:44px;border-radius:50%;font-size:20px;line-height:1;
+ background:#0d1726e0;border:1px solid #ffffff1f;color:#fff;box-shadow:0 5px 14px #0009}
+.emol{position:absolute;left:0;bottom:52px;display:none;grid-template-columns:repeat(4,44px);gap:5px;
+ background:#0a1320f7;border:1px solid #ffffff1c;border-radius:13px;padding:7px;
+ box-shadow:0 10px 32px #000b}
+.emol.on{display:grid}
+.emol button{width:44px;height:44px;border-radius:10px;font-size:21px;line-height:1;
+ background:#17222dcc;border:1px solid #ffffff12;color:#fff}
+.emo{position:absolute;left:0;top:0;font-size:30px;line-height:1;will-change:transform,opacity;
+ filter:drop-shadow(0 3px 7px #000a)}
+
+/* ---------- ปุ่ม RAISE ด่วนแนวตั้งขวา (มือถือ) ---------- */
+#rq{position:absolute;z-index:11;display:none;flex-direction:column;gap:6px}
+#rq button{display:block;width:100%;text-align:left;min-height:48px;padding:7px 11px;
+ background:linear-gradient(#1c2836,#111a25);border:1px solid #ffffff1f;border-radius:12px;
+ color:#dfe8ea;box-shadow:0 6px 18px #0009}
+#rq button .t{display:flex;justify-content:space-between;align-items:center;
+ font-size:9px;letter-spacing:1px;color:#9fb0b6;font-weight:800}
+#rq button .t b{color:#f3cf7d}
+#rq button .v{display:block;font-size:16px;font-weight:900;color:#fff;margin-top:1px}
+#rq button.sel{border-color:#d5b77a;box-shadow:0 0 0 2px #d5b77a3d,0 6px 18px #0009}
+#rq button:active{filter:brightness(1.3)}
+
+/* ---------- ชิปหน้าป้ายเดิมพัน ---------- */
+.bet:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
+ margin-right:5px;vertical-align:-1px;
+ background:repeating-conic-gradient(#7a1f1f 0 22deg,#e8706f 22deg 44deg);
+ box-shadow:inset 0 0 0 1.5px #e8706f,0 1px 2px #0008}
+.p .av{box-shadow:0 0 0 3px #0b141fcc,0 0 0 4px #ffffff24,0 5px 14px #000a}
+
+/* ตำแหน่งของปุ่มด่วนกับอีโมจิตามขนาดจอ วางท้ายสุดกันโดนกฎอื่นทับ */
+@media (max-width:760px) and (orientation:portrait){
+ .emoq{left:10px;bottom:calc(70px + env(safe-area-inset-bottom))}
+ #rq.on{display:flex;right:8px;width:110px;bottom:calc(70px + env(safe-area-inset-bottom))}
+ body.betopen .emoq,body.betopen #rq.on{display:none}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .emoq{left:7px;bottom:calc(52px + env(safe-area-inset-bottom))}
+ .emoq>button{width:38px;height:38px;font-size:17px}
+ #rq.on{display:flex;right:7px;width:108px;bottom:calc(52px + env(safe-area-inset-bottom));gap:5px}
+ #rq button{min-height:40px;padding:5px 9px}
+ #rq button .v{font-size:14px}
+ body.betopen .emoq,body.betopen #rq.on{display:none}
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+ <header class="top">
+  <div class="brand">&#9824; POKER <span>ROOM</span></div>
+  <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
+   <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
+   <button id="bInv">คัดลอกลิงก์ชวนเพื่อน</button><button id="bSnd" title="เปิด/ปิดเสียง">🔊</button><button id="bLob">โต๊ะ/ออก</button></div>
+ </header>
+ <div class="ws">
+  <section>
+   <div class="scene">
+    <div class="wall"></div><div class="lamp"></div>
+    <div class="art l">&#9824;</div><div class="art r">&#9827;</div>
+    <div class="felt"></div>
+    <div class="badge" id="bg">OFFLINE</div><div class="hcount" id="hc">HAND 0</div>
+    <div class="mid"><div class="pot"><i>TOTAL POT</i><b id="pt">0</b></div>
+     <div class="board" id="bd"></div><div class="note" id="nt">กำลังเชื่อมต่อ…</div></div>
+    <div id="ps"></div>
+    <div id="fx"></div>
+    <div id="rq"></div>
+    <div class="emoq" id="emoq"><div class="emol" id="emol"></div>
+     <button id="bEmo" title="ส่งอีโมจิ">🙂</button></div>
+    <div class="ban hide" id="ban"></div>
+    <div class="wpop hide" id="wpop"></div>
+    <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
+     <button class="a f" id="aF" disabled>FOLD</button>
+     <button class="a k" id="aK" disabled>CHECK</button>
+     <button class="a r" id="aR" disabled>BET</button>
+     <button class="a n" id="aNext" style="display:none">▶ เริ่มมือต่อไป</button>
+     <button class="a bt" id="aBet" title="ตั้งจำนวนเงิน" disabled>▲</button></div>
+   </div>
+   <div class="bx"><div class="bxg"></div><label>BET</label>
+    <input id="sl" type="range" min="0" max="100" value="0">
+    <input id="am" type="number"><label>CHIPS</label>
+    <div class="pre"><button data-p=".33">1/3</button><button data-p=".5">1/2</button>
+     <button data-p=".66">2/3</button><button data-p="1">POT</button><button data-p="max">MAX</button></div>
+    <div class="info" id="inf">—</div></div>
+  </section>
+  <aside class="side">
+   <h3>TABLE</h3>
+   <div class="rw"><span>Game</span><b>Texas Hold'em</b></div>
+   <div class="rw"><span>Blinds</span><b id="bl">—</b></div>
+   <div class="rw"><span>Seats</span><b id="sc">0 / 6</b></div>
+   <div class="rw"><span>Street</span><b id="sr">—</b></div>
+   <div class="rw"><span>Pot</span><b id="p2">0</b></div>
+   <h3 style="margin-top:14px">LOG</h3><div class="log" id="lg"></div>
+  </aside>
+ </div>
+</div>
+
+<!-- ======================= หน้าเข้าเล่น ======================= -->
+<div class="lob" id="lob"><div class="lc">
+ <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
+ <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span></div>
+
+ <div class="row" style="margin-top:16px">
+  <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
+   <input id="nm" placeholder="เช่น บอย" maxlength="18"></div>
+ </div>
+
+ <div class="row ownly" style="margin-top:-4px">
+  <div class="f" style="flex:1;min-width:150px"><label>ตั้งรหัสห้องเอง (เว้นว่าง = สุ่มให้)</label>
+   <input id="ncode" placeholder="เช่น BOY01" maxlength="15"></div>
+  <div class="f" style="min-width:132px"><label>บอทในห้อง</label>
+   <select id="nbots">
+    <option value="0" selected>ไม่มีบอท — รอเพื่อน</option>
+    <option value="1">บอท 1 ตัว</option>
+    <option value="2">บอท 2 ตัว</option>
+    <option value="3">บอท 3 ตัว</option>
+    <option value="4">บอท 4 ตัว</option>
+    <option value="5">บอท 5 ตัว</option>
+   </select></div>
+  <button class="pri" id="bNew" style="min-height:44px">สร้างห้อง &#9654;</button>
+ </div>
+ <div class="info ownly blk" style="font-size:10px;color:#8b9a9e;margin:-8px 0 12px">
+  ใช้ A-Z 0-9 และขีดกลาง ยาว 3-15 ตัว · สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
+ </div>
+
+ <div class="row" style="border-top:1px solid #ffffff14;padding-top:13px">
+  <div class="f" style="flex:1;min-width:150px"><label>รหัสห้อง</label>
+   <input id="cd" placeholder="เช่น BOY01" maxlength="15"></div>
+  <button class="pri" id="bJoin" style="min-height:44px">เข้าห้อง</button>
+ </div>
+
+ <div id="ownerLine" style="font-size:10px;color:#8b9a9e;margin:2px 0 0">
+  <span class="lk" id="lkOwner">ฉันคือเจ้าของห้อง — ใส่รหัสยืนยัน</span>
+ </div>
+ <div class="claim hide" id="claimBox">
+  <div class="f" style="margin-bottom:8px"><label>รหัสเจ้าของห้อง</label>
+   <input id="oc" placeholder="OWNER-XXXXXXXXXX" maxlength="24"></div>
+  <button class="sec" id="bClaim">ยืนยันเป็นเจ้าของห้อง</button>
+ </div>
+
+ <div class="codebox hide" id="codeBox"></div>
+ <div class="ls" id="lseats"></div>
+ <div class="row">
+  <button class="sec ownly inroom" id="bBot">+ เพิ่มบอท</button>
+  <button class="sec inroom" id="bLeave">ออกจากโต๊ะ</button>
+  <button class="sec inroom" id="bClose">กลับเข้าโต๊ะ</button>
+  <button class="pri inroom" id="bStart" disabled>เริ่มแจกไพ่</button>
+ </div>
+ <div class="warn" id="wn">
+  <b>วิธีเล่นกับเพื่อน:</b> เจ้าของห้องตั้งรหัสห้อง เลือกจำนวนบอท แล้วกด "สร้างห้อง" จากนั้นส่งรหัสหรือกดปุ่ม 🔗 คัดลอกลิงก์ให้เพื่อน<br>
+  เพื่อนเปิดลิงก์หรือพิมพ์รหัส ใส่ชื่อ กด "เข้าห้อง" ได้เลย ไม่ต้องสมัครอะไร
+ </div>
+</div></div>
+
+<!-- ======================= ประวัติแฮนด์ ======================= -->
+<div class="hov hide" id="hov"><div class="hc2">
+ <div class="hh"><h2>&#9201; ประวัติแฮนด์ก่อนหน้า</h2>
+  <button class="cl" id="hClose">ปิด</button></div>
+ <div style="font-size:10px;color:#8b9a9e;margin-bottom:9px">ตัวเลขด้านขวาของแต่ละคน = กำไร/ขาดทุนสุทธิของมือนั้น</div>
+ <div id="hbody"><div class="hempty">กำลังโหลด…</div></div>
+</div></div>
+
+<script type="module">
+import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
+const URL_="https://nmjgoemjtspssarpoiqc.supabase.co";
+const KEY_="sb_publishable_KXeOQuMrF36lrqVG_Sb6Aw_HILEqtmS";
+const sb=createClient(URL_,KEY_,{realtime:{params:{eventsPerSecond:20}}});
+
+const $=i=>document.getElementById(i);
+const F=n=>Number(n||0).toLocaleString("en-US");
+const R="23456789TJQKA",S=["♠","♥","♦","♣"];
+const AV=["\u{1F468}","\u{1F469}","\u{1F9D4}","\u{1F471}","\u{1F475}","\u{1F474}"];
+
+/* ---------- ตัวตนผู้เล่น: token สุ่มในเครื่อง ไม่ใช้ auth ---------- */
+function newToken(){
+ const b=new Uint8Array(18);crypto.getRandomValues(b);
+ return btoa(String.fromCharCode(...b)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+let TOKEN=localStorage.getItem("pr_token");
+if(!TOKEN||!/^[A-Za-z0-9_-]{16,64}$/.test(TOKEN)){TOKEN=newToken();localStorage.setItem("pr_token",TOKEN);}
+let NAME=localStorage.getItem("pr_name")||"";
+
+/* ---------- state ---------- */
+let room=null,seats=[],hand=null,legal=null,mySeat=null,nextInMs=null;
+let chan=null,prevBoard=0,prevHole={},best=[],tick=null,syncing=false,pendSync=null;
+let shownPopupFor=null,lastHandNo=0,busyAct=false;
+let sndTurn=false,sndHand=-1,sndTick=-1;
+let IS_OWNER=false;
+function setOwner(v){IS_OWNER=!!v;document.body.classList.toggle("owner",IS_OWNER);}
+function setUrl(u){try{history.replaceState(null,"",u);}catch{}}
+
+const log=(m,c="")=>{const d=document.createElement("div");d.innerHTML=`<span class="${c}">${m}</span>`;
+ $("lg").prepend(d);while($("lg").children.length>60)$("lg").lastChild.remove();};
+const stx=(i,t,ok)=>{const e=$(i);e.textContent=t;e.className="stx "+(ok===true?"ok":ok===false?"bad":"");};
+const cardH=(c,cl="")=>{const s=c&3,r=s===1||s===2?"red":"";
+ return `<div class="c ${r} ${cl}"><i>${R[c>>2]==="T"?"10":R[c>>2]}<br>${S[s]}</i><b>${S[s]}</b></div>`;};
+const backH=cl=>`<div class="c back ${cl}"></div>`;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
+
+/* =====================================================================
+   เสียง — สังเคราะห์เองด้วย WebAudio ไม่โหลดไฟล์เสียงจากที่ไหน
+   เว็บจึงยังเป็นไฟล์เดียว ไม่กินเน็ตเพิ่ม และเล่นได้แม้เน็ตช้า
+   ===================================================================== */
+let AC=null,SND=localStorage.getItem("pr_snd")!=="0";
+function ac(){
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch{return null;}}
+ if(AC.state==="suspended")AC.resume().catch(()=>{});
+ return AC;
+}
+function env(g,t0,dur,vol){
+ g.gain.setValueAtTime(0.0001,t0);
+ g.gain.exponentialRampToValueAtTime(vol,t0+0.008);
+ g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);
+}
+function tone(f1,f2,t0,dur,vol,type){
+ const c=ac();if(!c)return;
+ const o=c.createOscillator(),g=c.createGain();
+ o.type=type||"sine";
+ o.frequency.setValueAtTime(f1,t0);
+ if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
+ env(g,t0,dur,vol);
+ o.connect(g);g.connect(c.destination);
+ o.start(t0);o.stop(t0+dur+0.02);
+}
+function noise(t0,dur,vol,hz,q){
+ const c=ac();if(!c)return;
+ const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,Math.max(n,1),c.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*(1-i/n);
+ const src=c.createBufferSource();src.buffer=b;
+ const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=hz;f.Q.value=q||1;
+ const g=c.createGain();env(g,t0,dur,vol);
+ src.connect(f);f.connect(g);g.connect(c.destination);
+ src.start(t0);
+}
+const SFX={
+ chip(){const c=ac();if(!c)return;const t=c.currentTime;
+  noise(t,0.055,0.30,2600,1.6);noise(t+0.045,0.05,0.20,1900,1.6);},
+ deal(){const c=ac();if(!c)return;const t=c.currentTime;
+  noise(t,0.10,0.16,1200,0.8);tone(300,120,t,0.09,0.05,"triangle");},
+ turn(){const c=ac();if(!c)return;const t=c.currentTime;
+  tone(880,880,t,0.11,0.16,"sine");tone(1320,1320,t+0.10,0.14,0.13,"sine");},
+ tick(){const c=ac();if(!c)return;tone(1250,1250,c.currentTime,0.045,0.11,"square");},
+ win(){const c=ac();if(!c)return;const t=c.currentTime;
+  [523,659,784,1047].forEach((f,i)=>tone(f,f,t+i*0.085,0.22,0.15,"triangle"));},
+ lose(){const c=ac();if(!c)return;const t=c.currentTime;
+  tone(300,180,t,0.26,0.09,"sine");},
+ fold(){const c=ac();if(!c)return;noise(c.currentTime,0.07,0.12,800,0.9);}
+};
+function play(n){ if(!SND)return; if(!ac())return; try{SFX[n]&&SFX[n]();}catch{} }
+
+/* เบราว์เซอร์ห้ามเล่นเสียงก่อนผู้ใช้แตะจอ จึงต้องปลดล็อกด้วยการแตะครั้งแรก */
+addEventListener("pointerdown",()=>ac(),{once:true});
+addEventListener("keydown",()=>ac(),{once:true});
+
+function paintSndBtn(){const b=$("bSnd");if(b)b.textContent=SND?"🔊":"🔇";}
+
+/* ---------- เรียก Edge Function ---------- */
+async function call(op,body={}){
+ const{data,error}=await sb.functions.invoke("poker",{body:{op,token:TOKEN,...body}});
+ if(error){
+  let msg=error.message||"เรียกเซิร์ฟเวอร์ไม่สำเร็จ";
+  try{const j=await error.context?.json?.();if(j?.error)msg=j.error;}catch{}
+  throw new Error(msg);
+ }
+ if(data&&data.ok===false)throw new Error(data.error||"เซิร์ฟเวอร์ปฏิเสธคำสั่ง");
+ return data;
+}
+
+/* ---------- รับ state จากเซิร์ฟเวอร์ ---------- */
+function applyState(st){
+ if(!st||!st.room)return;
+ room=st.room;seats=st.seats||[];hand=st.hand;legal=st.legal||null;
+ mySeat=st.me?st.me.seat:null;nextInMs=st.next_in_ms;
+ if(st.me&&st.me.name)NAME=st.me.name;
+ if(st.me&&"is_owner" in st.me)setOwner(st.me.is_owner);
+ stx("x2","server ok",true);
+ render();
+}
+
+let syncTimer=null;
+function scheduleSync(ms=120){
+ clearTimeout(syncTimer);
+ syncTimer=setTimeout(()=>doSync(),ms);
+}
+async function doSync(){
+ if(!room||syncing)return;
+ syncing=true;
+ try{applyState(await call("sync",{room_id:room.id}));}
+ catch(e){stx("x2","server: "+e.message,false);}
+ finally{syncing=false;}
+}
+async function doAdvance(){
+ if(!room||syncing)return;
+ syncing=true;
+ try{applyState(await call("advance",{room_id:room.id}));}
+ catch(e){/* เงียบไว้ ไม่รบกวนจอ */}
+ finally{syncing=false;}
+}
+
+/* ---------- Realtime: ข้อมูลสาธารณะเท่านั้น ---------- */
+function subscribe(){
+ if(chan){sb.removeChannel(chan);chan=null;}
+ chan=sb.channel("room:"+room.id)
+  .on("postgres_changes",{event:"*",schema:"poker",table:"hands",filter:"room_id=eq."+room.id},()=>scheduleSync())
+  .on("postgres_changes",{event:"*",schema:"poker",table:"seats",filter:"room_id=eq."+room.id},()=>scheduleSync())
+  .on("postgres_changes",{event:"INSERT",schema:"poker",table:"events",filter:"room_id=eq."+room.id},
+      p=>onEvent(p.new))
+  .on("broadcast",{event:"emo"},m=>{const d=(m&&m.payload)||{};
+      if(d.seat!==mySeat&&d.e)showEmoji(d.seat,d.e);})
+  .subscribe(s=>stx("x3",s==="SUBSCRIBED"?"realtime ok":"realtime "+s,s==="SUBSCRIBED"));
+}
+
+const EVT_TH={HAND_STARTED:"เริ่มมือใหม่",BLIND_POSTED:"วางเงินบังคับ",DEAL_COMPLETE:"แจกไพ่ครบ",
+ BURN_CARD:"เผาไพ่",FLOP_REVEALED:"เปิดฟลอป",TURN_REVEALED:"เปิดเทิร์น",RIVER_REVEALED:"เปิดริเวอร์",
+ SHOWDOWN_STARTED:"เปิดไพ่ตัดสิน",UNCALLED_RETURNED:"คืนเงินส่วนที่ไม่มีใครตาม",
+ POT_SETTLED:"จ่ายกองกลาง",HAND_COMPLETED:"จบมือ",HAND_ABORTED:"ยกเลิกมือ"};
+function onEvent(e){
+ if(!e)return;
+ const d=e.data||{};
+ if(e.type==="PLAYER_ACTION"){
+  const nm=(seats.find(s=>s.seat===d.seat)||{}).display_name||("Seat "+(d.seat+1));
+  log(`<b>${esc(nm)}</b> ${esc(d.action)}${d.amount?" "+F(d.amount):""}`);
+ }else if(EVT_TH[e.type]){
+  log(EVT_TH[e.type],e.type==="HAND_COMPLETED"?"g":"");
+ }
+ if(e.type==="HAND_STARTED"||e.type==="POT_SETTLED")scheduleSync(80);
+}
+
+/* ---------- ผู้ชนะ / ผู้แพ้ ---------- */
+function winnersOf(h){
+ if(!h||!h.complete||!h.result)return null;
+ const by=h.result.bySeat||{};
+ return Object.keys(by).filter(k=>Number(by[k])>0).map(Number);
+}
+
+/* ---------- วาดโต๊ะ ---------- */
+function render(){
+ if(!room)return;
+ $("rc").textContent=room.code||"—";
+ $("bl").textContent=F(room.small_blind)+" / "+F(room.big_blind);
+ $("sc").textContent=seats.length+" / "+room.max_seats;
+ $("hc").textContent="HAND "+(room.hand_no||0);
+ $("bg").textContent=room.is_public?"PUBLIC TABLE":"PRIVATE";
+
+ const h=hand,win=winnersOf(h),inHand=h?(h.seat_order||[]):[];
+ $("pt").textContent=F(h?(h.complete?0:h.pot):0);
+ $("p2").textContent=F(h?(h.complete?0:h.pot):0);
+ $("sr").textContent=h?(h.complete?"COMPLETE":h.street):"—";
+
+ /* ---- บอร์ด ---- */
+ best=[];
+ if(h&&h.complete&&h.result&&h.result.scores&&win&&win.length){
+  const sc=h.result.scores[String(win[0])];
+  if(sc&&sc.cards)best=sc.cards;
+ }
+ const bdEl=$("bd");
+ const board=h?(h.board||[]):[];
+ let bh="";
+ board.forEach((c,i)=>{
+  const cl=(i>=prevBoard?"deal ":"")+(best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":"");
+  bh+=cardH(c,cl);
+ });
+ for(let i=board.length;i<5;i++)bh+=`<div class="c back" style="opacity:.18"></div>`;
+ if(board.length>prevBoard)play("deal");
+ bdEl.innerHTML=bh;prevBoard=board.length;
+
+ /* ---- ที่นั่ง ---- */
+ const hero=mySeat===null?0:mySeat;
+ const max=room.max_seats||6;
+ let html="";
+ for(let seat=0;seat<max;seat++){
+  const slot="s"+(((seat-hero)%max)+max)%max;
+  const row=seats.find(s=>s.seat===seat);
+  if(!row){
+   html+=`<div class="p empty ${slot}" data-seat="${seat}"><div class="av">+</div>
+    <div class="np"><div class="nm">ที่นั่งว่าง</div><div class="sl">SEAT ${seat+1}</div></div></div>`;
+   continue;
+  }
+  const pl=h&&h.players?h.players[String(seat)]:null;
+  const isIn=inHand.indexOf(seat)>=0;
+  const isMe=row.is_me;
+  const won=win&&win.indexOf(seat)>=0;
+  const lost=win&&isIn&&!won;
+  let cls="p "+slot;
+  if(isMe)cls+=" me hero";
+  if(h&&!h.complete&&h.actor_seat===seat)cls+=" act";
+  if(pl&&pl.folded&&!(win))cls+=" fold";
+  if(won)cls+=" win";
+  if(lost)cls+=" lose";
+
+  /* ไพ่: ของเราเสมอ ของคนอื่นเฉพาะที่เซิร์ฟเวอร์ส่งมา (เปิดแล้ว) */
+  let pcs="";
+  if(isIn){
+   const mine=h.cards?h.cards[String(seat)]:null;
+   if(mine&&mine.length){
+    const key=seat+":"+mine.join(",");
+    const fresh=prevHole[seat]!==key;prevHole[seat]=key;
+    pcs=mine.map(c=>cardH(c,(fresh?"flip ":"")+(best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
+   }else if(!pl||!pl.folded){
+    pcs=backH("")+backH("");
+   }
+  }
+
+  const pos=pl&&pl.position?`<div class="bdg">${esc(pl.position)}</div>`:"";
+  const dealer=h&&h.button_seat===seat?`<div class="btn-d">D</div>`:"";
+  const betv=pl&&!h.complete&&pl.bet>0?`<div class="bet">${F(pl.bet)}</div>`:"";
+  let clk="";
+  if(h&&!h.complete&&h.actor_seat===seat&&h.act_deadline){
+   const left=Math.max(0,Math.round((new Date(h.act_deadline)-Date.now())/1000));
+   clk=`<div class="clk ${left<=10?"w":""}">${left}s</div>`;
+  }
+  const stt=pl?(pl.allin?"ALL-IN":pl.folded?"FOLD":""):row.sitting_out?"พักตา":"";
+  const netTxt=won&&h.result?`<div class="hn">+${F(h.result.bySeat[String(seat)])}</div>`:
+               (pl&&pl.status==="WINNER"?"":"");
+
+  html+=`<div class="${cls}" data-seat="${seat}">${pos}${dealer}${betv}${clk}
+   <div class="av">${AV[seat%AV.length]}</div>
+   <div class="pc">${pcs}</div>
+   <div class="np"><div class="nm">${esc(row.display_name)}${row.is_bot?" \u{1F916}":""}${isMe?" (คุณ)":""}</div>
+    <div class="st">${F(pl?pl.stack:row.stack)}</div>
+    <div class="sl">${stt}</div>${netTxt}</div></div>`;
+ }
+ $("ps").innerHTML=html;
+
+ /* ---- ข้อความกลางโต๊ะ ---- */
+ let note="";
+ const waiting=seats.filter(x=>!x.sitting_out).length<2;
+ if(mySeat===null){
+  $("nt").innerHTML="ชิปหมด คุณถูกลุกจากโต๊ะแล้ว — กด <b>โต๊ะ/ออก</b> แล้วเข้าห้องใหม่เพื่อซื้อเพิ่ม";
+  renderActions();renderWinPopup();chipFx();return;
+ }
+ if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
+ else if(!h)note="กด เริ่มมือต่อไป เพื่อแจกไพ่";
+ else if(h.complete)note=nextInMs!==null&&nextInMs>0?`แจกมือใหม่ใน ${Math.ceil(nextInMs/1000)} วินาที`:"จบมือแล้ว — กด เริ่มมือต่อไป";
+ else if(mySeat!==null&&h.actor_seat===mySeat)note="ตาคุณแล้ว";
+ else{
+  const nm=(seats.find(s=>s.seat===h.actor_seat)||{}).display_name;
+  note=nm?`รอ ${esc(nm)} ตัดสินใจ`:"กำลังเล่น";
+ }
+ $("nt").innerHTML=note;
+
+ /* เสียงเตือนตอนถึงตาเรา ดังครั้งเดียวตอนเปลี่ยนเป็นตาเรา */
+ const myTurn=!!(h&&!h.complete&&mySeat!==null&&h.actor_seat===mySeat);
+ if(myTurn&&!sndTurn)play("turn");
+ sndTurn=myTurn;
+
+ /* จบมือ ดังครั้งเดียวต่อมือ */
+ if(h&&h.complete&&sndHand!==h.hand_no){
+  sndHand=h.hand_no;
+  const by=(h.result&&h.result.bySeat)||{};
+  play(mySeat!==null&&Number(by[String(mySeat)])>0?"win":"lose");
+ }
+ if(h&&!h.complete)sndHand=-1;
+
+ renderActions();
+ renderWinPopup();
+ chipFx();
+ if(h&&h.hand_no!==lastHandNo){lastHandNo=h.hand_no;prevHole={};}
+}
+
+/* =====================================================================
+   ชิปเคลื่อนไหว — ดูจากยอดเงินสะสมทั้งมือ
+   ยอดนี้มีแต่เพิ่ม ไม่รีเซ็ตตอนปิดรอบ
+   ถึงจะถามเซิร์ฟเวอร์ช้าแค่ไหน หรือบอทเล่นรวดกันหลายคน
+   ก็ยังรู้ว่าใครลงเงินไปเท่าไหร่ ชิปไม่หาย
+   ===================================================================== */
+const FX_SLOW=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let fxBets={},fxHandNo=-1,fxSettled=false;
+
+const fxSeat=s=>document.querySelector('.p[data-seat="'+s+'"]');
+const fxPotEl=()=>document.querySelector(".mid .pot");
+
+function fxCenter(el){
+ const L=$("fx");if(!L||!el)return null;
+ const f=L.getBoundingClientRect(),r=el.getBoundingClientRect();
+ if(!r.width&&!r.height)return null;
+ return{x:r.left-f.left+r.width/2,y:r.top-f.top+r.height/2};
+}
+const fxTier=v=>v>=5000?"k5":v>=1000?"k1":v>=500?"c5":v>=100?"c1":"c0";
+const fxCount=v=>Math.max(1,Math.min(5,Math.round(Math.log10(Math.max(Number(v)||1,1)))));
+
+function flyChips(from,to,value,o){
+ o=o||{};
+ const L=$("fx");if(!L)return;
+ const a=fxCenter(from),b=fxCenter(to);
+ if(!a||!b)return;
+ const n=FX_SLOW?1:fxCount(value),tier=fxTier(value),dur=FX_SLOW?120:(o.dur||520);
+ play("chip");
+ const half=(window.innerWidth<=650?13:18)/2;
+ for(let i=0;i<n;i++){
+  const c=document.createElement("div");
+  c.className="chip "+tier;
+  c.style.transform="translate("+(a.x-half)+"px,"+(a.y-half)+"px)";
+  L.appendChild(c);
+  const d=FX_SLOW?0:i*55,jx=(Math.random()-.5)*14,jy=(Math.random()-.5)*10;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   c.style.transition="transform "+dur+"ms cubic-bezier(.22,.8,.3,1) "+d+"ms,opacity 200ms ease "+(d+dur-170)+"ms";
+   c.style.transform="translate("+(b.x-half+jx)+"px,"+(b.y-half+jy)+"px) rotate("+((Math.random()*120-60)|0)+"deg)";
+   c.style.opacity="0";
+  }));
+  setTimeout(()=>c.remove(),dur+d+320);
+ }
+ if(o.label){
+  const t=document.createElement("div");
+  t.className="fxtx";t.textContent=o.label;
+  t.style.transform="translate("+(b.x-18)+"px,"+(b.y-6)+"px)";
+  L.appendChild(t);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   t.style.transition="transform 900ms cubic-bezier(.2,.8,.3,1) "+dur+"ms,opacity 900ms ease "+dur+"ms";
+   t.style.transform="translate("+(b.x-18)+"px,"+(b.y-44)+"px)";
+   t.style.opacity="0";
+  }));
+  setTimeout(()=>t.remove(),dur+1300);
+ }
+}
+
+function chipFx(){
+ const h=hand,L=$("fx");
+ if(!L)return;
+ if(!h){fxBets={};fxHandNo=-1;fxSettled=false;return;}
+ if(h.hand_no!==fxHandNo){
+  /* มือใหม่: ถ้าเพิ่งเริ่มยังไม่มีใครลงมือ ให้เริ่มจากศูนย์ บอดจะได้วิ่งให้เห็น
+     แต่ถ้าเพิ่งเข้ามากลางมือ ให้จำยอดปัจจุบันไว้เฉย ๆ ชิปจะได้ไม่สาดพรวดทั้งโต๊ะ */
+  const fresh=h.street==="PRE_FLOP"&&!(h.actions&&h.actions.length)&&!h.complete;
+  fxBets={};
+  if(!fresh&&h.players)(h.seat_order||[]).forEach(s=>{
+   const pl=h.players[String(s)];fxBets[String(s)]=pl?(Number(pl.contrib)||0):0;});
+  fxHandNo=h.hand_no;fxSettled=!!h.complete;
+  if(fresh)return chipFx();   /* มือใหม่จริง วาดชิปบอดทันที ไม่ต้องรอรอบถัดไป */
+  return;
+ }
+
+ const order=h.seat_order||[],now={};
+ /* ใช้ยอดเงินสะสมทั้งมือ (contrib) ไม่ใช้เดิมพันหน้าตัว
+    เพราะยอดสะสมมีแต่เพิ่ม ไม่รีเซ็ตตอนปิดรอบ
+    ถึงจะถามช้าแค่ไหนก็ยังรู้ว่าใครลงเงินไปเท่าไหร่ */
+ order.forEach(s=>{const pl=h.players?h.players[String(s)]:null;now[String(s)]=pl?(Number(pl.contrib)||0):0;});
+
+ /* 1 ใครลงเงินเพิ่ม -> ชิปวิ่งจากตัวเขาเข้ากองกลาง */
+ const pot=fxPotEl();
+ let sweepMs=0;
+ Object.keys(now).forEach(k=>{
+  const was=fxBets[k]||0,v=now[k];
+  if(v>was&&pot){
+   const el=fxSeat(k);if(!el)return;
+   sweepMs=FX_SLOW?120:560;
+   flyChips(el.querySelector(".av")||el,pot,v-was,{dur:540});
+  }
+ });
+
+ /* 2 จบมือ กองกลาง -> ผู้ชนะ (รอให้ชิปเข้ากองเสร็จก่อน) */
+ if(h.complete&&!fxSettled&&h.result){
+  fxSettled=true;
+  const by=h.result.bySeat||{};
+  Object.keys(by).forEach((k,i)=>{
+   const amt=Number(by[k])||0;if(amt<=0)return;
+   const el=fxSeat(k),p=fxPotEl();
+   if(el&&p)setTimeout(()=>flyChips(fxPotEl()||p,fxSeat(k)||el,amt,{dur:760,label:"+"+F(amt)}),sweepMs+i*170);
+  });
+ }
+
+ fxBets=now;
+}
+
+/* ---------- แถบปุ่ม ---------- */
+function renderActions(){
+ const h=hand,my=mySeat;
+ const turn=h&&!h.complete&&my!==null&&h.actor_seat===my&&legal;
+ const F_=$("aF"),K=$("aK"),Rb=$("aR"),sl=$("sl"),am=$("am"),NX=$("aNext"),BT=$("aBet");
+
+ /* จบมือหรือยังไม่เริ่ม -> โชว์ปุ่มเริ่มมือต่อไป แทนปุ่มเดิมพัน */
+ const idle=!!room&&(!h||h.complete);
+ const ready=seats.filter(s=>!s.sitting_out).length>=2;
+ const canStart=idle&&ready&&mySeat!==null;
+ NX.style.display=canStart?"":"none";
+ NX.disabled=busyAct;
+ [F_,K,Rb,BT].forEach(b=>b.style.display=canStart?"none":"");
+
+ [F_,K,Rb,BT].forEach(b=>b.disabled=!turn||busyAct);
+ sl.disabled=am.disabled=!turn||busyAct;
+ document.querySelectorAll(".pre button").forEach(b=>b.disabled=!turn||busyAct);
+
+ if(!turn){
+  $("inf").textContent=h&&h.complete?"จบมือ":"รอตาคุณ";
+  $("tm").className="tm";$("tm").innerHTML="&#9201; --<u id='tb'></u>";
+  K.textContent="CHECK";Rb.textContent="BET";
+  document.querySelectorAll(".pre button").forEach(b=>{if(b.dataset.lab)b.textContent=b.dataset.lab;});
+  const RQ0=$("rq");if(RQ0){RQ0.className="";RQ0.innerHTML="";}
+  return;
+ }
+ const l=legal;
+ K.textContent=l.toCall>0?`CALL ${F(l.callAmount)}`:"CHECK";
+ sl.min=l.minTo;sl.max=l.maxTo;
+ if(Number(am.value)<l.minTo||Number(am.value)>l.maxTo){am.value=l.minTo;sl.value=l.minTo;}
+ am.min=l.minTo;am.max=l.maxTo;
+ /* ปุ่มลงเงินโชว์จำนวนที่จะลงจริง จะได้ไม่ต้องเดา */
+ const curv=Math.max(l.minTo,Math.min(l.maxTo,Math.floor(Number(am.value)||l.minTo)));
+ Rb.textContent=l.canBet?("BET "+F(curv)):(l.canRaise?("RAISE "+F(curv)):"ALL-IN");
+ $("inf").textContent=`ต้องตาม ${F(l.toCall)} · ขั้นต่ำ ${F(l.minTo)} · สูงสุด ${F(l.maxTo)} · กองกลาง ${F(l.potTotal)}`;
+ document.querySelectorAll(".pre button").forEach(b=>{
+  const lab=b.dataset.lab||(b.dataset.lab=b.textContent);
+  b.innerHTML=esc(lab)+"<i>"+F(presetVal(b.dataset.p))+"</i>";
+ });
+
+ /* ปุ่มลงเงินด่วนแนวตั้งด้านขวา เห็นจำนวนจริงโดยไม่ต้องเปิดแผง
+    กดแล้วแค่ตั้งจำนวน ยังไม่ส่ง ต้องกด BET/RAISE อีกทีถึงลงเงิน กันกดพลาด */
+ const RQ=$("rq");
+ if(RQ){
+  if(l.canBet||l.canRaise){
+   RQ.className="on";
+   RQ.innerHTML=[["1","POT"],[".75","75%"],[".5","50%"]].map(function(d){
+    const v=presetVal(d[0]);
+    return '<button type="button" data-p="'+d[0]+'"'+(v===curv?' class="sel"':'')+
+     '><span class="t">'+(l.canBet?"BET":"RAISE")+' <b>'+d[1]+'</b></span>'+
+     '<span class="v">'+F(v)+'</span></button>';
+   }).join("");
+  }else{RQ.className="";RQ.innerHTML="";}
+ }
+}
+
+/* แผงเดิมพันล่าง — เปิด/ปิดด้วยปุ่ม ▲ บนมือถือ */
+const BX=()=>document.querySelector(".bx");
+function closeBet(){const b=BX();if(b)b.classList.remove("open");document.body.classList.remove("betopen");const t=$("aBet");if(t)t.textContent="▲";}
+
+/* ---------- นาฬิกา ---------- */
+function paintClock(){
+ const h=hand;
+ const el=$("tm");
+ if(!h||h.complete||h.actor_seat===null||h.actor_seat===undefined||!h.act_deadline){
+  el.className="tm";el.innerHTML="&#9201; --<u></u>";return;
+ }
+ const total=(room&&room.turn_seconds)||30;
+ const left=Math.max(0,(new Date(h.act_deadline)-Date.now())/1000);
+ const warn=left<=10;
+ el.className="tm"+(warn?" w":"");
+ el.innerHTML=`&#9201; ${Math.ceil(left)}s<u style="width:${Math.min(100,left/total*100)}%"></u>`;
+ /* ติ๊กเตือนเฉพาะตอนเป็นตาเราและเหลือ 5 วินาทีสุดท้าย */
+ const secs=Math.ceil(left);
+ if(mySeat!==null&&h.actor_seat===mySeat&&secs<=5&&secs>0){
+  if(sndTick!==secs){sndTick=secs;play("tick");}
+ }else sndTick=-1;
+ /* วาดนาฬิกาเล็กที่ที่นั่งด้วย */
+ const c=document.querySelector(".p.act .clk");
+ if(c){c.textContent=Math.ceil(left)+"s";c.className="clk"+(warn?" w":"");}
+}
+
+/* ---------- ป๊อบอัพผู้ชนะ ---------- */
+function renderWinPopup(){
+ const h=hand,el=$("wpop");
+ const win=winnersOf(h);
+ if(!h||!h.complete||!win||!win.length){el.classList.add("hide");return;}
+ const key=room.id+":"+h.hand_no;
+ if(shownPopupFor===key&&el.classList.contains("hide"))return;   /* ผู้ใช้ปิดแล้ว ไม่เด้งซ้ำ */
+ if(shownPopupFor===key){paintPopupCountdown();return;}
+ shownPopupFor=key;
+
+ const res=h.result,by=res.bySeat||{};
+ const main=win[0];
+ const nm=(seats.find(s=>s.seat===main)||{}).display_name||("Seat "+(main+1));
+ const sc=res.scores?res.scores[String(main)]:null;
+ const multi=win.length>1;
+
+ let cs="";
+ if(sc&&sc.cards)cs=sc.cards.map(c=>cardH(c,"best")).join("");
+ else if(h.cards&&h.cards[String(main)])cs=h.cards[String(main)].map(c=>cardH(c)).join("");
+
+ let more="";
+ if(multi){
+  more=`<div class="more">แบ่งกองกลางกับ ${win.slice(1).map(s=>
+   esc((seats.find(x=>x.seat===s)||{}).display_name||("Seat "+(s+1)))+" (+"+F(by[String(s)])+")").join(" · ")}</div>`;
+ }else if(res.uncontested){
+  more=`<div class="more">ชนะเพราะคนอื่นหมอบทั้งหมด — ไม่ต้องเปิดไพ่</div>`;
+ }
+
+ el.innerHTML=`<div class="ttl">${multi?"แบ่งกองกลาง":"ผู้ชนะมือนี้"}</div>
+  <div class="who"><div class="av">${AV[main%AV.length]}</div>
+   <div class="n">${esc(nm)}<small>SEAT ${main+1}</small></div></div>
+  <div class="amt">+${F(by[String(main)])}</div>
+  <div class="hd">${sc?esc(sc.name):(res.uncontested?"ไม่มีการเปิดไพ่":"")}</div>
+  <div class="cs">${cs}</div>
+  ${more}
+  <button class="x" id="wpX">ปิด</button>
+  <div class="nx" id="wpN"></div>`;
+ el.classList.remove("hide");
+ $("wpX").onclick=()=>el.classList.add("hide");
+ paintPopupCountdown();
+}
+function paintPopupCountdown(){
+ const n=$("wpN");if(!n)return;
+ n.textContent=nextInMs!==null&&nextInMs>0?`มือต่อไปใน ${Math.ceil(nextInMs/1000)} วินาที`:"";
+}
+
+/* ---------- ประวัติแฮนด์ ---------- */
+async function openHistory(){
+ $("hov").classList.remove("hide");
+ $("hbody").innerHTML=`<div class="hempty">กำลังโหลด…</div>`;
+ if(!room){$("hbody").innerHTML=`<div class="hempty">ยังไม่ได้เข้าโต๊ะ</div>`;return;}
+ let r;
+ try{r=await call("history",{room_id:room.id,limit:15});}
+ catch(e){$("hbody").innerHTML=`<div class="hempty">โหลดไม่สำเร็จ: ${esc(e.message)}</div>`;return;}
+ const hs=r.hands||[];
+ if(!hs.length){$("hbody").innerHTML=`<div class="hempty">ยังไม่มีแฮนด์ที่จบ — เล่นไปก่อนหนึ่งตาแล้วกลับมาดูได้</div>`;return;}
+
+ $("hbody").innerHTML=hs.map(h=>{
+  const by=(h.result&&h.result.bySeat)||{};
+  const net=(h.result&&h.result.net)||{};
+  const scs=(h.result&&h.result.scores)||null;
+  const wn=Object.keys(by).filter(k=>Number(by[k])>0).map(Number);
+  const wnames=wn.map(s=>esc(h.names[String(s)]||("Seat "+(s+1)))+" +"+F(by[String(s)])).join(" · ");
+  const bo=(h.board||[]).map(c=>cardH(c)).join("")||`<span style="font-size:10px;color:#93a3a9">ไม่เปิดบอร์ด (จบก่อนฟลอป)</span>`;
+  const rows=(h.seat_order||[]).map(s=>{
+   const won=wn.indexOf(s)>=0;
+   const cd=h.cards[String(s)];
+   const mc=cd?cd.map(c=>cardH(c)).join(""):`<span style="font-size:9px;color:#6d7b80">ไม่เปิด</span>`;
+   const nv=Number(net[String(s)]||0);
+   return `<div class="sr ${won?"w":"l"}">
+     <div class="mc">${mc}</div>
+     <div class="nmx">${esc(h.names[String(s)]||("Seat "+(s+1)))}${scs&&scs[String(s)]?
+       `<div style="font-size:8px;color:#8fc3d6;font-weight:600">${esc(scs[String(s)].name)}</div>`:""}</div>
+     <div class="net ${nv>0?"up":nv<0?"dn":""}">${nv>0?"+":""}${F(nv)}</div></div>`;
+  }).join("");
+  const acts=(h.actions||[]).map(a=>
+    `${esc(h.names[String(a.seat)]||("S"+a.seat))} ${esc(a.type)}${a.amount?" "+F(a.amount):""}`).join(" → ");
+  return `<div class="hi">
+   <div class="r1"><div class="no">HAND #${h.hand_no}</div><div class="wnr">${wnames?"ชนะกองกลาง "+wnames:"—"}</div></div>
+   <div class="bo">${bo}</div>
+   <div class="sq">${rows}</div>
+   ${acts?`<div class="acts"><b>ลำดับการเล่น:</b> ${acts}</div>`:""}
+  </div>`;
+ }).join("");
+}
+
+/* ---------- การเข้าเล่น ---------- */
+function paintLobbySeats(){
+ const el=$("lseats");
+ if(!room){el.innerHTML="";return;}
+ let h="";
+ for(let i=0;i<(room.max_seats||6);i++){
+  const r=seats.find(s=>s.seat===i);
+  h+=`<div class="${r?"t":""}">SEAT ${i+1}<br><b>${r?esc(r.display_name)+(r.is_bot?" \u{1F916}":""):"ว่าง"}</b>`+
+     (r?`<br><span style="color:#9fb0b6">${F(r.stack)}</span>`:"")+`</div>`;
+ }
+ el.innerHTML=h;
+ document.body.classList.toggle("atable",!!room);
+ const cb=$("codeBox");
+ if(room){
+  cb.classList.remove("hide");
+  cb.innerHTML=`<div class="cc">${esc(room.code)}</div>
+   <div class="tx">ส่งรหัสนี้ให้เพื่อน แล้วให้เขาใส่ชื่อ พิมพ์รหัส กด "เข้าห้อง"<br>
+   หรือกดปุ่มคัดลอกลิงก์ แล้วส่งลิงก์ไปให้เลย</div>
+   <button id="bCopy2">คัดลอกลิงก์</button>`;
+  $("bCopy2").onclick=()=>$("bInv").click();
+ }else cb.classList.add("hide");
+ $("bStart").disabled=!room||seats.filter(s=>!s.sitting_out).length<2;
+ $("wn").style.display=room?"none":"";
+}
+
+async function enterTable(st){
+ applyState(st);
+ subscribe();
+ $("lob").classList.add("hide");
+ paintLobbySeats();
+ if(tick)clearInterval(tick);
+ tick=setInterval(()=>{doAdvance();},2000);
+ if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();
+  if(nextInMs!==null&&nextInMs>0)nextInMs=Math.max(0,nextInMs-250);},250);
+ localStorage.setItem("pr_room",room.id);
+ setUrl("?r="+encodeURIComponent(room.code));
+ log(`เข้าโต๊ะ <b>${esc(room.code)}</b>`,"g");
+}
+
+function nameNow(){
+ const v=($("nm").value||"").trim();
+ if(v){NAME=v;localStorage.setItem("pr_name",v);}
+ return NAME||"Player";
+}
+async function guard(btn,fn){
+ const b=$(btn);const old=b.textContent;b.disabled=true;b.textContent="…";
+ try{await fn();}
+ catch(e){$("wn").style.display="";$("wn").innerHTML=`<b>ไม่สำเร็จ</b><br>${esc(e.message)}`;}
+ finally{b.disabled=false;b.textContent=old;}
+}
+
+$("bJoin").onclick=()=>guard("bJoin",async()=>{
+ const code=($("cd").value||"").trim().toUpperCase();
+ if(!/^[A-Z0-9][A-Z0-9-]{1,13}[A-Z0-9]$/.test(code))
+  throw new Error("ใส่รหัสห้องที่เจ้าของห้องให้มา (A-Z 0-9 ขีดกลาง 3-15 ตัว)");
+ await enterTable(await call("join",{name:nameNow(),code}));
+});
+$("bNew").onclick=()=>guard("bNew",async()=>{
+ const want=($("ncode").value||"").trim();
+ if(want&&!/^[A-Za-z0-9][A-Za-z0-9-]{1,13}[A-Za-z0-9]$/.test(want.replace(/\s+/g,"-")))
+  throw new Error("รหัสห้องใช้ได้เฉพาะ A-Z 0-9 และขีดกลาง ยาว 3-15 ตัว");
+ await enterTable(await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
+  code:want,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:3}));
+ $("wn").style.display="";
+ $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
+  `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
+});
+$("lkOwner").onclick=()=>{$("claimBox").classList.remove("hide");$("oc").focus();};
+$("bClaim").onclick=()=>guard("bClaim",async()=>{
+ const code=($("oc").value||"").trim().toUpperCase();
+ if(!code)throw new Error("ใส่รหัสเจ้าของห้องก่อน");
+ await call("claim_owner",{name:nameNow(),code});
+ setOwner(true);
+ $("claimBox").classList.add("hide");
+ $("wn").style.display="";
+ $("wn").innerHTML="<b>ยืนยันแล้ว คุณคือเจ้าของห้อง</b><br>ตั้งรหัสห้องแล้วกด \"สร้างห้อง\" เพื่อเปิดโต๊ะ";
+});
+$("bBot").onclick=()=>guard("bBot",async()=>{applyState(await call("add_bot",{room_id:room.id}));paintLobbySeats();});
+$("bStart").onclick=()=>guard("bStart",async()=>{
+ applyState(await call("start_hand",{room_id:room.id}));
+ $("lob").classList.add("hide");
+});
+$("bLeave").onclick=()=>guard("bLeave",async()=>{
+ await call("leave",{room_id:room.id});
+ if(chan){sb.removeChannel(chan);chan=null;}
+ if(tick)clearInterval(tick);
+ localStorage.removeItem("pr_room");
+ room=null;seats=[];hand=null;mySeat=null;
+ setUrl("./");
+ $("lseats").innerHTML="";$("codeBox").classList.add("hide");
+ document.body.classList.remove("atable");
+ $("wn").style.display="";
+ $("wn").innerHTML="ออกจากโต๊ะแล้ว — ใส่รหัสห้องแล้วกด <b>เข้าห้อง</b> เพื่อเข้าโต๊ะใหม่";
+});
+$("aNext").onclick=()=>guard("aNext",async()=>{
+ applyState(await call("start_hand",{room_id:room.id}));
+});
+$("aBet").onclick=()=>{const b=BX();if(!b)return;
+ const open=b.classList.toggle("open");
+ document.body.classList.toggle("betopen",open);
+ $("aBet").textContent=open?"▼":"▲";};
+$("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();if(SND)play("turn");};
+$("bClose").onclick=()=>{if(room)$("lob").classList.add("hide");};
+$("bLob").onclick=()=>{$("lob").classList.remove("hide");paintLobbySeats();};
+$("bHist").onclick=openHistory;
+$("hClose").onclick=()=>$("hov").classList.add("hide");
+$("hov").onclick=e=>{if(e.target===$("hov"))$("hov").classList.add("hide");};
+$("bInv").onclick=async()=>{
+ if(!room)return;
+ const link=location.origin+location.pathname+"?r="+encodeURIComponent(room.code);
+ try{await navigator.clipboard.writeText(link);$("bInv").textContent="คัดลอกแล้ว!";}
+ catch{prompt("คัดลอกลิงก์นี้ส่งให้เพื่อน",link);}
+ setTimeout(()=>$("bInv").textContent="คัดลอกลิงก์ชวนเพื่อน",1800);
+};
+
+
+/* =====================================================================
+   ระบบสัมผัสบนมือถือ
+   1 กันกดซ้ำจากการแตะสองครั้งเร็ว ๆ และ ghost click หลังแตะ
+   2 แตะที่นั่งว่างเพื่อเข้าร่วม หรือชวนเพื่อนถ้านั่งอยู่แล้ว
+   3 ปุ่มลงเงินด่วนด้านขวา
+   4 อีโมจิตอบโต้ ส่งผ่านช่อง realtime เดิม ไม่แตะฐานข้อมูลและไม่แตะตรรกะเกม
+   ===================================================================== */
+let tapEl=null,tapAt=0;
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button,.p.empty");
+ if(!b)return;
+ const now=Date.now();
+ if(b===tapEl&&now-tapAt<350){e.stopImmediatePropagation();e.preventDefault();return;}
+ tapEl=b;tapAt=now;
+},true);
+
+/* แตะที่นั่งว่าง */
+$("ps").addEventListener("click",e=>{
+ if(!e.target.closest(".p.empty")||!room)return;
+ if(mySeat===null){$("lob").classList.remove("hide");paintLobbySeats();}
+ else $("bInv").click();
+});
+
+/* ปุ่มลงเงินด่วน: ตั้งจำนวนอย่างเดียว ยังไม่ส่งคำสั่ง */
+$("rq").addEventListener("click",e=>{
+ const b=e.target.closest("button");
+ if(!b||!legal)return;
+ const v=presetVal(b.dataset.p);
+ $("am").value=v;$("sl").value=v;
+ renderActions();
+});
+
+/* อีโมจิ */
+const EMO=["\u{1F600}","\u{1F602}","\u{1F60E}","\u{1F62E}","\u{1F621}","\u{1F44D}","\u{1F525}","\u{1F4B0}"];
+$("emol").innerHTML=EMO.map(x=>'<button type="button">'+x+"</button>").join("");
+$("bEmo").onclick=()=>$("emol").classList.toggle("on");
+$("emol").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ $("emol").classList.remove("on");
+ const x=b.textContent;
+ if(mySeat!==null)showEmoji(mySeat,x);
+ if(chan)try{chan.send({type:"broadcast",event:"emo",payload:{seat:mySeat,e:x}});}catch{}
+});
+function showEmoji(seat,x){
+ const el=fxSeat(seat),L=$("fx");
+ if(!el||!L)return;
+ const c=fxCenter(el);if(!c)return;
+ const d=document.createElement("div");
+ d.className="emo";d.textContent=x;
+ d.style.transform="translate("+(c.x-16)+"px,"+(c.y-46)+"px)";
+ L.appendChild(d);
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  d.style.transition="transform 1.4s cubic-bezier(.2,.8,.3,1),opacity 1.4s ease .3s";
+  d.style.transform="translate("+(c.x-16)+"px,"+(c.y-112)+"px) scale(1.35)";
+  d.style.opacity="0";
+ }));
+ setTimeout(()=>d.remove(),1800);
+}
+
+/* ---------- ปุ่มเดิมพัน ---------- */
+$("sl").oninput=()=>{$("am").value=$("sl").value;};
+$("am").oninput=()=>{$("sl").value=$("am").value;};
+function presetVal(p){
+ if(!legal)return 0;
+ const l=legal;
+ const v=p==="max"?l.maxTo:Math.round((l.potTotal+l.toCall*2)*Number(p))+l.toCall;
+ return Math.max(l.minTo,Math.min(l.maxTo,v));
+}
+document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{
+ if(!legal)return;
+ const v=presetVal(b.dataset.p);
+ $("am").value=v;$("sl").value=v;
+});
+async function act(type,amount){
+ if(busyAct)return;
+ busyAct=true;renderActions();
+ try{applyState(await call("act",{room_id:room.id,action:type,amount}));}
+ catch(e){log("ส่งคำสั่งไม่สำเร็จ: "+esc(e.message),"e");scheduleSync(50);}
+ finally{busyAct=false;closeBet();renderActions();}
+}
+$("aF").onclick=()=>act("FOLD");
+$("aK").onclick=()=>act(legal&&legal.toCall>0?"CALL":"CHECK");
+$("aR").onclick=()=>{
+ if(!legal)return;
+ const l=legal,v=Math.max(l.minTo,Math.min(l.maxTo,Math.floor(Number($("am").value)||l.minTo)));
+ if(l.canBet)act("BET",v);else if(l.canRaise)act("RAISE",v);else act("ALL_IN");
+};
+
+/* ---------- บูต ---------- */
+(async function boot(){
+ $("nm").value=NAME||"";
+ paintSndBtn();
+ const qs=new URLSearchParams(location.search);
+ const q=(qs.get("r")||"").toUpperCase();
+ const oc=(qs.get("owner")||"").toUpperCase();
+ if(q)$("cd").value=q;
+ try{
+  const p=await call("ping");
+  setOwner(p.is_owner);
+  stx("x2","server ok · engine "+p.engine,true);
+ }catch(e){
+  stx("x2","server: "+e.message,false);
+  $("wn").innerHTML=`<b>ต่อเซิร์ฟเวอร์ไม่ได้</b><br>${esc(e.message)}`;
+  return;
+ }
+
+ /* ลิงก์ยืนยันเจ้าของห้อง */
+ if(oc&&!IS_OWNER){
+  try{
+   await call("claim_owner",{name:NAME||"owner",code:oc});
+   setOwner(true);
+   $("wn").innerHTML="<b>ยืนยันแล้ว คุณคือเจ้าของห้อง</b><br>ตั้งรหัสห้องแล้วกด \"สร้างห้อง\" เพื่อเปิดโต๊ะ";
+  }catch(e){
+   $("wn").innerHTML=`<b>ยืนยันเจ้าของห้องไม่สำเร็จ</b><br>${esc(e.message)}`;
+  }
+  setUrl(location.pathname+(q?"?r="+encodeURIComponent(q):""));
+ }
+
+ /* มีลิงก์ชวนมา + มีชื่อเก็บไว้ -> เข้าห้องนั้นให้เลย */
+ if(q&&NAME){
+  try{await enterTable(await call("join",{name:NAME,code:q}));return;}catch(e){
+   $("wn").innerHTML=`<b>เข้าห้อง ${esc(q)} ไม่ได้</b><br>${esc(e.message)}`;
+  }
+ }
+ /* เคยนั่งโต๊ะไหนไว้ -> กลับเข้าโต๊ะเดิม (sync ไม่สร้างที่นั่งใหม่) */
+ const last=localStorage.getItem("pr_room");
+ if(last&&!q){
+  try{
+   const st=await call("sync",{room_id:last});
+   if(st.me&&st.me.seat!==null){await enterTable(st);return;}
+  }catch{localStorage.removeItem("pr_room");}
+ }
+})();
+</script>
+</body>
+</html>
