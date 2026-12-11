@@ -450,7 +450,13 @@ body.atable .inroom{display:inline-block!important}
  .btn-d{right:1px}
 
  /* ฮีโร่: ชิปเดิมพันขึ้นไปอยู่เหนือไพ่ นาฬิกาใช้ของแถบล่างพอ */
- .p.hero .bet{top:-19px}
+ .p.hero .bet{top:-22px}
+ /* ที่นั่งข้าง ๆ: วางกองชิปไว้ข้างรูปโปรไฟล์ด้านที่หันเข้ากลางโต๊ะ */
+ .s1 .bet,.s2 .bet{top:13px;bottom:auto;left:100%;right:auto;transform:none}
+ .s4 .bet,.s5 .bet{top:13px;bottom:auto;right:100%;left:auto;transform:none}
+ .s3 .bet{bottom:-16px}
+ .bet u{width:16px;height:16px}
+ .bet b{font-size:10px;padding:2px 8px}
  .clk{width:36px;height:36px;top:-9px}
  .clk b{font-size:14px}
  .p.hero .clk{display:grid;width:46px;height:46px;
@@ -629,11 +635,18 @@ body.atable .emoq{display:block}
 #rq button:active{filter:brightness(1.3)}
 
 /* ---------- ชิปหน้าป้ายเดิมพัน ---------- */
-.bet:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;
- margin-right:5px;vertical-align:-1px;
- background:repeating-conic-gradient(#7a1f1f 0 22deg,#e8706f 22deg 44deg);
- box-shadow:inset 0 0 0 1.5px #e8706f,0 1px 2px #0008}
 .p .av{box-shadow:0 0 0 3px #0b141fcc,0 0 0 4px #ffffff24,0 5px 14px #000a}
+
+/* ---------- เดิมพัน: กองชิปจริงวางบนโต๊ะ + กล่องตัวเลขข้าง ๆ ---------- */
+.bet{background:none;border:0;padding:0;border-radius:0;white-space:nowrap;
+ display:flex;align-items:center;gap:6px;font-size:0;
+ filter:drop-shadow(0 4px 7px #000a)}
+.bet u{display:block;width:18px;height:18px;border-radius:50%;flex:0 0 auto;
+ background:repeating-conic-gradient(#b32a2a 0 24deg,#f2f5f7 24deg 48deg);
+ box-shadow:inset 0 0 0 3px #dd4040,inset 0 0 0 4px #ffffffd9,
+  0 2px 0 #8d2020,0 4px 0 #ab2a2a,0 6px 0 #8d2020,0 7px 5px #000b}
+.bet b{display:block;background:#0b1620ec;border:1px solid #ffffff26;border-radius:8px;
+ padding:3px 9px;font-size:11px;font-weight:900;color:#f0f5f7;letter-spacing:.3px}
 
 /* ตำแหน่งของปุ่มด่วนกับอีโมจิตามขนาดจอ วางท้ายสุดกันโดนกฎอื่นทับ */
 @media (max-width:760px) and (orientation:portrait){
@@ -1049,7 +1062,7 @@ function render(){
 
   const pos=pl&&pl.position?`<div class="bdg">${esc(pl.position)}</div>`:"";
   const dealer=h&&h.button_seat===seat?`<div class="btn-d">D</div>`:"";
-  const betv=pl&&!h.complete&&pl.bet>0?`<div class="bet">${F(pl.bet)}</div>`:"";
+  const betv=pl&&!h.complete&&pl.bet>0?`<div class="bet"><u></u><b>${F(pl.bet)}</b></div>`:"";
   let clk="";
   if(h&&!h.complete&&h.actor_seat===seat&&h.act_deadline){
    const left=Math.max(0,Math.round((new Date(h.act_deadline)-Date.now())/1000));
