@@ -471,13 +471,14 @@ body.atable .inroom{display:inline-block!important}
 
  /* จบมือแล้วเปิดไพ่: ยกไพ่ของคนอื่นมาวางบนสักหลาด ขนาดใกล้เคียงของเรา */
  .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 13px);left:50%;right:auto;
-  margin:0 0 0 -49px;gap:6px;z-index:9}
+  margin:0 0 0 -35px;gap:0;z-index:9}
  .p.show:not(.hero) .pc .c{width:46px;border-radius:7px;
   box-shadow:0 7px 16px #000c,inset 0 0 0 2px #fff}
  .p.show:not(.hero) .pc .c i{font-size:12px;left:4px;top:3px}
  .p.show:not(.hero) .pc .c b{font-size:30px;inset:14px 3px 3px}
- .p.show:not(.hero) .pc .c:first-child{transform:rotate(-6deg)}
- .p.show:not(.hero) .pc .c:last-child{transform:rotate(6deg)}
+ /* ซ้อนกันครึ่งใบแบบโต๊ะจริง กินที่น้อยลง ไม่ชิดขอบจอ */
+ .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
+ .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-22px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:calc(100% + 3px);bottom:auto}
 
  /* กองชิปเดิมพัน: ออกจากป้ายผู้เล่น ไปวางบนสักหลาดฝั่งที่หันเข้ากลางโต๊ะ
@@ -582,13 +583,13 @@ body.atable .inroom{display:inline-block!important}
  .p.hero .np{min-width:130px;margin-top:0;padding:4px 10px;border-color:#d5b77a66}
  .p.hero .st{font-size:13px}
  .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 11px);left:50%;right:auto;
-  margin:0 0 0 -40px;gap:5px;z-index:9}
+  margin:0 0 0 -29px;gap:0;z-index:9}
  .p.show:not(.hero) .pc .c{width:38px;border-radius:6px;
   box-shadow:0 5px 13px #000c,inset 0 0 0 2px #fff}
  .p.show:not(.hero) .pc .c i{font-size:10px;left:3px;top:2px}
  .p.show:not(.hero) .pc .c b{font-size:25px;inset:12px 2px 2px}
- .p.show:not(.hero) .pc .c:first-child{transform:rotate(-6deg)}
- .p.show:not(.hero) .pc .c:last-child{transform:rotate(6deg)}
+ .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
+ .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-18px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
  /* แนวนอนแน่นกว่า: ไพ่ของสองที่นั่งล่างไปวางข้าง ๆ ด้านนอก ไม่ชนไพ่กลางโต๊ะและป้ายชื่อแถวบน */
  .p.s1.show:not(.hero) .pc{top:0;bottom:auto;left:auto;right:calc(100% + 5px);margin:0}
@@ -747,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0012">
+ <header class="top" data-build="20261214-0025">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -799,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0012</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0025</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
