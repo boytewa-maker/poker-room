@@ -66,6 +66,10 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .pc{display:flex;gap:3px;margin:-8px 0 -3px;z-index:2}
 .pc .c{width:27px;border-radius:3px}.pc .c i{font-size:8px;left:3px;top:2px}.pc .c b{font-size:17px;inset:7px 2px 2px}
 .p.hero .pc .c{width:40px}.p.hero .pc .c i{font-size:12px}.p.hero .pc .c b{font-size:26px;inset:11px 2px 2px}
+/* ตอนเปิดไพ่จบมือ ไพ่ของคนอื่นโตเท่าของเรา จะได้ดูออกว่าชนะด้วยอะไร
+   จบมือแล้วไม่ต้องโชว์ป้ายตำแหน่งอีก ปล่อยที่ให้ไพ่ */
+.p.show:not(.hero) .bdg{display:none}
+.p.show .pc .c{width:40px}.p.show .pc .c i{font-size:12px}.p.show .pc .c b{font-size:26px;inset:11px 2px 2px}
 .np{margin-top:-2px;min-width:124px;text-align:center;border-radius:5px;padding:5px 8px;
  background:linear-gradient(180deg,#17212aee,#0b1118f2);border:1px solid #ffffff35;box-shadow:0 4px 9px #0007}
 .nm{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -81,7 +85,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .p.empty .av{border:1px dashed #e3e1d5aa;background:#172b35aa;font-size:24px;cursor:pointer}
 .p.empty .np{background:#17232ac9;border-style:dashed}
 .bdg{position:absolute;top:-6px;right:6px;background:#0e1a22;border:1px solid var(--gold);color:var(--gold);
- border-radius:3px;padding:2px 5px;font-size:8px;font-weight:900;z-index:4}
+ border-radius:4px;padding:2px 6px;font-size:10px;font-weight:900;letter-spacing:.4px;z-index:4;
+ text-shadow:0 1px 1px #0009;box-shadow:0 2px 5px #0008}
+/* แยกสีให้รู้ตำแหน่งได้ทันทีโดยไม่ต้องอ่าน */
+.bdg.sb{background:#17456f;border-color:#6fb2ea;color:#e6f2ff}
+.bdg.bb{background:#7d4a0f;border-color:#f4bc57;color:#ffefd4}
+.bdg.btn,.bdg.btnsb{background:#efe6cf;border-color:#fffdf6;color:#1b1407;text-shadow:none}
 .btn-d{position:absolute;top:46%;right:-4px;width:22px;height:22px;border-radius:50%;z-index:7;
  background:radial-gradient(circle at 35% 30%,#fff,#d9d2bd 60%,#9c9276);color:#1b2a33;
  font-size:10px;font-weight:900;display:grid;place-items:center;box-shadow:0 3px 6px #000a}
@@ -201,6 +210,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .p.lose .np{border-color:#ffffff1a;background:linear-gradient(180deg,#141a1eee,#0a0e12f2)}
 .p.lose .pc .c{filter:grayscale(1) brightness(.8)}
 .p.lose .bdg{border-color:#ffffff22;color:#9aa4a8}
+/* ชิปหมด: ยังนั่งอยู่ที่โต๊ะ แต่เป็นเงาเทา เล่นต่อไม่ได้ */
+.p.out{filter:grayscale(1) brightness(.5) drop-shadow(0 5px 5px #0007)}
+.p.out .av{opacity:.5}
+.p.out .np{border-color:#ffffff14;background:linear-gradient(180deg,#141a1eee,#0a0e12f2)}
+.p.out .sl{color:#e4a0a0;font-weight:900}
 .p.win{filter:drop-shadow(0 0 18px #f3cf7d55) drop-shadow(0 6px 5px #0007);z-index:8}
 .p.win .av{border-color:#f3cf7d;box-shadow:0 0 18px #f3cf7d66}
 /* ---------- v2: ป๊อบอัพผู้ชนะ ---------- */
@@ -370,7 +384,9 @@ body.atable .inroom{display:inline-block!important}
  .hn{font-size:8px}
  .pc{margin:-6px 0 -2px}
  .pc .c{width:21px}.pc .c i{font-size:6.5px;left:2px;top:1px}.pc .c b{font-size:13px;inset:6px 1px 1px}
- .bdg{top:-5px;right:3px;font-size:7px;padding:1px 4px}
+ .bdg{top:-18px;right:2px;font-size:9px;padding:2px 6px;border-radius:5px}
+ /* ที่นั่งบนสุดอยู่ชิดแถบหัวจอ ป้ายต้องอยู่ข้าง ๆ ไม่ใช่ด้านบน */
+ .s3 .bdg{top:0;right:-6px}
  .btn-d{width:19px;height:19px;font-size:9px;top:40%}
  .bet{font-size:9px;padding:2px 7px}
  .clk{font-size:8px;padding:2px 6px;top:-5px}
@@ -453,12 +469,23 @@ body.atable .inroom{display:inline-block!important}
  .s1{left:5px}.s2{left:4px}.s4{right:4px}.s5{right:5px}
  .btn-d{right:1px}
 
+ /* จบมือแล้วเปิดไพ่: ยกไพ่ของคนอื่นมาวางบนสักหลาด ขนาดใกล้เคียงของเรา */
+ .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 13px);left:50%;right:auto;
+  margin:0 0 0 -45px;gap:6px;z-index:9}
+ .p.show:not(.hero) .pc .c{width:42px;border-radius:6px;
+  box-shadow:0 7px 15px #000c,inset 0 0 0 2px #fff}
+ .p.show:not(.hero) .pc .c i{font-size:11px;left:4px;top:3px}
+ .p.show:not(.hero) .pc .c b{font-size:27px;inset:13px 3px 3px}
+ .p.show:not(.hero) .pc .c:first-child{transform:rotate(-6deg)}
+ .p.show:not(.hero) .pc .c:last-child{transform:rotate(6deg)}
+ .s3.show .pc{top:calc(100% + 3px);bottom:auto}
+
  /* กองชิปเดิมพัน: ออกจากป้ายผู้เล่น ไปวางบนสักหลาดฝั่งที่หันเข้ากลางโต๊ะ
     ไม่ทับไพ่ ไม่ทับป้ายตำแหน่ง ไม่ทับวงแหวนนับถอยหลัง */
  .p.hero .bet{top:auto;bottom:calc(100% + 38px);left:50%;right:auto;transform:translateX(-50%)}
- .s1 .bet{top:auto;bottom:calc(100% + 4px);left:calc(100% - 22px);right:auto;transform:none}
+ .s1 .bet{top:auto;bottom:calc(100% + 28px);left:calc(100% - 22px);right:auto;transform:none}
  .s2 .bet{top:calc(100% + 4px);bottom:auto;left:calc(100% - 22px);right:auto;transform:none}
- .s5 .bet{top:auto;bottom:calc(100% + 4px);right:calc(100% - 22px);left:auto;transform:none}
+ .s5 .bet{top:auto;bottom:calc(100% + 28px);right:calc(100% - 22px);left:auto;transform:none}
  .s4 .bet{top:calc(100% + 4px);bottom:auto;right:calc(100% - 22px);left:auto;transform:none}
  .s3 .bet{top:calc(100% + 6px);bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
  .bet u{width:16px;height:16px}
@@ -523,7 +550,7 @@ body.atable .inroom{display:inline-block!important}
  .st{font-size:12px;margin-top:1px;color:#7cc3ff}
  .sl{font-size:7px}
  .hn{font-size:8px}
- .bdg{top:-4px;right:2px;font-size:7px;padding:1px 4px}
+ .bdg{top:-10px;right:1px;font-size:8px;padding:1px 5px;border-radius:4px}
  .btn-d{width:17px;height:17px;font-size:8px;right:1px;top:36%}
  .bet{font-size:9px;padding:2px 6px}
  .clk{font-size:8px;padding:1px 5px;top:-4px}
@@ -554,11 +581,21 @@ body.atable .inroom{display:inline-block!important}
  .p.hero .pc .c:last-child{transform:rotate(6deg)}
  .p.hero .np{min-width:130px;margin-top:0;padding:4px 10px;border-color:#d5b77a66}
  .p.hero .st{font-size:13px}
+ .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 11px);left:50%;right:auto;
+  margin:0 0 0 -36px;gap:5px;z-index:9}
+ .p.show:not(.hero) .pc .c{width:34px;border-radius:5px;
+  box-shadow:0 5px 12px #000c,inset 0 0 0 2px #fff}
+ .p.show:not(.hero) .pc .c i{font-size:9px;left:3px;top:2px}
+ .p.show:not(.hero) .pc .c b{font-size:22px;inset:11px 2px 2px}
+ .p.show:not(.hero) .pc .c:first-child{transform:rotate(-6deg)}
+ .p.show:not(.hero) .pc .c:last-child{transform:rotate(6deg)}
+ .s3.show .pc{top:calc(100% + 2px);bottom:auto}
+
  /* กองชิปเดิมพันแนวนอน: วางบนสักหลาดฝั่งที่หันเข้ากลางโต๊ะเช่นกัน */
  .p.hero .bet{top:auto;bottom:34px;left:calc(100% + 8px);right:auto;transform:none}
- .s1 .bet{top:auto;bottom:calc(100% + 3px);left:calc(100% - 18px);right:auto;transform:none}
+ .s1 .bet{top:auto;bottom:calc(100% + 17px);left:calc(100% - 18px);right:auto;transform:none}
  .s2 .bet{top:calc(100% + 3px);bottom:auto;left:calc(100% - 18px);right:auto;transform:none}
- .s5 .bet{top:auto;bottom:calc(100% + 3px);right:calc(100% - 18px);left:auto;transform:none}
+ .s5 .bet{top:auto;bottom:calc(100% + 17px);right:calc(100% - 18px);left:auto;transform:none}
  .s4 .bet{top:calc(100% + 3px);bottom:auto;right:calc(100% - 18px);left:auto;transform:none}
  .s3 .bet{top:calc(100% + 4px);bottom:auto;left:50%;right:auto;transform:translateX(-50%)}
  .p.hero .bdg{top:-17px;right:0}
@@ -843,6 +880,17 @@ let NAME=localStorage.getItem("pr_name")||"";
 
 /* ---------- state ---------- */
 let room=null,seats=[],hand=null,legal=null,mySeat=null,nextInMs=null;
+/* โชว์ผลจบมือให้นานเท่ากันทุกมือ นับจากวินาทีที่ "เครื่องนี้" เห็นผลครั้งแรก
+   ไม่ใช่นับจากเวลาที่เซิร์ฟเวอร์ปิดมือ ซึ่งแต่ละเครื่องรู้ช้าเร็วไม่เท่ากัน */
+const SHOW_MS=5000;
+let shownHand=null,shownAt=0,iAmBusted=false;
+function showLeftMs(){return shownAt?Math.max(0,SHOW_MS-(Date.now()-shownAt)):SHOW_MS;}
+/* ชิปหมด = ยังนั่งอยู่ที่โต๊ะ แต่ไม่มีชิปและไม่ได้อยู่ในมือที่กำลังเล่น */
+function isBustedRow(row,h){
+ if(!row||row.is_bot||Number(row.stack)>0)return false;
+ return !(h&&!h.complete&&h.players&&h.players[String(row.seat)]);
+}
+function livePlayers(){return seats.filter(s=>!s.sitting_out&&Number(s.stack)>0);}
 let chan=null,prevBoard=0,prevHole={},best=[],tick=null,syncing=false,pendSync=null;
 let shownPopupFor=null,lastHandNo=0,busyAct=false;
 let sndTurn=false,sndHand=-1,sndTick=-1;
@@ -932,6 +980,10 @@ function applyState(st){
  if(!st||!st.room)return;
  room=st.room;seats=st.seats||[];hand=st.hand;legal=st.legal||null;
  mySeat=st.me?st.me.seat:null;nextInMs=st.next_in_ms;
+ if(hand&&hand.complete){if(shownHand!==hand.hand_no){shownHand=hand.hand_no;shownAt=Date.now();}}
+ else{shownHand=null;shownAt=0;}
+ const myRow=mySeat===null?null:seats.find(s=>s.seat===mySeat);
+ iAmBusted=isBustedRow(myRow,hand);
  if(st.me&&st.me.name)NAME=st.me.name;
  if(st.me&&"is_owner" in st.me)setOwner(st.me.is_owner);
  stx("x2","server ok",true);
@@ -1051,6 +1103,7 @@ function render(){
   const pl=h&&h.players?h.players[String(seat)]:null;
   const isIn=inHand.indexOf(seat)>=0;
   const isMe=row.is_me;
+  const busted=isBustedRow(row,h);
   const won=win&&win.indexOf(seat)>=0;
   const lost=win&&isIn&&!won;
   let cls="p "+slot;
@@ -1059,6 +1112,7 @@ function render(){
   if(pl&&pl.folded&&!(win))cls+=" fold";
   if(won)cls+=" win";
   if(lost)cls+=" lose";
+  if(busted)cls+=" out";
 
   /* ไพ่: ของเราเสมอ ของคนอื่นเฉพาะที่เซิร์ฟเวอร์ส่งมา (เปิดแล้ว) */
   let pcs="";
@@ -1067,13 +1121,16 @@ function render(){
    if(mine&&mine.length){
     const key=seat+":"+mine.join(",");
     const fresh=prevHole[seat]!==key;prevHole[seat]=key;
+    /* ไพ่ของคนอื่นที่เปิดแล้วตอนจบมือ ให้โตเท่าของเรา */
+    if(!isMe&&h.complete)cls+=" show";
     pcs=mine.map(c=>cardH(c,(fresh?"flip ":"")+(best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
    }else if(!pl||!pl.folded){
     pcs=backH("")+backH("");
    }
   }
 
-  const pos=pl&&pl.position?`<div class="bdg">${esc(pl.position)}</div>`:"";
+  const pos=pl&&pl.position
+   ?`<div class="bdg ${pl.position.replace(/[^A-Za-z]/g,"").toLowerCase()}">${esc(pl.position)}</div>`:"";
   const dealer=h&&h.button_seat===seat?`<div class="btn-d">D</div>`:"";
   const betv=pl&&!h.complete&&pl.bet>0?`<div class="bet"><u></u><b>${F(pl.bet)}</b></div>`:"";
   let clk="";
@@ -1083,7 +1140,7 @@ function render(){
    const tot=arow&&arow.is_bot?3:((room&&room.turn_seconds)||30);
    clk=`<div class="clk ${left<=10?"w":""}" style="--p:${Math.min(100,left/tot*100)}%"><b>${left}</b></div>`;
   }
-  const stt=pl?(pl.allin?"ALL-IN":pl.folded?"FOLD":""):row.sitting_out?"พักตา":"";
+  const stt=pl?(pl.allin?"ALL-IN":pl.folded?"FOLD":""):busted?"ชิปหมด":row.sitting_out?"พักตา":"";
   const netTxt=won&&h.result?`<div class="hn"><b>WINNER</b>+${F(h.result.bySeat[String(seat)])}</div>`:"";
 
   html+=`<div class="${cls}" data-seat="${seat}">${pos}${dealer}${betv}${clk}
@@ -1097,16 +1154,17 @@ function render(){
 
  /* ---- ข้อความกลางโต๊ะ ---- */
  let note="";
- const waiting=seats.filter(x=>!x.sitting_out).length<2;
+ const waiting=livePlayers().length<2;
  if(mySeat===null){
   $("nt").innerHTML="ชิปหมด คุณถูกลุกจากโต๊ะแล้ว — กด <b>โต๊ะ/ออก</b> แล้วเข้าห้องใหม่เพื่อซื้อเพิ่ม";
   renderActions();renderWinPopup();chipFx();return;
  }
- if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
+ if(iAmBusted&&!(h&&h.complete))
+  note="ชิปหมดแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>&#9201;</b> ดูประวัติแฮนด์ "+
+       "หรือ <b>โต๊ะ/ออก</b> &rarr; <b>ออกจากโต๊ะ</b> เพื่อซื้อชิปใหม่";
+ else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
  else if(!h)note="กด เริ่มมือต่อไป เพื่อแจกไพ่";
- else if(h.complete)note=nextInMs!==null&&nextInMs>0
-   ?`แจกมือใหม่ใน ${Math.ceil(nextInMs/1000)} วินาที`
-   :(room.auto_next_seconds?"กำลังแจกมือใหม่…":"จบมือแล้ว — กด เริ่มมือต่อไป");
+ else if(h.complete)note=nextNote();
  else if(mySeat!==null&&h.actor_seat===mySeat)note="ตาคุณแล้ว";
  else{
   const nm=(seats.find(s=>s.seat===h.actor_seat)||{}).display_name;
@@ -1245,15 +1303,15 @@ function renderActions(){
 
  /* จบมือหรือยังไม่เริ่ม -> โชว์ปุ่มเริ่มมือต่อไป แทนปุ่มเดิมพัน */
  const idle=!!room&&(!h||h.complete);
- const ready=seats.filter(s=>!s.sitting_out).length>=2;
+ const ready=livePlayers().length>=2;
  /* ห้องที่แจกมือใหม่เองอัตโนมัติ ไม่ต้องมีปุ่มเขียวมาบังโต๊ะเลย
     จะโผล่เฉพาะห้องที่ปิดการแจกอัตโนมัติไว้ (auto_next_seconds = 0) */
  const pending=nextInMs!==null&&nextInMs>0;
  const autoOn=!!(room&&room.auto_next_seconds);
- const canStart=idle&&ready&&mySeat!==null&&!pending&&!autoOn;
+ const canStart=idle&&ready&&mySeat!==null&&!iAmBusted&&!pending&&!autoOn;
  NX.style.display=canStart?"":"none";
  NX.disabled=busyAct;
- [F_,K,Rb,BT].forEach(b=>b.style.display=idle?"none":"");
+ [F_,K,Rb,BT].forEach(b=>b.style.display=idle||iAmBusted?"none":"");
 
  [F_,K,Rb,BT].forEach(b=>b.disabled=!turn||busyAct);
  sl.disabled=am.disabled=!turn||busyAct;
@@ -1302,6 +1360,18 @@ const BX=()=>document.querySelector(".bx");
 function closeBet(){const b=BX();if(b)b.classList.remove("open");document.body.classList.remove("betopen");const t=$("aBet");if(t)t.textContent="▲";}
 
 /* ---------- นาฬิกา ---------- */
+/* นับถอยหลังจบมือ ใช้เวลาของเครื่องเราเอง ทุกมือจึงได้เวลาดูผลเท่ากัน */
+function nextNote(){
+ const left=Math.ceil(showLeftMs()/1000);
+ if(left>0)return `แจกมือใหม่ใน ${left} วินาที`;
+ return room&&room.auto_next_seconds?"กำลังแจกมือใหม่…":"จบมือแล้ว — กด เริ่มมือต่อไป";
+}
+function paintNextNote(){
+ const h=hand;
+ if(!room||!h||!h.complete||mySeat===null)return;
+ const el=$("nt");const t=nextNote();
+ if(el&&el.innerHTML!==t)el.innerHTML=t;
+}
 function paintClock(){
  const h=hand;
  const el=$("tm");
@@ -1443,7 +1513,7 @@ function paintLobbySeats(){
    <button id="bCopy2">คัดลอกลิงก์</button>`;
   $("bCopy2").onclick=()=>$("bInv").click();
  }else cb.classList.add("hide");
- $("bStart").disabled=!room||seats.filter(s=>!s.sitting_out).length<2;
+ $("bStart").disabled=!room||livePlayers().length<2;
  $("wn").style.display=room?"none":"";
 }
 
@@ -1454,7 +1524,7 @@ async function enterTable(st){
  paintLobbySeats();
  if(tick)clearInterval(tick);
  tick=setInterval(()=>{doAdvance();},2000);
- if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();
+ if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();paintNextNote();
   if(nextInMs!==null&&nextInMs>0)nextInMs=Math.max(0,nextInMs-250);},250);
  localStorage.setItem("pr_room",room.id);
  setUrl("?r="+encodeURIComponent(room.code));
@@ -1484,7 +1554,7 @@ $("bNew").onclick=()=>guard("bNew",async()=>{
  if(want&&!/^[A-Za-z0-9][A-Za-z0-9-]{1,13}[A-Za-z0-9]$/.test(want.replace(/\s+/g,"-")))
   throw new Error("รหัสห้องใช้ได้เฉพาะ A-Z 0-9 และขีดกลาง ยาว 3-15 ตัว");
  await enterTable(await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
-  code:want,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:3}));
+  code:want,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
   `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
