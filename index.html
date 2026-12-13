@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0114">
+ <header class="top" data-build="20261214-0118">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0114</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0118</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -862,6 +862,29 @@ body.atable .emoq{display:block}
  <div id="hbody"><div class="hempty">กำลังโหลด…</div></div>
 </div></div>
 
+<script>
+/* ======================================================================
+   กันไฟล์เก่าค้างในเครื่อง: ถามเซิร์ฟเวอร์ว่าเวอร์ชันล่าสุดคืออะไร
+   ถ้าไม่ตรงกับไฟล์ที่เปิดอยู่ ให้โหลดใหม่เองทันที โดยคง ?r=รหัสห้อง ไว้
+   ถามผ่าน version.json ที่ต่อท้ายด้วยเวลา จึงไม่โดนแคชแน่นอน
+   ====================================================================== */
+(function(){
+ var top=document.querySelector(".top");
+ var mine=(top&&top.dataset.build)||"";
+ if(!mine)return;
+ fetch("version.json?t="+Date.now(),{cache:"no-store"})
+  .then(function(r){return r.ok?r.json():null;})
+  .then(function(v){
+   if(!v||!v.build||v.build===mine)return;
+   try{ if(sessionStorage.getItem("pr_upd")===v.build)return;
+        sessionStorage.setItem("pr_upd",v.build); }catch(e){}
+   var u=new URL(location.href);
+   u.searchParams.set("v",v.build);
+   location.replace(u.toString());
+  })
+  .catch(function(){});
+})();
+</script>
 <script type="module">
 import{createClient}from"https://esm.sh/@supabase/supabase-js@2";
 const URL_="https://nmjgoemjtspssarpoiqc.supabase.co";
