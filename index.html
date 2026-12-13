@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0118">
+ <header class="top" data-build="20261214-0130">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0118</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0130</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1823,10 +1823,14 @@ function presetVal(p){
  const v=p==="max"?l.maxTo:Math.round((l.potTotal+l.toCall*2)*Number(p))+l.toCall;
  return Math.max(l.minTo,Math.min(l.maxTo,v));
 }
+/* ปุ่มสัดส่วนในแผงล่าง: กดทีเดียวลงเงินเลย ไม่ต้องไปกด BET/RAISE ซ้ำ
+   ถ้าตานี้ลงเงินไม่ได้ (ได้แค่ call) ก็แค่ตั้งตัวเลขไว้เหมือนเดิม */
 document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{
- if(!legal)return;
+ if(!legal||busyAct)return;
  const v=presetVal(b.dataset.p);
  $("am").value=v;$("sl").value=v;
+ if(legal.canBet)act("BET",v);
+ else if(legal.canRaise)act("RAISE",v);
 });
 let actLock=0;
 async function act(type,amount){
