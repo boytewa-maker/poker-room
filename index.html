@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0222">
+ <header class="top" data-build="20261214-0233">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0222</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0233</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1171,6 +1171,20 @@ function onEvent(e){
  if(e.type==="HAND_STARTED"||e.type==="POT_SETTLED")scheduleSync(80);
 }
 
+/* ปุ่ม "เริ่มมือต่อไป" จะโผล่เมื่อไหร่ — ใช้ที่เดียวทั้งข้อความกลางโต๊ะและตัวปุ่ม
+   จะได้ไม่มีกรณีบอกให้กดปุ่ม แต่ปุ่มไม่โผล่
+   ห้องที่แจกอัตโนมัติ: ระหว่างมือจบไม่ต้องมีปุ่มมาบัง แต่ "ก่อนมือแรก" ต้องมีให้กด
+   เผื่อตัวแจกอัตโนมัติยังไม่ทำงาน จะได้ไม่ค้างอยู่หน้าโต๊ะเปล่า */
+function canStartHand(){
+ const h=hand;
+ if(!room||mySeat===null||iAmBusted)return false;
+ if(h&&!h.complete)return false;
+ if(livePlayers().length<2)return false;
+ if(nextInMs!==null&&nextInMs>0)return false;
+ if(h&&room.auto_next_seconds)return false;
+ return true;
+}
+
 /* ---------- ผู้ชนะ / ผู้แพ้ ---------- */
 function winnersOf(h){
  if(!h||!h.complete||!h.result)return null;
@@ -1302,7 +1316,9 @@ function render(){
   note="ชิปหมดแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>&#9201;</b> ดูประวัติแฮนด์ "+
        "หรือ <b>โต๊ะ/ออก</b> &rarr; <b>ออกจากโต๊ะ</b> เพื่อซื้อชิปใหม่";
  else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
- else if(!h)note="กด เริ่มมือต่อไป เพื่อแจกไพ่";
+ else if(!h)note=canStartHand()
+   ?"กด <b>เริ่มมือต่อไป</b> ด้านล่าง เพื่อแจกไพ่"
+   :"กำลังแจกไพ่มือแรก…";
  else if(h.complete)note=nextNote();
  else if(mySeat!==null&&h.actor_seat===mySeat)note="ตาคุณแล้ว";
  else{
@@ -1457,12 +1473,9 @@ function renderActions(){
 
  /* จบมือหรือยังไม่เริ่ม -> โชว์ปุ่มเริ่มมือต่อไป แทนปุ่มเดิมพัน */
  const idle=!!room&&(!h||h.complete);
- const ready=livePlayers().length>=2;
  /* ห้องที่แจกมือใหม่เองอัตโนมัติ ไม่ต้องมีปุ่มเขียวมาบังโต๊ะเลย
     จะโผล่เฉพาะห้องที่ปิดการแจกอัตโนมัติไว้ (auto_next_seconds = 0) */
- const pending=nextInMs!==null&&nextInMs>0;
- const autoOn=!!(room&&room.auto_next_seconds);
- const canStart=idle&&ready&&mySeat!==null&&!iAmBusted&&!pending&&!autoOn;
+ const canStart=canStartHand();
  NX.style.display=canStart?"":"none";
  NX.disabled=busyAct;
  [F_,K,Rb,BT].forEach(b=>b.style.display=idle||iAmBusted?"none":"");
@@ -1516,9 +1529,10 @@ function closeBet(){const b=BX();if(b)b.classList.remove("open");document.body.c
 /* ---------- นาฬิกา ---------- */
 /* นับถอยหลังจบมือ ใช้เวลาของเครื่องเราเอง ทุกมือจึงได้เวลาดูผลเท่ากัน */
 function nextNote(){
+ /* ห้องที่ปิดแจกอัตโนมัติ ไม่มีอะไรให้นับถอยหลัง บอกให้กดปุ่มไปเลย */
+ if(!room||!room.auto_next_seconds)return "จบมือแล้ว — กด <b>เริ่มมือต่อไป</b> ด้านล่าง";
  const left=Math.ceil(showLeftMs()/1000);
- if(left>0)return `แจกมือใหม่ใน ${left} วินาที`;
- return room&&room.auto_next_seconds?"กำลังแจกมือใหม่…":"จบมือแล้ว — กด เริ่มมือต่อไป";
+ return left>0?`แจกมือใหม่ใน ${left} วินาที`:"กำลังแจกมือใหม่…";
 }
 function paintNextNote(){
  const h=hand;
