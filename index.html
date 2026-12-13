@@ -759,7 +759,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0318">
+ <header class="top" data-build="20261214-0335">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -811,7 +811,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0318</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0335</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -828,10 +828,17 @@ body.atable .emoq{display:block}
     <option value="4">บอท 4 ตัว</option>
     <option value="5">บอท 5 ตัว</option>
    </select></div>
+  <div class="f" style="flex:1;min-width:132px"><label>ชิปเริ่มต้นต่อคน</label>
+   <select id="nstack">
+    <option value="1000">1,000 ชิป</option>
+    <option value="5000">5,000 ชิป</option>
+    <option value="10000" selected>10,000 ชิป</option>
+   </select></div>
   <button class="pri" id="bNew" style="min-height:44px">สร้างห้อง &#9654;</button>
  </div>
  <div class="info ownly blk" style="font-size:10px;color:#8b9a9e;margin:-8px 0 12px">
-  ระบบสุ่มรหัสห้องให้เอง · สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
+  ระบบสุ่มรหัสห้องให้เอง · บอด 50/100 ทุกห้อง (1,000 ชิป = 10 บอด · 10,000 ชิป = 100 บอด)<br>
+  สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
  </div>
 
  <div class="row" style="border-top:1px solid #ffffff14;padding-top:13px">
@@ -1737,10 +1744,12 @@ $("bJoin").onclick=()=>guard("bJoin",async()=>{
  await enterTable(await call("join",{name:nameNow(),code}));
 });
 $("bNew").onclick=()=>guard("bNew",async()=>{
+ const stack=Number(($("nstack")||{}).value||10000);
  await enterTable(await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
-  with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
+  starting_stack:stack,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
+  `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
   `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
 });
 $("lkOwner").onclick=()=>{$("claimBox").classList.remove("hide");$("oc").focus();};
