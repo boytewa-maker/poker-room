@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0037">
+ <header class="top" data-build="20261214-0102">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0037</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0102</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -897,7 +897,7 @@ function isBustedRow(row,h){
 function livePlayers(){return seats.filter(s=>!s.sitting_out&&Number(s.stack)>0);}
 let chan=null,prevBoard=0,prevHole={},best=[],tick=null,syncing=false,pendSync=null;
 let shownPopupFor=null,lastHandNo=0,busyAct=false;
-let sndTurn=false,sndHand=-1,sndTick=-1;
+let sndTurn=false,sndHand=-1,sndTick=-1,sndDeal=-1;
 let IS_OWNER=false;
 function setOwner(v){IS_OWNER=!!v;document.body.classList.toggle("owner",IS_OWNER);}
 function setUrl(u){try{history.replaceState(null,"",u);}catch{}}
@@ -919,6 +919,7 @@ let BUS=null;
 function ac(){
  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch{return null;}}
  if(AC.state==="suspended")AC.resume().catch(()=>{});
+ if(typeof decodeAll==="function")decodeAll();
  return AC;
 }
 /* รวมเสียงทุกชั้นผ่านตัวบีบเสียงก่อนออกลำโพง เสียงชิปที่ซ้อนกันหลายทีจะได้ไม่แตก */
@@ -971,17 +972,41 @@ function noise(t0,dur,vol,hz,q){
  src.connect(f);f.connect(g);g.connect(bus()||c.destination);
  src.start(t0);
 }
+/* ---------- ไฟล์เสียงจริงของโต๊ะ (ชิป/ไพ่) ----------
+   ดาวน์โหลดไว้ตั้งแต่เปิดหน้า แล้วถอดรหัสตอนผู้ใช้แตะจอครั้งแรก
+   ถ้าโหลดไม่ได้ (เน็ตมีปัญหา/เปิดจากไฟล์) จะตกไปใช้เสียงสังเคราะห์แทนเอง */
+const SFXSRC={chip:"sfx/chip.mp3",card:"sfx/card.mp3",allin:"sfx/allin.mp3"};
+const RAW={},BUF={};
+function decodeOne(k){
+ if(!AC||BUF[k]||!RAW[k])return;
+ try{AC.decodeAudioData(RAW[k].slice(0),b=>{BUF[k]=b;},()=>{});}catch{}
+}
+function decodeAll(){for(const k in SFXSRC)decodeOne(k);}
+for(const k of Object.keys(SFXSRC))
+ fetch(SFXSRC[k]).then(r=>r.ok?r.arrayBuffer():Promise.reject(new Error("http")))
+  .then(a=>{RAW[k]=a;decodeOne(k);}).catch(()=>{RAW[k]=null;});
+/* เล่นไฟล์เสียง สุ่มความเร็วนิดหน่อย เสียงซ้ำ ๆ จะได้ไม่เหมือนกันเป๊ะ */
+function sample(k,vol,r1,r2){
+ const c=ac(),b=BUF[k];if(!c||!b)return false;
+ const s=c.createBufferSource();s.buffer=b;
+ s.playbackRate.value=r1?(r2?rnd(r1,r2):r1):1;
+ const g=c.createGain();g.gain.value=vol==null?1:vol;
+ s.connect(g);g.connect(bus()||c.destination);
+ s.start();return true;
+}
 const SFX={
  /* ชิปดินเหนียวกระทบกัน: คลิกแหลมหลายทีถี่ ๆ ไม่ตรงจังหวะกัน แล้วปิดท้ายด้วยตัวทุ้มสั้น ๆ
     สุ่มความถี่กับจังหวะทุกครั้ง เสียงจึงไม่ซ้ำเดิมเหมือนหุ่นยนต์ */
- chip(){const c=ac();if(!c)return;const t=c.currentTime;
+ chip(){if(sample("chip",0.5,0.94,1.08))return;
+  const c=ac();if(!c)return;const t=c.currentTime;
   const k=3+Math.floor(Math.random()*3);
   for(let i=0;i<k;i++)
    noise(t+rnd(0,0.046),rnd(0.010,0.020),rnd(0.15,0.28),rnd(3100,6400),rnd(7,14));
   noise(t+0.004,0.055,0.13,rnd(230,330),3);
   noise(t+rnd(0.02,0.05),0.03,0.07,rnd(900,1400),5);},
  /* ไพ่ไถไปบนผ้า: ลมสั้น ๆ กวาดจากทุ้มขึ้นแหลม แล้วมีคลิกเบา ๆ ตอนไพ่ลงโต๊ะ */
- deal(){const c=ac();if(!c)return;const t=c.currentTime;
+ deal(){if(sample("card",0.62,0.95,1.07))return;
+  const c=ac();if(!c)return;const t=c.currentTime;
   sweep(t,rnd(0.055,0.075),0.19,rnd(700,950),rnd(3600,5400),0.75,1.5);
   noise(t+0.052,0.012,0.13,rnd(4000,6200),9);},
  turn(){const c=ac();if(!c)return;const t=c.currentTime;
@@ -992,8 +1017,13 @@ const SFX={
  lose(){const c=ac();if(!c)return;const t=c.currentTime;
   tone(300,180,t,0.26,0.09,"sine");},
  /* ทิ้งไพ่: ลมกวาดจากแหลมลงทุ้ม เหมือนไถไพ่ออกจากตัว */
- fold(){const c=ac();if(!c)return;const t=c.currentTime;
-  sweep(t,0.085,0.13,rnd(2300,3000),rnd(600,850),0.7,1.1);}
+ fold(){if(sample("card",0.38,0.80,0.90))return;
+  const c=ac();if(!c)return;const t=c.currentTime;
+  sweep(t,0.085,0.13,rnd(2300,3000),rnd(600,850),0.7,1.1);},
+ /* กองกลางถูกผลักไปหาผู้ชนะ ใช้เสียงกองชิปใหญ่ */
+ allin(){if(sample("allin",0.6,0.97,1.03))return;
+  const c=ac();if(!c)return;const t=c.currentTime;
+  for(let i=0;i<9;i++)noise(t+rnd(0,0.30),rnd(0.012,0.026),rnd(0.10,0.22),rnd(2600,6000),rnd(6,13));}
 };
 function play(n){ if(!SND)return; if(!ac())return; try{SFX[n]&&SFX[n]();}catch{} }
 
@@ -1128,6 +1158,13 @@ function render(){
  if(board.length>prevBoard)play("deal");
  bdEl.innerHTML=bh;prevBoard=board.length;
 
+ /* เริ่มมือใหม่ = เสียงแจกไพ่สองใบ */
+ if(h&&!h.complete&&h.hand_no!==sndDeal){
+  sndDeal=h.hand_no;
+  if(prevBoard===0){play("deal");setTimeout(()=>play("deal"),150);}
+ }
+ if(!h)sndDeal=-1;
+
  /* ---- ที่นั่ง ---- */
  const hero=mySeat===null?0:mySeat;
  const max=room.max_seats||6;
@@ -1258,7 +1295,7 @@ function flyChips(from,to,value,o){
  const a=fxCenter(from),b=fxCenter(to);
  if(!a||!b)return;
  const n=FX_SLOW?1:fxCount(value),tier=fxTier(value),dur=FX_SLOW?120:(o.dur||520);
- play("chip");
+ play(o.snd||"chip");
  const half=(window.innerWidth<=650?13:18)/2;
  for(let i=0;i<n;i++){
   const c=document.createElement("div");
@@ -1328,7 +1365,8 @@ function chipFx(){
   Object.keys(by).forEach((k,i)=>{
    const amt=Number(by[k])||0;if(amt<=0)return;
    const el=fxSeat(k),p=fxPotEl();
-   if(el&&p)setTimeout(()=>flyChips(fxPotEl()||p,fxSeat(k)||el,amt,{dur:760,label:"+"+F(amt)}),sweepMs+i*170);
+   if(el&&p)setTimeout(()=>flyChips(fxPotEl()||p,fxSeat(k)||el,amt,
+    {dur:760,label:"+"+F(amt),snd:i===0?"allin":"chip"}),sweepMs+i*170);
   });
  }
 
@@ -1633,8 +1671,7 @@ $("aBet").onclick=()=>{const b=BX();if(!b)return;
  const open=b.classList.toggle("open");
  document.body.classList.toggle("betopen",open);
  $("aBet").textContent=open?"▼":"▲";};
-$("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();
- if(SND){play("deal");setTimeout(()=>play("chip"),260);}};
+$("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();};
 $("bClose").onclick=()=>{if(room)$("lob").classList.add("hide");};
 $("bLob").onclick=()=>{$("lob").classList.remove("hide");paintLobbySeats();};
 $("bHist").onclick=openHistory;
