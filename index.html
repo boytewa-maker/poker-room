@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0130">
+ <header class="top" data-build="20261214-0222">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0130</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0222</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1342,6 +1342,19 @@ let fxBets={},fxHandNo=-1,fxSettled=false;
 const fxSeat=s=>document.querySelector('.p[data-seat="'+s+'"]');
 const fxPotEl=()=>document.querySelector(".mid .pot");
 
+/* จุดเริ่มของชิปต้องเป็นของที่ "มองเห็นจริง"
+   ที่นั่งของเราบนมือถือซ่อนรูปโปรไฟล์ไว้ ถ้าไปอ้างรูปโปรไฟล์จะได้กรอบ 0x0
+   ชิปเลยไม่วิ่งและเสียงชิปก็ไม่ดังด้วย ต้องไล่หาไพ่หรือป้ายชื่อแทน */
+function fxAnchor(el){
+ if(!el)return null;
+ const cand=[el.querySelector(".av"),el.querySelector(".pc"),el.querySelector(".np"),el];
+ for(let i=0;i<cand.length;i++){
+  const c=cand[i];if(!c)continue;
+  const r=c.getBoundingClientRect();
+  if(r.width||r.height)return c;
+ }
+ return el;
+}
 function fxCenter(el){
  const L=$("fx");if(!L||!el)return null;
  const f=L.getBoundingClientRect(),r=el.getBoundingClientRect();
@@ -1355,9 +1368,10 @@ function flyChips(from,to,value,o){
  o=o||{};
  const L=$("fx");if(!L)return;
  const a=fxCenter(from),b=fxCenter(to);
+ /* ถึงวาดชิปไม่ได้ ก็ต้องได้ยินเสียงเสมอ จะได้ไม่เงียบหายไปแบบเดิมอีก */
+ play(o.snd||"chip");
  if(!a||!b)return;
  const n=FX_SLOW?1:fxCount(value),tier=fxTier(value),dur=FX_SLOW?120:(o.dur||520);
- play(o.snd||"chip");
  const half=(window.innerWidth<=650?13:18)/2;
  for(let i=0;i<n;i++){
   const c=document.createElement("div");
@@ -1416,7 +1430,7 @@ function chipFx(){
   if(v>was&&pot){
    const el=fxSeat(k);if(!el)return;
    sweepMs=FX_SLOW?120:560;
-   flyChips(el.querySelector(".av")||el,pot,v-was,{dur:540});
+   flyChips(fxAnchor(el),pot,v-was,{dur:540});
   }
  });
 
