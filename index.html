@@ -98,13 +98,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 #fx{position:absolute;inset:0;pointer-events:none;z-index:9;overflow:hidden}
 .chip{position:absolute;left:0;top:0;width:18px;height:18px;border-radius:50%;
  will-change:transform,opacity;
- background:repeating-conic-gradient(var(--cd) 0 18deg,var(--cl) 18deg 36deg);
- box-shadow:0 2px 5px #000a,inset 0 0 0 3px var(--cl),inset 0 0 0 4px #0000004d}
-.chip.c0{--cd:#8c959b;--cl:#e8eef1}
-.chip.c1{--cd:#1f6f3f;--cl:#49c77f}
-.chip.c5{--cd:#1d4e86;--cl:#4f9ae8}
-.chip.k1{--cd:#7a1f1f;--cl:#e05a5a}
-.chip.k5{--cd:#6b5410;--cl:#f0cf7c}
+ background:repeating-conic-gradient(var(--cd,#8c959b) 0 18deg,var(--cl,#e8eef1) 18deg 36deg);
+ box-shadow:0 2px 5px #000a,inset 0 0 0 3px var(--cl,#e8eef1),inset 0 0 0 4px #0000004d}
+/* สีชิปตามมูลค่า ใช้ร่วมกันทั้งชิปที่วิ่งและกองชิปข้างที่นั่ง */
+.d1{--cd:#6f9499;--cl:#f2f6f7}
+.d5{--cd:#c0341f;--cl:#f0b73f}
+.d10{--cd:#3f8fd0;--cl:#f3e3bd}
+.d20{--cd:#d44a8e;--cl:#f8bcd8}
+.d25{--cd:#2e9b4e;--cl:#e9f6e5}
+.d50{--cd:#2742b0;--cl:#bfe38f}
+.d100{--cd:#17181c;--cl:#e6d7b0}
+.d500{--cd:#4b2a74;--cl:#c6abe6}
+.d1000{--cd:#d2914f;--cl:#f7e1b2}
 .fxtx{position:absolute;left:0;top:0;font-size:13px;font-weight:900;color:#f3cf7d;
  text-shadow:0 2px 6px #000,0 0 12px #f3cf7d55;white-space:nowrap;will-change:transform,opacity}
 @media(max-width:650px){.chip{width:13px;height:13px;box-shadow:0 1px 3px #000a,inset 0 0 0 2px var(--cl)}
@@ -272,6 +277,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .hempty{text-align:center;font-size:11px;color:#9fb0b6;padding:22px}
 .top button.hbtn{border-color:#d5b77a66;color:#f1d28d}
 .ownly{display:none!important}
+body.owner #x4{display:inline-block!important}
 body.owner .ownly{display:flex!important}
 body.owner .ownly.inroom{display:none!important}
 body.owner.atable .ownly.inroom{display:inline-block!important}
@@ -696,9 +702,9 @@ body.atable .emoq{display:block}
  display:flex;align-items:center;gap:6px;font-size:0;
  filter:drop-shadow(0 4px 7px #000a)}
 .bet u{display:block;width:18px;height:18px;border-radius:50%;flex:0 0 auto;
- background:repeating-conic-gradient(#b32a2a 0 24deg,#f2f5f7 24deg 48deg);
- box-shadow:inset 0 0 0 3px #dd4040,inset 0 0 0 4px #ffffffd9,
-  0 2px 0 #8d2020,0 4px 0 #ab2a2a,0 6px 0 #8d2020,0 7px 5px #000b}
+ background:repeating-conic-gradient(var(--cd,#b32a2a) 0 24deg,var(--cl,#f2f5f7) 24deg 48deg);
+ box-shadow:inset 0 0 0 3px var(--cd,#b32a2a),inset 0 0 0 4px #ffffffd9,
+  0 2px 0 #00000066,0 4px 0 var(--cd,#b32a2a),0 6px 0 #00000066,0 7px 5px #000b}
 .bet b{display:block;background:#0b1620ec;border:1px solid #ffffff26;border-radius:8px;
  padding:3px 9px;font-size:11px;font-weight:900;color:#f0f5f7;letter-spacing:.3px}
 
@@ -748,7 +754,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0243">
+ <header class="top" data-build="20261214-0305">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +806,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0243</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0305</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1089,7 +1095,9 @@ function paintSndStat(){
  const n=keys.filter(k=>BUF[k]).length,bad=keys.filter(k=>RAW[k]===null).length;
  const st=!AC?"แตะจอเพื่อเปิดเสียง":AC.state==="running"?"เสียงพร้อม":"เสียงรอปลดล็อก";
  el.textContent=`build ${bd} · เสียง ${n}/${keys.length}${bad?" (โหลดไม่ได้ "+bad+")":""} · ${st}`;
- el.className="stx "+(n===keys.length&&AC&&AC.state==="running"?"ok":bad?"bad":"");
+ /* อย่าเขียนทับคลาส ownly ไม่งั้นป้ายจะโผล่ให้คนอื่นเห็น */
+ el.classList.toggle("ok",n===keys.length&&!!AC&&AC.state==="running");
+ el.classList.toggle("bad",bad>0);
 }
 setInterval(paintSndStat,900);paintSndStat();
 
@@ -1283,7 +1291,8 @@ function render(){
   const pos=pl&&pl.position
    ?`<div class="bdg ${pl.position.replace(/[^A-Za-z]/g,"").toLowerCase()}">${esc(pl.position)}</div>`:"";
   const dealer=h&&h.button_seat===seat?`<div class="btn-d">D</div>`:"";
-  const betv=pl&&!h.complete&&pl.bet>0?`<div class="bet"><u></u><b>${F(pl.bet)}</b></div>`:"";
+  const betv=pl&&!h.complete&&pl.bet>0
+   ?`<div class="bet"><u class="${fxTier(pl.bet)}"></u><b>${F(pl.bet)}</b></div>`:"";
   let clk="";
   if(h&&!h.complete&&h.actor_seat===seat&&h.act_deadline){
    const left=Math.max(0,Math.round((new Date(h.act_deadline)-Date.now())/1000));
@@ -1375,7 +1384,9 @@ function fxCenter(el){
  if(!r.width&&!r.height)return null;
  return{x:r.left-f.left+r.width/2,y:r.top-f.top+r.height/2};
 }
-const fxTier=v=>v>=5000?"k5":v>=1000?"k1":v>=500?"c5":v>=100?"c1":"c0";
+/* เลือกสีชิปจากมูลค่าที่ใหญ่ที่สุดที่ใส่ได้ ตามชุดชิปจริง 1/5/10/20/25/50/100/500/1000 */
+const fxTier=v=>v>=1000?"d1000":v>=500?"d500":v>=100?"d100":v>=50?"d50"
+ :v>=25?"d25":v>=20?"d20":v>=10?"d10":v>=5?"d5":"d1";
 const fxCount=v=>Math.max(1,Math.min(5,Math.round(Math.log10(Math.max(Number(v)||1,1)))));
 
 function flyChips(from,to,value,o){
