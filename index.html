@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0025">
+ <header class="top" data-build="20261214-0037">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0025</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0037</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -915,10 +915,22 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
    เว็บจึงยังเป็นไฟล์เดียว ไม่กินเน็ตเพิ่ม และเล่นได้แม้เน็ตช้า
    ===================================================================== */
 let AC=null,SND=localStorage.getItem("pr_snd")!=="0";
+let BUS=null;
 function ac(){
  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch{return null;}}
  if(AC.state==="suspended")AC.resume().catch(()=>{});
  return AC;
+}
+/* รวมเสียงทุกชั้นผ่านตัวบีบเสียงก่อนออกลำโพง เสียงชิปที่ซ้อนกันหลายทีจะได้ไม่แตก */
+function bus(){
+ const c=ac();if(!c)return null;
+ if(!BUS){
+  const k=c.createDynamicsCompressor();
+  k.threshold.value=-18;k.knee.value=22;k.ratio.value=7;k.attack.value=0.003;k.release.value=0.12;
+  const g=c.createGain();g.gain.value=0.9;
+  k.connect(g);g.connect(c.destination);BUS=k;
+ }
+ return BUS;
 }
 function env(g,t0,dur,vol){
  g.gain.setValueAtTime(0.0001,t0);
@@ -932,8 +944,22 @@ function tone(f1,f2,t0,dur,vol,type){
  o.frequency.setValueAtTime(f1,t0);
  if(f2&&f2!==f1)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);
  env(g,t0,dur,vol);
- o.connect(g);g.connect(c.destination);
+ o.connect(g);g.connect(bus()||c.destination);
  o.start(t0);o.stop(t0+dur+0.02);
+}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+/* เสียงลมที่กวาดความถี่ ใช้ทำเสียงไพ่ไถบนผ้า */
+function sweep(t0,dur,vol,hz1,hz2,q,shape){
+ const c=ac();if(!c)return;
+ const n=Math.floor(c.sampleRate*dur),b=c.createBuffer(1,Math.max(n,1),c.sampleRate),d=b.getChannelData(0);
+ for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,shape||1.3);
+ const src=c.createBufferSource();src.buffer=b;
+ const f=c.createBiquadFilter();f.type="bandpass";f.Q.value=q||1;
+ f.frequency.setValueAtTime(Math.max(60,hz1),t0);
+ f.frequency.exponentialRampToValueAtTime(Math.max(60,hz2||hz1),t0+dur);
+ const g=c.createGain();env(g,t0,dur,vol);
+ src.connect(f);f.connect(g);g.connect(bus()||c.destination);
+ src.start(t0);
 }
 function noise(t0,dur,vol,hz,q){
  const c=ac();if(!c)return;
@@ -942,14 +968,22 @@ function noise(t0,dur,vol,hz,q){
  const src=c.createBufferSource();src.buffer=b;
  const f=c.createBiquadFilter();f.type="bandpass";f.frequency.value=hz;f.Q.value=q||1;
  const g=c.createGain();env(g,t0,dur,vol);
- src.connect(f);f.connect(g);g.connect(c.destination);
+ src.connect(f);f.connect(g);g.connect(bus()||c.destination);
  src.start(t0);
 }
 const SFX={
+ /* ชิปดินเหนียวกระทบกัน: คลิกแหลมหลายทีถี่ ๆ ไม่ตรงจังหวะกัน แล้วปิดท้ายด้วยตัวทุ้มสั้น ๆ
+    สุ่มความถี่กับจังหวะทุกครั้ง เสียงจึงไม่ซ้ำเดิมเหมือนหุ่นยนต์ */
  chip(){const c=ac();if(!c)return;const t=c.currentTime;
-  noise(t,0.055,0.30,2600,1.6);noise(t+0.045,0.05,0.20,1900,1.6);},
+  const k=3+Math.floor(Math.random()*3);
+  for(let i=0;i<k;i++)
+   noise(t+rnd(0,0.046),rnd(0.010,0.020),rnd(0.15,0.28),rnd(3100,6400),rnd(7,14));
+  noise(t+0.004,0.055,0.13,rnd(230,330),3);
+  noise(t+rnd(0.02,0.05),0.03,0.07,rnd(900,1400),5);},
+ /* ไพ่ไถไปบนผ้า: ลมสั้น ๆ กวาดจากทุ้มขึ้นแหลม แล้วมีคลิกเบา ๆ ตอนไพ่ลงโต๊ะ */
  deal(){const c=ac();if(!c)return;const t=c.currentTime;
-  noise(t,0.10,0.16,1200,0.8);tone(300,120,t,0.09,0.05,"triangle");},
+  sweep(t,rnd(0.055,0.075),0.19,rnd(700,950),rnd(3600,5400),0.75,1.5);
+  noise(t+0.052,0.012,0.13,rnd(4000,6200),9);},
  turn(){const c=ac();if(!c)return;const t=c.currentTime;
   tone(880,880,t,0.11,0.16,"sine");tone(1320,1320,t+0.10,0.14,0.13,"sine");},
  tick(){const c=ac();if(!c)return;tone(1250,1250,c.currentTime,0.045,0.11,"square");},
@@ -957,7 +991,9 @@ const SFX={
   [523,659,784,1047].forEach((f,i)=>tone(f,f,t+i*0.085,0.22,0.15,"triangle"));},
  lose(){const c=ac();if(!c)return;const t=c.currentTime;
   tone(300,180,t,0.26,0.09,"sine");},
- fold(){const c=ac();if(!c)return;noise(c.currentTime,0.07,0.12,800,0.9);}
+ /* ทิ้งไพ่: ลมกวาดจากแหลมลงทุ้ม เหมือนไถไพ่ออกจากตัว */
+ fold(){const c=ac();if(!c)return;const t=c.currentTime;
+  sweep(t,0.085,0.13,rnd(2300,3000),rnd(600,850),0.7,1.1);}
 };
 function play(n){ if(!SND)return; if(!ac())return; try{SFX[n]&&SFX[n]();}catch{} }
 
@@ -1597,7 +1633,8 @@ $("aBet").onclick=()=>{const b=BX();if(!b)return;
  const open=b.classList.toggle("open");
  document.body.classList.toggle("betopen",open);
  $("aBet").textContent=open?"▼":"▲";};
-$("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();if(SND)play("turn");};
+$("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();
+ if(SND){play("deal");setTimeout(()=>play("chip"),260);}};
 $("bClose").onclick=()=>{if(room)$("lob").classList.add("hide");};
 $("bLob").onclick=()=>{$("lob").classList.remove("hide");paintLobbySeats();};
 $("bHist").onclick=openHistory;
