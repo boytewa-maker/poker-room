@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0102">
+ <header class="top" data-build="20261214-0114">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0102</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0114</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -915,9 +915,17 @@ const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
    เว็บจึงยังเป็นไฟล์เดียว ไม่กินเน็ตเพิ่ม และเล่นได้แม้เน็ตช้า
    ===================================================================== */
 let AC=null,SND=localStorage.getItem("pr_snd")!=="0";
+/* iPhone: ถ้าสวิตช์ข้างเครื่องอยู่ที่โหมดเงียบ Safari จะปิดเสียงเว็บทั้งหมด
+   ประกาศให้เป็นเสียงประเภท playback เสียงโต๊ะจึงดังแม้เครื่องเงียบอยู่ */
+function audioSessionPlayback(){
+ try{ if(navigator.audioSession&&navigator.audioSession.type!=="playback")
+  navigator.audioSession.type="playback"; }catch{}
+}
 let BUS=null;
 function ac(){
+ audioSessionPlayback();
  if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)();}catch{return null;}}
+ audioSessionPlayback();
  if(AC.state==="suspended")AC.resume().catch(()=>{});
  if(typeof decodeAll==="function")decodeAll();
  return AC;
@@ -1012,8 +1020,14 @@ const SFX={
  turn(){const c=ac();if(!c)return;const t=c.currentTime;
   tone(880,880,t,0.11,0.16,"sine");tone(1320,1320,t+0.10,0.14,0.13,"sine");},
  tick(){const c=ac();if(!c)return;tone(1250,1250,c.currentTime,0.045,0.11,"square");},
+ /* ชนะ: สามโน้ตไล่ขึ้นดังชัด แล้วค้างเป็นคอร์ดเบา ๆ ฟังออกทันทีว่าได้กองกลาง */
  win(){const c=ac();if(!c)return;const t=c.currentTime;
-  [523,659,784,1047].forEach((f,i)=>tone(f,f,t+i*0.085,0.22,0.15,"triangle"));},
+  [[784,0],[988,0.11],[1319,0.22]].forEach(function(d){
+   tone(d[0],d[0],t+d[1],0.34,0.30,"triangle");
+   tone(d[0]*2,d[0]*2,t+d[1],0.16,0.07,"sine");
+  });
+  tone(659,659,t+0.34,0.62,0.13,"sine");
+  tone(988,988,t+0.34,0.62,0.10,"sine");},
  lose(){const c=ac();if(!c)return;const t=c.currentTime;
   tone(300,180,t,0.26,0.09,"sine");},
  /* ทิ้งไพ่: ลมกวาดจากแหลมลงทุ้ม เหมือนไถไพ่ออกจากตัว */
@@ -1028,10 +1042,35 @@ const SFX={
 function play(n){ if(!SND)return; if(!ac())return; try{SFX[n]&&SFX[n]();}catch{} }
 
 /* เบราว์เซอร์ห้ามเล่นเสียงก่อนผู้ใช้แตะจอ จึงต้องปลดล็อกด้วยการแตะครั้งแรก */
-addEventListener("pointerdown",()=>ac(),{once:true});
-addEventListener("keydown",()=>ac(),{once:true});
+/* ปลดล็อกเสียงทุกครั้งที่แตะจอ จนกว่าจะปลดได้จริง แล้วค่อยเลิกดัก
+   (บางครั้ง iOS ปลดไม่สำเร็จในแตะครั้งแรก) */
+function unlockAudio(){
+ const c=ac();
+ if(c&&c.state==="running"){
+  removeEventListener("pointerdown",unlockAudio,true);
+  removeEventListener("touchend",unlockAudio,true);
+  removeEventListener("keydown",unlockAudio,true);
+ }
+}
+addEventListener("pointerdown",unlockAudio,true);
+addEventListener("touchend",unlockAudio,true);
+addEventListener("keydown",unlockAudio,true);
+/* กลับเข้าแอปแล้ว iOS มักพักเครื่องเสียงไว้ ต้องปลุกใหม่ */
+addEventListener("visibilitychange",()=>{if(!document.hidden&&AC)ac();});
 
 function paintSndBtn(){const b=$("bSnd");if(b)b.textContent=SND?"🔊":"🔇";}
+/* ป้ายสถานะเสียงในหน้าเข้าเล่น ไว้ดูว่าไฟล์เสียงโหลดครบไหม และเครื่องเสียงปลดล็อกหรือยัง */
+function paintSndStat(){
+ const el=$("x4");if(!el)return;
+ const top=document.querySelector(".top");
+ const bd=(top&&top.dataset.build)||"—";
+ const keys=Object.keys(SFXSRC);
+ const n=keys.filter(k=>BUF[k]).length,bad=keys.filter(k=>RAW[k]===null).length;
+ const st=!AC?"แตะจอเพื่อเปิดเสียง":AC.state==="running"?"เสียงพร้อม":"เสียงรอปลดล็อก";
+ el.textContent=`build ${bd} · เสียง ${n}/${keys.length}${bad?" (โหลดไม่ได้ "+bad+")":""} · ${st}`;
+ el.className="stx "+(n===keys.length&&AC&&AC.state==="running"?"ok":bad?"bad":"");
+}
+setInterval(paintSndStat,900);paintSndStat();
 
 /* ---------- เรียก Edge Function ---------- */
 async function call(op,body={}){
