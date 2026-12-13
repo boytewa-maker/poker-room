@@ -748,7 +748,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0233">
+ <header class="top" data-build="20261214-0243">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -800,7 +800,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0233</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ok" id="x4">build 20261214-0243</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -808,9 +808,7 @@ body.atable .emoq{display:block}
  </div>
 
  <div class="row ownly" style="margin-top:-4px">
-  <div class="f" style="flex:1;min-width:150px"><label>ตั้งรหัสห้องเอง (เว้นว่าง = สุ่มให้)</label>
-   <input id="ncode" placeholder="เช่น BOY01" maxlength="15"></div>
-  <div class="f" style="min-width:132px"><label>บอทในห้อง</label>
+  <div class="f" style="flex:1;min-width:132px"><label>บอทในห้อง</label>
    <select id="nbots">
     <option value="0" selected>ไม่มีบอท — รอเพื่อน</option>
     <option value="1">บอท 1 ตัว</option>
@@ -822,7 +820,7 @@ body.atable .emoq{display:block}
   <button class="pri" id="bNew" style="min-height:44px">สร้างห้อง &#9654;</button>
  </div>
  <div class="info ownly blk" style="font-size:10px;color:#8b9a9e;margin:-8px 0 12px">
-  ใช้ A-Z 0-9 และขีดกลาง ยาว 3-15 ตัว · สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
+  ระบบสุ่มรหัสห้องให้เอง · สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
  </div>
 
  <div class="row" style="border-top:1px solid #ffffff14;padding-top:13px">
@@ -849,7 +847,7 @@ body.atable .emoq{display:block}
   <button class="pri inroom" id="bStart" disabled>เริ่มแจกไพ่</button>
  </div>
  <div class="warn" id="wn">
-  <b>วิธีเล่นกับเพื่อน:</b> เจ้าของห้องตั้งรหัสห้อง เลือกจำนวนบอท แล้วกด "สร้างห้อง" จากนั้นส่งรหัสหรือกดปุ่ม 🔗 คัดลอกลิงก์ให้เพื่อน<br>
+  <b>วิธีเล่นกับเพื่อน:</b> เจ้าของห้องเลือกจำนวนบอท แล้วกด "สร้างห้อง" ระบบจะสุ่มรหัสห้องให้ จากนั้นส่งรหัสหรือกดปุ่ม 🔗 คัดลอกลิงก์ให้เพื่อน<br>
   เพื่อนเปิดลิงก์หรือพิมพ์รหัส ใส่ชื่อ กด "เข้าห้อง" ได้เลย ไม่ต้องสมัครอะไร
  </div>
 </div></div>
@@ -1718,11 +1716,8 @@ $("bJoin").onclick=()=>guard("bJoin",async()=>{
  await enterTable(await call("join",{name:nameNow(),code}));
 });
 $("bNew").onclick=()=>guard("bNew",async()=>{
- const want=($("ncode").value||"").trim();
- if(want&&!/^[A-Za-z0-9][A-Za-z0-9-]{1,13}[A-Za-z0-9]$/.test(want.replace(/\s+/g,"-")))
-  throw new Error("รหัสห้องใช้ได้เฉพาะ A-Z 0-9 และขีดกลาง ยาว 3-15 ตัว");
  await enterTable(await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
-  code:want,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
+  with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
   `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
