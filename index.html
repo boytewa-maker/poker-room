@@ -100,16 +100,21 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
  will-change:transform,opacity;
  background:repeating-conic-gradient(var(--cd,#8c959b) 0 18deg,var(--cl,#e8eef1) 18deg 36deg);
  box-shadow:0 2px 5px #000a,inset 0 0 0 3px var(--cl,#e8eef1),inset 0 0 0 4px #0000004d}
-/* สีชิปตามมูลค่า ใช้ร่วมกันทั้งชิปที่วิ่งและกองชิปข้างที่นั่ง */
-.d1{--cd:#6f9499;--cl:#f2f6f7}
-.d5{--cd:#c0341f;--cl:#f0b73f}
-.d10{--cd:#3f8fd0;--cl:#f3e3bd}
-.d20{--cd:#d44a8e;--cl:#f8bcd8}
-.d25{--cd:#2e9b4e;--cl:#e9f6e5}
-.d50{--cd:#2742b0;--cl:#bfe38f}
-.d100{--cd:#17181c;--cl:#e6d7b0}
-.d500{--cd:#4b2a74;--cl:#c6abe6}
-.d1000{--cd:#d2914f;--cl:#f7e1b2}
+/* สีชิปตามมูลค่า ใช้ร่วมกันทั้งชิปที่วิ่งและกองชิปข้างที่นั่ง
+   --cd = สีตัวชิป · --cl = สีจุดขอบ ไล่ตามชุด Las Vegas Poker Club 13 ขั้น */
+.d1{--cd:#8fa9bd;--cl:#f5f8fa}
+.d2{--cd:#5e2a63;--cl:#e9dac2}
+.d5{--cd:#c23a28;--cl:#f0c9a0}
+.d10{--cd:#1f5fa8;--cl:#f3cba5}
+.d20{--cd:#2b7a4b;--cl:#c3e5b7}
+.d50{--cd:#2740b5;--cl:#cbe8a8}
+.d100{--cd:#1a1a1c;--cl:#e8a278}
+.d200{--cd:#3c7a5c;--cl:#eff3ef}
+.d500{--cd:#1b1b22;--cl:#8d5fc9}
+.d1000{--cd:#e3b52a;--cl:#cba572}
+.d2000{--cd:#2c201d;--cl:#f0cbaa}
+.d5000{--cd:#d1468a;--cl:#f3e3ce}
+.d10000{--cd:#a08a62;--cl:#f0e5ce}
 .fxtx{position:absolute;left:0;top:0;font-size:13px;font-weight:900;color:#f3cf7d;
  text-shadow:0 2px 6px #000,0 0 12px #f3cf7d55;white-space:nowrap;will-change:transform,opacity}
 @media(max-width:650px){.chip{width:13px;height:13px;box-shadow:0 1px 3px #000a,inset 0 0 0 2px var(--cl)}
@@ -754,7 +759,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0305">
+ <header class="top" data-build="20261214-0318">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -806,7 +811,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0305</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0318</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1384,9 +1389,14 @@ function fxCenter(el){
  if(!r.width&&!r.height)return null;
  return{x:r.left-f.left+r.width/2,y:r.top-f.top+r.height/2};
 }
-/* เลือกสีชิปจากมูลค่าที่ใหญ่ที่สุดที่ใส่ได้ ตามชุดชิปจริง 1/5/10/20/25/50/100/500/1000 */
-const fxTier=v=>v>=1000?"d1000":v>=500?"d500":v>=100?"d100":v>=50?"d50"
- :v>=25?"d25":v>=20?"d20":v>=10?"d10":v>=5?"d5":"d1";
+/* เลือกสีชิปจากมูลค่าที่ใหญ่ที่สุดที่ใส่ได้ ตามชุดชิปจริง
+   1 / 2 / 5 / 10 / 20 / 50 / 100 / 200 / 500 / 1000 / 2000 / 5000 / 10000 */
+const CHIP_TIERS=[10000,5000,2000,1000,500,200,100,50,20,10,5,2,1];
+function fxTier(v){
+ const n=Number(v)||0;
+ for(let i=0;i<CHIP_TIERS.length;i++)if(n>=CHIP_TIERS[i])return "d"+CHIP_TIERS[i];
+ return "d1";
+}
 const fxCount=v=>Math.max(1,Math.min(5,Math.round(Math.log10(Math.max(Number(v)||1,1)))));
 
 function flyChips(from,to,value,o){
