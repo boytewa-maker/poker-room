@@ -200,7 +200,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .rnk .ri u{text-decoration:none;font-variant-numeric:tabular-nums}
 
 /* ปุ่มโชว์ไพ่บลัฟ */
-.shw{position:absolute;z-index:11;left:50%;transform:translateX(-50%);top:60%;
+.shw{position:absolute;z-index:11;left:50%;transform:translateX(-50%);top:56%;
  display:flex;align-items:center;gap:6px;background:#0c1a22f2;border:1px solid #d5b77a55;
  border-radius:10px;padding:5px 8px;box-shadow:0 8px 20px #000b}
 .shw.hide{display:none}
@@ -540,6 +540,7 @@ body.atable .inroom{display:inline-block!important}
 
  /* กองชิปเดิมพัน: ออกจากป้ายผู้เล่น ไปวางบนสักหลาดฝั่งที่หันเข้ากลางโต๊ะ
     ไม่ทับไพ่ ไม่ทับป้ายตำแหน่ง ไม่ทับวงแหวนนับถอยหลัง */
+ .shw{top:26%}
  .p.hero .bet{top:auto;bottom:calc(100% + 38px);left:50%;right:auto;transform:translateX(-50%)}
  .s1 .bet{top:auto;bottom:calc(100% + 28px);left:calc(100% - 22px);right:auto;transform:none}
  .s2 .bet{top:calc(100% + 4px);bottom:auto;left:calc(100% - 22px);right:auto;transform:none}
@@ -648,8 +649,8 @@ body.atable .inroom{display:inline-block!important}
  .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
  .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-18px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
- /* แนวนอนจอเตี้ย กล่องโชว์ไพ่ไปอยู่มุมขวาบน ที่เดียวที่ไม่ชนอะไรเลย */
- .shw{left:auto;right:6px;top:6px;bottom:auto;transform:none}
+ /* แนวนอนจอเตี้ย: กล่องโชว์ไพ่ไปอยู่ขวาบน จุดเดียวที่ไม่ชนอะไรเลย */
+  .shw{left:auto;right:7%;top:12%;bottom:auto;transform:none}
  /* แนวนอนแน่นกว่า: ไพ่ของสองที่นั่งล่างไปวางข้าง ๆ ด้านนอก ไม่ชนไพ่กลางโต๊ะและป้ายชื่อแถวบน */
  .p.s1.show:not(.hero) .pc{top:0;bottom:auto;left:auto;right:calc(100% + 5px);margin:0}
  .p.s5.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
@@ -807,7 +808,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-0042">
+ <header class="top" data-build="20261218-0057">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -864,7 +865,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0042</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0057</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
