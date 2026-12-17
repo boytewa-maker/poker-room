@@ -163,6 +163,52 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .ban b{color:#f3cf7d;font-size:14px;letter-spacing:1px}
 .ban div{font-size:11px;color:#cdd8da;margin-top:3px;line-height:1.5}
 .ban.hide{display:none}
+
+/* ---------- โหมดทัวร์นาเมนต์ ---------- */
+.tbar{position:absolute;z-index:11;left:50%;top:8px;transform:translateX(-50%);
+ display:flex;align-items:center;gap:9px;white-space:nowrap;
+ background:linear-gradient(180deg,#0e2029f0,#0a161ef2);border:1px solid #d5b77a66;
+ border-radius:11px;padding:6px 11px;box-shadow:0 8px 22px #000a}
+.tbar.hide{display:none}
+.tbar .lv{font-size:11px;font-weight:900;color:#f3cf7d;letter-spacing:.6px}
+.tbar .bb{font-size:12px;font-weight:900;color:#eaf1f3}
+.tbar .cd{font-size:14px;font-weight:900;color:#9fe8c0;font-variant-numeric:tabular-nums;
+ min-width:52px;text-align:center}
+.tbar .cd.w{color:#ffd37a}
+.tbar .cd.x{color:#ff8e8e}
+.tbar .sm{font-size:9px;color:#90a2a7;line-height:1.25}
+.tbar .sm b{color:#cfe0e3;font-weight:800}
+.tbar.brk{border-color:#6fb2ea88;background:linear-gradient(180deg,#0d1f31f0,#0a1724f2)}
+.tbar.brk .lv{color:#8fc8ff}
+.tbar.fin{border-color:#51d58b88}
+.tbar button{background:#16242ccc;border:1px solid #ffffff1f;color:#cfe0e3;border-radius:8px;
+ padding:4px 8px;font-size:10px;font-weight:800;min-height:28px}
+
+/* ตารางอันดับ */
+.rnk{position:absolute;z-index:13;inset:auto 8px 8px 8px;max-height:62%;overflow:auto;
+ background:#0b151cf7;border:1px solid #ffffff1f;border-radius:12px;padding:10px;
+ box-shadow:0 16px 44px #000c}
+.rnk.hide{display:none}
+.rnk h4{margin:0 0 7px;font-size:12px;color:#f3cf7d;letter-spacing:1px}
+.rnk .ri{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:12px}
+.rnk .ri+.ri{margin-top:3px}
+
+.rnk .ri.alive{background:#122a22;border:1px solid #51d58b33}
+.rnk .ri.out{background:#1a1416;border:1px solid #ffffff14;color:#8e9a9d}
+.rnk .ri i{font-style:normal;font-weight:900;min-width:26px;color:#f3cf7d}
+.rnk .ri b{flex:1;font-weight:800}
+.rnk .ri u{text-decoration:none;font-variant-numeric:tabular-nums}
+
+/* ปุ่มโชว์ไพ่บลัฟ */
+.shw{position:absolute;z-index:11;left:50%;transform:translateX(-50%);top:60%;
+ display:flex;align-items:center;gap:6px;background:#0c1a22f2;border:1px solid #d5b77a55;
+ border-radius:10px;padding:5px 8px;box-shadow:0 8px 20px #000b}
+.shw.hide{display:none}
+.shw span{font-size:9px;color:#9fb0b4;font-weight:800;text-align:center;letter-spacing:.3px}
+.shw button{background:#1b2c36;border:1px solid #d5b77a55;color:#f0e2c2;border-radius:8px;
+ padding:5px 9px;font-size:11px;font-weight:900;min-height:34px;min-width:52px}
+.shw button[disabled]{opacity:.45}
+.c.shown{box-shadow:0 0 0 2px #f3cf7d,0 6px 14px #000b}
 .badge{position:absolute;z-index:10;top:9px;left:11px;background:#0d1a22d9;border:1px solid #51d58b55;
  color:#9ff0c2;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:14px}
 .hcount{position:absolute;z-index:10;top:9px;right:11px;background:#0d1a22d9;border:1px solid var(--line);
@@ -602,6 +648,8 @@ body.atable .inroom{display:inline-block!important}
  .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
  .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-18px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
+ /* แนวนอนจอเตี้ย กล่องโชว์ไพ่ไปอยู่มุมขวาบน ที่เดียวที่ไม่ชนอะไรเลย */
+ .shw{left:auto;right:6px;top:6px;bottom:auto;transform:none}
  /* แนวนอนแน่นกว่า: ไพ่ของสองที่นั่งล่างไปวางข้าง ๆ ด้านนอก ไม่ชนไพ่กลางโต๊ะและป้ายชื่อแถวบน */
  .p.s1.show:not(.hero) .pc{top:0;bottom:auto;left:auto;right:calc(100% + 5px);margin:0}
  .p.s5.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
@@ -759,7 +807,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261214-0335">
+ <header class="top" data-build="20261218-0042">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -779,9 +827,14 @@ body.atable .emoq{display:block}
     <div id="rq"></div>
     <div class="emoq" id="emoq"><div class="emol" id="emol"></div>
      <button id="bEmo" title="ส่งอีโมจิ">🙂</button></div>
+    <div class="tbar hide" id="tr"></div>
+    <div class="rnk hide" id="rnk"></div>
     <div class="ban hide" id="ban"></div>
     <div class="wpop hide" id="wpop"></div>
+    <div class="shw hide" id="shw"><span>โชว์ไพ่บลัฟ</span>
+     <button type="button" data-i="0">ใบซ้าย</button><button type="button" data-i="1">ใบขวา</button></div>
     <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
+     <button class="a n" id="aBuy" style="display:none">กลับเข้าโต๊ะ</button>
      <button class="a f" id="aF" disabled>FOLD</button>
      <button class="a k" id="aK" disabled>CHECK</button>
      <button class="a r" id="aR" disabled>BET</button>
@@ -811,7 +864,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261214-0335</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0042</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -827,6 +880,11 @@ body.atable .emoq{display:block}
     <option value="3">บอท 3 ตัว</option>
     <option value="4">บอท 4 ตัว</option>
     <option value="5">บอท 5 ตัว</option>
+   </select></div>
+  <div class="f" style="flex:1;min-width:132px"><label>โหมดเกม</label>
+   <select id="nmode">
+    <option value="cash" selected>เกมปกติ — ซื้อชิปใหม่ได้</option>
+    <option value="tournament">ทัวร์นาเมนต์ — บอดขึ้นทุก 12 นาที</option>
    </select></div>
   <div class="f" style="flex:1;min-width:132px"><label>ชิปเริ่มต้นต่อคน</label>
    <select id="nstack">
@@ -927,6 +985,60 @@ let room=null,seats=[],hand=null,legal=null,mySeat=null,nextInMs=null;
    ไม่ใช่นับจากเวลาที่เซิร์ฟเวอร์ปิดมือ ซึ่งแต่ละเครื่องรู้ช้าเร็วไม่เท่ากัน */
 const SHOW_MS=5000;
 let shownHand=null,shownAt=0,iAmBusted=false;
+/* ---------- โหมดทัวร์นาเมนต์ ----------
+   สถานะทั้งหมดมาจากเซิร์ฟเวอร์ หน้าเว็บแค่วาดตาม เปลี่ยนบอดเองไม่ได้
+   นาฬิกานับถอยหลังอิงเวลาเซิร์ฟเวอร์ ชดเชยความต่างของนาฬิกาเครื่อง */
+let tour=null,tLevelSeen=null,tBreakSeen=null,tWarnAt=null,shownCards={};
+/* ใบที่เพิ่งเปิดในเครื่องนี้ เก็บทับไว้จนกว่าเซิร์ฟเวอร์จะยืนยันกลับมา
+   ไม่งั้นรอบซิงก์ถัดไปจะลบของที่เพิ่งเปิดทิ้ง ไพ่จะกะพริบกลับไปคว่ำ */
+let shownLocal={},shownForHand=null;
+function noteShown(seat,idx,card){
+ (shownCards[seat]=shownCards[seat]||{})[idx]=card;
+ (shownLocal[seat]=shownLocal[seat]||{})[idx]=card;
+}
+/* ยึดเวลาเซิร์ฟเวอร์ครั้งล่าสุดไว้ แล้วเดินต่อด้วยนาฬิกาเดินหน้าอย่างเดียวของเบราว์เซอร์
+   ถ้าผู้เล่นตั้งเวลาเครื่องผิด หรือเครื่องปรับเวลาเอง นาฬิกาทัวร์จะไม่กระโดดตาม */
+let tSrvAt=0,tPerfAt=0;
+const perf=()=>(window.performance&&performance.now)?performance.now():Date.now();
+const srvNow=()=>tSrvAt?tSrvAt+(perf()-tPerfAt):Date.now();
+function tLeftMs(){
+ if(!tour||!tour.ends_at)return null;
+ return Math.max(0,new Date(tour.ends_at).getTime()-srvNow());
+}
+const mmss=ms=>{const t=Math.ceil(ms/1000);
+ return String(Math.floor(t/60)).padStart(2,"0")+":"+String(t%60).padStart(2,"0");};
+async function pollTour(){
+ if(!room)return;
+ try{
+  const{data,error}=await sb.rpc("poker_tstate",{p_room:room.id});
+  if(error||!data||data.ok!==true)return;
+  const was=tour;
+  tour=data;
+  tSrvAt=new Date(data.now).getTime();tPerfAt=perf();
+  const hno=hand?hand.hand_no:null;
+  if(shownForHand!==hno){shownForHand=hno;shownLocal={};}
+  const next={};
+  (data.shown||[]).forEach(x=>{(next[x.seat]=next[x.seat]||{})[x.idx]=x.card;});
+  for(const st in shownLocal)for(const i in shownLocal[st])
+   (next[st]=next[st]||{})[i]=shownLocal[st][i];
+  const changed=JSON.stringify(next)!==JSON.stringify(shownCards);
+  shownCards=next;
+  if(changed)render();   /* มีคนเปิดไพ่ ให้เห็นทันที ไม่ต้องรอรอบวาดถัดไป */
+  if(data.mode==="tournament"){
+   if(was&&tLevelSeen!==null&&data.level>tLevelSeen&&!data.on_break)
+    banner("BLINDS UP — LEVEL "+data.level,
+     `บอดใหม่ ${F(data.sb)} / ${F(data.bb)}`,2600,"win");
+   if(was&&tBreakSeen===true&&data.on_break===false&&data.finished_at==null)
+    banner("BREAK ENDED — TOURNAMENT RESUMED",
+     `กลับมาเล่นต่อ เลเวล ${data.level} · บอด ${F(data.sb)} / ${F(data.bb)}`,2600,"win");
+   if(was&&tBreakSeen===false&&data.on_break===true)
+    banner("BREAK — พัก "+Math.round((data.break_seconds||600)/60)+" นาที",
+     "ยังไม่แจกมือใหม่จนกว่าจะหมดเวลาพัก",2600,"");
+   tLevelSeen=data.level;tBreakSeen=!!data.on_break;
+  }
+  paintTour();
+ }catch{}
+}
 function showLeftMs(){return shownAt?Math.max(0,SHOW_MS-(Date.now()-shownAt)):SHOW_MS;}
 /* ชิปหมด = ยังนั่งอยู่ที่โต๊ะ แต่ไม่มีชิปและไม่ได้อยู่ในมือที่กำลังเล่น */
 function isBustedRow(row,h){
@@ -1138,6 +1250,7 @@ function applyState(st){
  if(st.me&&"is_owner" in st.me)setOwner(st.me.is_owner);
  stx("x2","server ok",true);
  render();
+ pollTour();
 }
 
 let syncTimer=null;
@@ -1170,6 +1283,10 @@ function subscribe(){
       p=>onEvent(p.new))
   .on("broadcast",{event:"emo"},m=>{const d=(m&&m.payload)||{};
       if(d.seat!==mySeat&&d.e)showEmoji(d.seat,d.e);})
+  .on("broadcast",{event:"show"},m=>{const d=(m&&m.payload)||{};
+      if(d.seat===undefined||d.card===undefined)return;
+      noteShown(d.seat,d.idx,d.card);
+      render();})
   .subscribe(s=>stx("x3",s==="SUBSCRIBED"?"realtime ok":"realtime "+s,s==="SUBSCRIBED"));
 }
 
@@ -1200,6 +1317,7 @@ function canStartHand(){
  if(livePlayers().length<2)return false;
  if(nextInMs!==null&&nextInMs>0)return false;
  if(h&&room.auto_next_seconds)return false;
+ if(tour&&tour.mode==="tournament"&&(tour.on_break||tour.finished_at))return false;
  return true;
 }
 
@@ -1294,9 +1412,13 @@ function render(){
     const fresh=prevHole[seat]!==key;prevHole[seat]=key;
     /* ไพ่ของคนอื่นที่เปิดแล้วตอนจบมือ ให้โตเท่าของเรา */
     if(!isMe&&h.complete)cls+=" show";
-    pcs=mine.map(c=>cardH(c,(fresh?"flip ":"")+(best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
+    const shMine=shownCards[seat]||{};
+    pcs=mine.map((c,i)=>cardH(c,(fresh?"flip ":"")+(shMine[i]!==undefined?"shown ":"")+
+      (best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
    }else if(!pl||!pl.folded){
-    pcs=backH("")+backH("");
+    /* ใบที่เจ้าตัวกดเปิดโชว์เอง ให้เห็นหน้าไพ่ ที่เหลือยังคว่ำ */
+    const sh=shownCards[seat]||{};
+    pcs=[0,1].map(i=>sh[i]!==undefined?cardH(sh[i],"shown"):backH("")).join("");
    }
   }
 
@@ -1566,6 +1688,78 @@ function paintNextNote(){
  const el=$("nt");const t=nextNote();
  if(el&&el.innerHTML!==t)el.innerHTML=t;
 }
+/* ป้ายแจ้งกลางจอ เช่น BLINDS UP */
+let banTimer=null;
+function banner(title,sub,ms,snd){
+ const el=$("ban");if(!el)return;
+ el.innerHTML=`<b>${esc(title)}</b>${sub?`<div>${sub}</div>`:""}`;
+ el.classList.remove("hide");
+ if(snd)play(snd);
+ clearTimeout(banTimer);
+ banTimer=setTimeout(()=>el.classList.add("hide"),ms||2400);
+}
+
+/* แถบทัวร์นาเมนต์: เลเวล บอด เวลาที่เหลือ เลเวลถัดไป และจำนวนคนที่เหลือ */
+function paintTour(){
+ const el=$("tr"),bq=$("shw"),bu=$("aBuy");
+ const T=tour;
+ if(!el)return;
+ if(!T||T.mode!=="tournament"){el.className="tbar hide";}
+ else{
+  const left=tLeftMs();
+  const fin=!!T.finished_at;
+  const cdc=left===null?"":left<=10000?"cd x":left<=60000?"cd w":"cd";
+  const cd=fin?"จบแล้ว":left===null?"ขั้นสูงสุด":mmss(left);
+  const nxt=T.level>=T.max_level?"ขั้นสูงสุดแล้ว"
+   :T.on_break?`ต่อที่ LEVEL ${T.level+1} · ${F(T.next_sb)}/${F(T.next_bb)}`
+   :`ถัดไป ${F(T.next_sb)}/${F(T.next_bb)}`;
+  el.className="tbar"+(T.on_break?" brk":"")+(fin?" fin":"");
+  el.innerHTML=
+   `<span class="lv">${fin?"จบทัวร์":T.on_break?"BREAK":"LEVEL "+T.level}</span>`+
+   `<span class="bb">${F(T.sb)}/${F(T.bb)}</span>`+
+   `<span class="${cdc}">${cd}</span>`+
+   `<span class="sm">${nxt}<br>เหลือ <b>${T.alive}</b>/${T.total} คน</span>`+
+   `<button type="button" id="bRnk">อันดับ</button>`;
+  const rb=$("bRnk");if(rb)rb.onclick=()=>toggleRank();
+  if(!fin&&!T.on_break&&left!==null&&left<=10000){
+   const k=T.level+":"+Math.ceil(left/1000);
+   if(tWarnAt!==k){tWarnAt=k;play("tick");}
+  }
+ }
+ /* ปุ่มกลับเข้าโต๊ะ: เฉพาะเกมปกติ ชิปหมด และไม่มีมือที่เราเล่นค้างอยู่ */
+ if(bu){
+  const canBuy=!!(room&&iAmBusted&&(!T||T.mode!=="tournament"));
+  bu.style.display=canBuy?"":"none";
+  bu.textContent="กลับเข้าโต๊ะ · รับ "+F((T&&T.starting_stack)||(room&&room.starting_stack)||0)+" ชิป";
+ }
+ /* ปุ่มโชว์ไพ่: ต้องอยู่ในมือที่กำลังเล่นและยังไม่หมอบ */
+ if(bq){
+  const h=hand,pl=h&&h.players&&mySeat!==null?h.players[String(mySeat)]:null;
+  const can=!!(h&&!h.complete&&pl&&!pl.folded);
+  bq.className="shw"+(can?"":" hide");
+  const mine=shownCards[mySeat]||{};
+  [...bq.querySelectorAll("button")].forEach(b=>{
+   const i=Number(b.dataset.i);
+   b.disabled=!can||mine[i]!==undefined;
+   b.textContent=mine[i]!==undefined?"โชว์แล้ว":(i===0?"ใบซ้าย":"ใบขวา");
+  });
+ }
+}
+function toggleRank(){
+ const el=$("rnk");if(!el||!tour)return;
+ if(!el.classList.contains("hide")){el.classList.add("hide");return;}
+ const rows=(tour.rank||[]).map(x=>{
+  const out=x.busted;
+  return `<div class="ri ${out?"out":"alive"}"><i>${out?"#"+(x.rank||"-"):"•"}</i>`+
+   `<b>${esc(x.name||"")}${x.bot?" 🤖":""}</b><u>${out?"ตกรอบ":F(x.stack)}</u></div>`;
+ }).join("");
+ el.innerHTML=`<h4>อันดับ · เหลือ ${tour.alive}/${tour.total} คน</h4>${rows}`+
+  `<div style="text-align:center;margin-top:8px"><button type="button" id="bRnkX" `+
+  `style="background:#1b2c36;border:1px solid #ffffff22;color:#cfe0e3;border-radius:8px;`+
+  `padding:7px 14px;font-size:11px;font-weight:800;min-height:36px">ปิด</button></div>`;
+ el.classList.remove("hide");
+ const x=$("bRnkX");if(x)x.onclick=()=>el.classList.add("hide");
+}
 function paintClock(){
  const h=hand;
  const el=$("tm");
@@ -1718,7 +1912,7 @@ async function enterTable(st){
  paintLobbySeats();
  if(tick)clearInterval(tick);
  tick=setInterval(()=>{doAdvance();},2000);
- if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();paintNextNote();
+ if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();paintNextNote();paintTour();
   if(nextInMs!==null&&nextInMs>0)nextInMs=Math.max(0,nextInMs-250);},250);
  localStorage.setItem("pr_room",room.id);
  setUrl("?r="+encodeURIComponent(room.code));
@@ -1744,9 +1938,17 @@ $("bJoin").onclick=()=>guard("bJoin",async()=>{
  await enterTable(await call("join",{name:nameNow(),code}));
 });
 $("bNew").onclick=()=>guard("bNew",async()=>{
- const stack=Number(($("nstack")||{}).value||10000);
- await enterTable(await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
-  starting_stack:stack,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7}));
+ const mode=(($("nmode")||{}).value)||"cash";
+ const stack=mode==="tournament"?10000:Number(($("nstack")||{}).value||10000);
+ const st=await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
+  starting_stack:stack,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7});
+ if(mode==="tournament"&&st&&st.room){
+  const{data,error}=await sb.rpc("poker_set_mode",{p_token:TOKEN,p_room:st.room.id,p_mode:"tournament"});
+  if(error||!data||data.ok!==true)
+   throw new Error("ตั้งโหมดทัวร์นาเมนต์ไม่สำเร็จ: "+((data&&data.error)||(error&&error.message)||""));
+  st.room.small_blind=50;st.room.big_blind=100;st.room.starting_stack=10000;
+ }
+ await enterTable(st);
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
   `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
@@ -1786,7 +1988,51 @@ $("aBet").onclick=()=>{const b=BX();if(!b)return;
  const open=b.classList.toggle("open");
  document.body.classList.toggle("betopen",open);
  $("aBet").textContent=open?"▼":"▲";};
+/* ทัวร์นาเมนต์ใช้ชิปเริ่มต้น 10,000 ตายตัว */
+function paintModeRow(){
+ const m=$("nmode"),k=$("nstack");if(!m||!k)return;
+ const t=m.value==="tournament";
+ k.disabled=t;
+ if(t)k.value="10000";
+ k.title=t?"ทัวร์นาเมนต์กำหนดไว้ที่ 10,000 ชิป":"";
+}
+if($("nmode")){$("nmode").onchange=paintModeRow;paintModeRow();}
+
 $("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();};
+
+/* ชิปหมดแล้วกลับเข้าโต๊ะใหม่ รับชิปเริ่มต้น กดได้ไม่จำกัด (เฉพาะเกมปกติ) */
+$("aBuy").onclick=async()=>{
+ if(!room||busyAct)return;
+ const b=$("aBuy");b.disabled=true;
+ try{
+  const{data,error}=await sb.rpc("poker_rebuy",{p_token:TOKEN,p_room:room.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.ok!==true)throw new Error((data&&data.error)||"กลับเข้าโต๊ะไม่สำเร็จ");
+  log(`กลับเข้าโต๊ะแล้ว รับ ${F(data.stack)} ชิป`,"g");
+  play("chip");
+  scheduleSync(60);
+ }catch(e){log("กลับเข้าโต๊ะไม่สำเร็จ: "+esc(e.message),"e");}
+ finally{b.disabled=false;}
+};
+
+/* เปิดไพ่ของตัวเองหนึ่งใบให้คนอื่นเห็น ไว้บลัฟ — เปิดแล้วเปิดเลย ย้อนไม่ได้ */
+$("shw").addEventListener("click",async e=>{
+ const b=e.target.closest("button");
+ if(!b||b.disabled||!room)return;
+ const i=Number(b.dataset.i);
+ b.disabled=true;
+ try{
+  const{data,error}=await sb.rpc("poker_show_card",{p_token:TOKEN,p_room:room.id,p_idx:i});
+  if(error)throw new Error(error.message);
+  if(!data||data.ok!==true)throw new Error((data&&data.error)||"เปิดไพ่ไม่สำเร็จ");
+  noteShown(data.seat,data.idx,data.card);
+  play("deal");
+  /* บอกเพื่อนทันทีผ่านช่องเดิม ไม่ต้องรอรอบซิงก์ */
+  if(chan)try{chan.send({type:"broadcast",event:"show",
+   payload:{seat:data.seat,idx:data.idx,card:data.card}});}catch{}
+  render();paintTour();
+ }catch(err){log("เปิดไพ่ไม่สำเร็จ: "+esc(err.message),"e");paintTour();}
+});
 $("bClose").onclick=()=>{if(room)$("lob").classList.add("hide");};
 $("bLob").onclick=()=>{$("lob").classList.remove("hide");paintLobbySeats();};
 $("bHist").onclick=openHistory;
