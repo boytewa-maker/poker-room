@@ -200,14 +200,25 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .rnk .ri u{text-decoration:none;font-variant-numeric:tabular-nums}
 
 /* ปุ่มโชว์ไพ่บลัฟ */
-.shw{position:absolute;z-index:11;left:50%;transform:translateX(-50%);top:56%;
- display:flex;align-items:center;gap:6px;background:#0c1a22f2;border:1px solid #d5b77a55;
- border-radius:10px;padding:5px 8px;box-shadow:0 8px 20px #000b}
+.shw{position:absolute;z-index:11;right:8px;left:auto;transform:none;top:12%}
 .shw.hide{display:none}
-.shw span{font-size:9px;color:#9fb0b4;font-weight:800;text-align:center;letter-spacing:.3px}
-.shw button{background:#1b2c36;border:1px solid #d5b77a55;color:#f0e2c2;border-radius:8px;
+.shwt{width:40px;height:40px;border-radius:50%;background:#0c1a22e8;border:1px solid #d5b77a66;
+ color:#d5b77a;display:grid;place-items:center;padding:0;box-shadow:0 6px 16px #000a;cursor:pointer}
+.shwt svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;
+ stroke-linecap:round;stroke-linejoin:round}
+.shwt.on{background:#1f3140;color:#f3cf7d;border-color:#f3cf7d}
+.shwt.did{border-color:#f3cf7d;box-shadow:0 0 0 2px #f3cf7d44,0 6px 16px #000a}
+.shwp{position:absolute;top:0;right:46px;width:max-content;max-width:min(58vw,230px);
+ display:flex;flex-direction:column;gap:6px;background:#0c1a22f7;border:1px solid #d5b77a55;
+ border-radius:11px;padding:8px 9px;box-shadow:0 10px 26px #000c}
+.shwp.hide{display:none}
+.shwp>span{font-size:10px;color:#cfd8dc;font-weight:800;letter-spacing:.2px;
+ display:flex;flex-direction:column;gap:2px}
+.shwp>span i{font-style:normal;font-size:9px;font-weight:700;color:#8fa2a8}
+.shwr{display:flex;gap:6px}
+.shwp button{flex:1;background:#1b2c36;border:1px solid #d5b77a55;color:#f0e2c2;border-radius:8px;
  padding:5px 9px;font-size:11px;font-weight:900;min-height:34px;min-width:52px}
-.shw button[disabled]{opacity:.45}
+.shwp button[disabled]{opacity:.45}
 .c.shown{box-shadow:0 0 0 2px #f3cf7d,0 6px 14px #000b}
 .badge{position:absolute;z-index:10;top:9px;left:11px;background:#0d1a22d9;border:1px solid #51d58b55;
  color:#9ff0c2;font-size:10px;font-weight:800;letter-spacing:1px;padding:4px 9px;border-radius:14px}
@@ -540,7 +551,7 @@ body.atable .inroom{display:inline-block!important}
 
  /* กองชิปเดิมพัน: ออกจากป้ายผู้เล่น ไปวางบนสักหลาดฝั่งที่หันเข้ากลางโต๊ะ
     ไม่ทับไพ่ ไม่ทับป้ายตำแหน่ง ไม่ทับวงแหวนนับถอยหลัง */
- .shw{top:26%}
+ .shw{right:6px}
  .p.hero .bet{top:auto;bottom:calc(100% + 38px);left:50%;right:auto;transform:translateX(-50%)}
  .s1 .bet{top:auto;bottom:calc(100% + 28px);left:calc(100% - 22px);right:auto;transform:none}
  .s2 .bet{top:calc(100% + 4px);bottom:auto;left:calc(100% - 22px);right:auto;transform:none}
@@ -650,7 +661,7 @@ body.atable .inroom{display:inline-block!important}
  .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-18px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
  /* แนวนอนจอเตี้ย: กล่องโชว์ไพ่ไปอยู่ขวาบน จุดเดียวที่ไม่ชนอะไรเลย */
-  .shw{left:auto;right:7%;top:12%;bottom:auto;transform:none}
+  .shw{left:auto;right:8px;bottom:auto;transform:none}
  /* แนวนอนแน่นกว่า: ไพ่ของสองที่นั่งล่างไปวางข้าง ๆ ด้านนอก ไม่ชนไพ่กลางโต๊ะและป้ายชื่อแถวบน */
  .p.s1.show:not(.hero) .pc{top:0;bottom:auto;left:auto;right:calc(100% + 5px);margin:0}
  .p.s5.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
@@ -808,7 +819,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-0057">
+ <header class="top" data-build="20261218-0111">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -832,8 +843,13 @@ body.atable .emoq{display:block}
     <div class="rnk hide" id="rnk"></div>
     <div class="ban hide" id="ban"></div>
     <div class="wpop hide" id="wpop"></div>
-    <div class="shw hide" id="shw"><span>โชว์ไพ่บลัฟ</span>
-     <button type="button" data-i="0">ใบซ้าย</button><button type="button" data-i="1">ใบขวา</button></div>
+    <div class="shw hide" id="shw">
+     <button type="button" class="shwt" id="shwT" aria-label="โชว์ไพ่บลัฟ" aria-expanded="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>
+     <div class="shwp hide" id="shwP">
+      <span>โชว์ไพ่บลัฟ<i>เปิดแล้วย้อนไม่ได้ ทุกคนเห็นทันที</i></span>
+      <div class="shwr"><button type="button" data-i="0">ใบซ้าย</button><button type="button" data-i="1">ใบขวา</button></div>
+     </div></div>
     <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
      <button class="a n" id="aBuy" style="display:none">กลับเข้าโต๊ะ</button>
      <button class="a f" id="aF" disabled>FOLD</button>
@@ -865,7 +881,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0057</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0111</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1738,8 +1754,12 @@ function paintTour(){
   const h=hand,pl=h&&h.players&&mySeat!==null?h.players[String(mySeat)]:null;
   const can=!!(h&&!h.complete&&pl&&!pl.folded);
   bq.className="shw"+(can?"":" hide");
+  const pan=$("shwP"),tog=$("shwT");
+  if(!can&&pan&&!pan.classList.contains("hide"))closeShw();
   const mine=shownCards[mySeat]||{};
-  [...bq.querySelectorAll("button")].forEach(b=>{
+  const did=mine[0]!==undefined||mine[1]!==undefined;
+  if(tog)tog.classList.toggle("did",did);
+  [...bq.querySelectorAll(".shwr button")].forEach(b=>{
    const i=Number(b.dataset.i);
    b.disabled=!can||mine[i]!==undefined;
    b.textContent=mine[i]!==undefined?"โชว์แล้ว":(i===0?"ใบซ้าย":"ใบขวา");
@@ -2017,8 +2037,25 @@ $("aBuy").onclick=async()=>{
 };
 
 /* เปิดไพ่ของตัวเองหนึ่งใบให้คนอื่นเห็น ไว้บลัฟ — เปิดแล้วเปิดเลย ย้อนไม่ได้ */
+function closeShw(){
+ const pan=$("shwP"),tog=$("shwT");
+ if(pan)pan.classList.add("hide");
+ if(tog){tog.classList.remove("on");tog.setAttribute("aria-expanded","false");}
+}
+document.addEventListener("pointerdown",e=>{
+ const w=$("shw");
+ if(w&&!w.classList.contains("hide")&&!w.contains(e.target))closeShw();
+},true);
 $("shw").addEventListener("click",async e=>{
- const b=e.target.closest("button");
+ const t=e.target.closest("#shwT");
+ if(t){
+  const pan=$("shwP"),open=pan.classList.contains("hide");
+  pan.classList.toggle("hide",!open);
+  t.classList.toggle("on",open);
+  t.setAttribute("aria-expanded",open?"true":"false");
+  return;
+ }
+ const b=e.target.closest(".shwr button");
  if(!b||b.disabled||!room)return;
  const i=Number(b.dataset.i);
  b.disabled=true;
@@ -2031,6 +2068,7 @@ $("shw").addEventListener("click",async e=>{
   /* บอกเพื่อนทันทีผ่านช่องเดิม ไม่ต้องรอรอบซิงก์ */
   if(chan)try{chan.send({type:"broadcast",event:"show",
    payload:{seat:data.seat,idx:data.idx,card:data.card}});}catch{}
+  closeShw();
   render();paintTour();
  }catch(err){log("เปิดไพ่ไม่สำเร็จ: "+esc(err.message),"e");paintTour();}
 });
