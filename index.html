@@ -157,6 +157,18 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .rw b{color:#f1f4f1}
 .log{margin-top:10px;max-height:240px;overflow:auto;font-size:10px;line-height:1.75;color:#b6c1c6}
 .log b{color:#f0d18b}.log .g{color:#9ff0c2}.log .e{color:#ff9f9f}
+.cfm{position:absolute;z-index:40;inset:0;background:#000a;backdrop-filter:blur(2px);
+ display:grid;place-items:center;padding:18px}
+.cfm.hide{display:none}
+.cfmb{width:min(92%,310px);background:linear-gradient(180deg,#12222cfa,#0b171ffd);
+ border:1px solid #d5b77a66;border-radius:14px;padding:15px 15px 12px;box-shadow:0 18px 44px #000c;
+ display:flex;flex-direction:column;gap:7px;text-align:center}
+.cfmb b{font-size:15px;font-weight:900;color:#f0e2c2}
+.cfmb span{font-size:12px;font-weight:700;color:#a8bcc2;line-height:1.5}
+.cfmr{display:flex;gap:8px;margin-top:6px}
+.cfmr button{flex:1;min-height:42px;border-radius:10px;font-size:13px;font-weight:900;
+ background:#1b2c36;border:1px solid #ffffff22;color:#cfe0e3;cursor:pointer}
+.cfmr button.go{background:linear-gradient(180deg,#d9b969,#b4913f);border-color:#f0dca9;color:#1b1407}
 .ban{position:absolute;z-index:12;left:50%;top:2%;transform:translateX(-50%);background:#0d1a22f2;
  border:1px solid var(--gold);border-radius:10px;padding:11px 18px;text-align:center;
  box-shadow:0 14px 40px #000b;max-width:min(460px,86%)}
@@ -221,6 +233,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .eye[data-i="0"]{left:-9px}
 .eye[data-i="1"]{right:-9px}
 .eye.did{color:#9fe8c0;border-color:#51d58b99}
+.eye.off{opacity:.3;color:#8fa2a8;border-color:#ffffff22}
 .eye[disabled]{pointer-events:none}
 .c.shown{box-shadow:0 0 0 2px #f3cf7d,0 6px 14px #000b}
 .badge{position:absolute;z-index:10;top:9px;left:11px;background:#0d1a22d9;border:1px solid #51d58b55;
@@ -824,7 +837,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-0136">
+ <header class="top" data-build="20261218-1159">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -850,6 +863,10 @@ body.atable .emoq{display:block}
      <div class="tbar hide" id="tr"></div></div>
     <div class="rnk hide" id="rnk"></div>
     <div class="ban hide" id="ban"></div>
+    <div class="cfm hide" id="cfm"><div class="cfmb">
+     <b id="cfmT"></b><span id="cfmS"></span>
+     <div class="cfmr"><button type="button" id="cfmN">ยกเลิก</button>
+      <button type="button" class="go" id="cfmY">เปิดเลย</button></div></div></div>
     <div class="wpop hide" id="wpop"></div>
     <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
      <button class="a n" id="aBuy" style="display:none">กลับเข้าโต๊ะ</button>
@@ -882,7 +899,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-0136</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1159</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1433,10 +1450,12 @@ function render(){
     const shMine=shownCards[seat]||{};
     pcs=mine.map((c,i)=>cardH(c,(fresh?"flip ":"")+(shMine[i]!==undefined?"shown ":"")+
       (best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
-    if(isMe&&!h.complete&&pl&&!pl.folded&&mine.length===2)
-     pcs+=[0,1].map(i=>{const done=shMine[i]!==undefined;
-      return `<button type="button" class="eye${done?" did":""}" data-i="${i}"${done?" disabled":""}`
-       +` aria-label="${done?"ใบนี้โชว์แล้ว":"โชว์ไพ่ใบนี้ให้ทุกคนเห็น"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>`;}).join("");
+    if(isMe&&!h.complete&&pl&&!pl.folded&&mine.length===2){
+     const used=shMine[0]!==undefined||shMine[1]!==undefined;
+     pcs+=[0,1].map(i=>{const done=shMine[i]!==undefined,off=used&&!done;
+      return `<button type="button" class="eye${done?" did":""}${off?" off":""}" data-i="${i}"`
+       +`${done||off?" disabled":""}`
+       +` aria-label="${done?"ใบนี้โชว์แล้ว":off?"มือนี้เปิดไพ่ไปแล้ว":"โชว์ไพ่ใบนี้ให้ทุกคนเห็น"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>`;}).join("");}
    }else if(!pl||!pl.folded){
     /* ใบที่เจ้าตัวกดเปิดโชว์เอง ให้เห็นหน้าไพ่ ที่เหลือยังคว่ำ */
     const sh=shownCards[seat]||{};
@@ -1476,8 +1495,10 @@ function render(){
   renderActions();renderWinPopup();chipFx();return;
  }
  if(iAmBusted&&!(h&&h.complete))
-  note="ชิปหมดแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>&#9201;</b> ดูประวัติแฮนด์ "+
-       "หรือ <b>โต๊ะ/ออก</b> &rarr; <b>ออกจากโต๊ะ</b> เพื่อซื้อชิปใหม่";
+  note=(tour&&tour.mode==="tournament")
+   ?"ตกรอบแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>&#9201;</b> ดูประวัติแฮนด์ "+
+    "หรือกดไอคอนทัวร์มุมขวา &rarr; <b>อันดับ</b>"
+   :"ชิปหมดแล้ว — กดปุ่ม <b>กลับเข้าโต๊ะ</b> ด้านล่าง รับชิปเริ่มต้นใหม่ได้ไม่จำกัด";
  else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
  else if(!h)note=canStartHand()
    ?"กด <b>เริ่มมือต่อไป</b> ด้านล่าง เพื่อแจกไพ่"
@@ -2058,12 +2079,31 @@ $("trw").addEventListener("click",e=>{
  tog.classList.toggle("on",open);
  tog.setAttribute("aria-expanded",open?"true":"false");
 });
-/* ลูกกะตาบนไพ่ของเรา: กดใบไหนเปิดใบนั้นให้ทุกคนเห็น */
+/* ถามย้ำก่อนทำสิ่งที่ย้อนไม่ได้ */
+let cfmGo=null;
+function askConfirm(title,sub,okText){
+ const w=$("cfm");if(!w)return Promise.resolve(true);
+ $("cfmT").textContent=title;$("cfmS").innerHTML=sub;
+ $("cfmY").textContent=okText||"ตกลง";
+ w.classList.remove("hide");
+ return new Promise(res=>{cfmGo=v=>{w.classList.add("hide");cfmGo=null;res(v);};});
+}
+$("cfmY").onclick=()=>{if(cfmGo)cfmGo(true);};
+$("cfmN").onclick=()=>{if(cfmGo)cfmGo(false);};
+$("cfm").addEventListener("click",e=>{if(e.target===$("cfm")&&cfmGo)cfmGo(false);});
+
+/* ลูกกะตาบนไพ่ของเรา: กดใบไหนเปิดใบนั้นให้ทุกคนเห็น เปิดได้ใบเดียวต่อมือ */
 $("ps").addEventListener("click",async e=>{
  const b=e.target.closest(".eye");
  if(!b||b.disabled||!room)return;
  e.stopPropagation();
  const i=Number(b.dataset.i);
+ const ok=await askConfirm(
+  "เปิดไพ่"+(i===0?"ใบซ้าย":"ใบขวา")+"?",
+  "ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>และมือนี้เปิดได้ <b>ใบเดียวเท่านั้น</b>",
+  "เปิดเลย");
+ if(!ok)return;
+ if(!room||!hand||hand.complete)return;
  b.disabled=true;
  try{
   const{data,error}=await sb.rpc("poker_show_card",{p_token:TOKEN,p_room:room.id,p_idx:i});
