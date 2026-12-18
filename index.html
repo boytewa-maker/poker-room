@@ -168,7 +168,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .cfmr{display:flex;gap:8px;margin-top:6px}
 .cfmr button{flex:1;min-height:42px;border-radius:10px;font-size:13px;font-weight:900;
  background:#1b2c36;border:1px solid #ffffff22;color:#cfe0e3;cursor:pointer}
-.cfmr button.go{background:linear-gradient(180deg,#d9b969,#b4913f);border-color:#f0dca9;color:#1b1407}
+.cfmb>span b{color:#f0cf96}
 .ban{position:absolute;z-index:12;left:50%;top:2%;transform:translateX(-50%);background:#0d1a22f2;
  border:1px solid var(--gold);border-radius:10px;padding:11px 18px;text-align:center;
  box-shadow:0 14px 40px #000b;max-width:min(460px,86%)}
@@ -225,13 +225,19 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 /* ปุ่มโชว์ไพ่บลัฟ */
 /* ลูกกะตาอยู่บนไพ่ของเราเอง กดใบไหนเปิดใบนั้น */
 .p.hero .pc{position:relative}
-.eye{position:absolute;z-index:7;width:30px;height:30px;border-radius:50%;padding:0;bottom:-11px;
+.eye{position:absolute;z-index:7;width:30px;height:30px;border-radius:50%;padding:0;bottom:5px;
  background:#0b141aee;border:1px solid #d5b77a99;color:#f3cf7d;cursor:pointer;
  display:grid;place-items:center;box-shadow:0 3px 10px #000b}
 .eye svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;
  stroke-linecap:round;stroke-linejoin:round}
-.eye[data-i="0"]{left:-9px}
-.eye[data-i="1"]{right:-9px}
+.eye{left:50%;margin-left:-15px}
+.pickr{display:flex;gap:8px;margin-top:2px}
+.pickr button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ background:#1b2c36;border:1px solid #d5b77a66;color:#cfd8dc;border-radius:10px;
+ padding:9px 6px;font-size:10px;font-weight:800;min-height:64px;cursor:pointer;line-height:1.2}
+.pickr button u{font-size:19px;font-weight:900;text-decoration:none;letter-spacing:.5px;color:#f0e2c2}
+.pickr button.red u{color:#ff9b9b}
+.pickr button[disabled]{opacity:.4;cursor:default}
 .eye.did{color:#9fe8c0;border-color:#51d58b99}
 .eye.off{opacity:.3;color:#8fa2a8;border-color:#ffffff22}
 .eye[disabled]{pointer-events:none}
@@ -491,10 +497,8 @@ body.atable .inroom{display:inline-block!important}
  .p.hero .pc .c{width:52px;border-radius:7px;box-shadow:0 7px 16px #000b,inset 0 0 0 2px #fff}
  .p.hero .pc .c i{font-size:13px;left:5px;top:4px}
  .p.hero .pc .c b{font-size:33px;inset:16px 3px 3px}
- .eye{width:36px;height:36px;bottom:-13px}
+ .eye{width:36px;height:36px;bottom:7px;margin-left:-18px}
  .eye svg{width:19px;height:19px}
- .eye[data-i="0"]{left:-11px}
- .eye[data-i="1"]{right:-11px}
  .p.hero .pc .c:first-child{transform:rotate(-6deg)}
  .p.hero .pc .c:last-child{transform:rotate(6deg)}
  .p.hero .np{min-width:138px;margin-top:0;padding:5px 11px;border-color:#d5b77a66}
@@ -837,7 +841,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-1947">
+ <header class="top" data-build="20261218-2030">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -863,10 +867,10 @@ body.atable .emoq{display:block}
      <div class="tbar hide" id="tr"></div></div>
     <div class="rnk hide" id="rnk"></div>
     <div class="ban hide" id="ban"></div>
-    <div class="cfm hide" id="cfm"><div class="cfmb">
-     <b id="cfmT"></b><span id="cfmS"></span>
-     <div class="cfmr"><button type="button" id="cfmN">ยกเลิก</button>
-      <button type="button" class="go" id="cfmY">เปิดเลย</button></div></div></div>
+    <div class="cfm hide" id="pick"><div class="cfmb">
+     <b id="pickT">โชว์ไพ่บลัฟ</b><span id="pickS"></span>
+     <div class="pickr" id="pickR"></div>
+     <div class="cfmr"><button type="button" id="pickN">ยกเลิก</button></div></div></div>
     <div class="wpop hide" id="wpop"></div>
     <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
      <button class="a n" id="aBuy" style="display:none">กลับเข้าโต๊ะ</button>
@@ -899,7 +903,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1947</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-2030</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1024,7 +1028,6 @@ let shownHand=null,shownAt=0,iAmBusted=false;
    สถานะทั้งหมดมาจากเซิร์ฟเวอร์ หน้าเว็บแค่วาดตาม เปลี่ยนบอดเองไม่ได้
    นาฬิกานับถอยหลังอิงเวลาเซิร์ฟเวอร์ ชดเชยความต่างของนาฬิกาเครื่อง */
 let tour=null,tLevelSeen=null,tBreakSeen=null,tWarnAt=null,shownCards={};
-let cfmGo=null;
 /* ใบที่เพิ่งเปิดในเครื่องนี้ เก็บทับไว้จนกว่าเซิร์ฟเวอร์จะยืนยันกลับมา
    ไม่งั้นรอบซิงก์ถัดไปจะลบของที่เพิ่งเปิดทิ้ง ไพ่จะกะพริบกลับไปคว่ำ */
 let shownLocal={},shownForHand=null;
@@ -1095,6 +1098,9 @@ const stx=(i,t,ok)=>{const e=$(i);e.textContent=t;e.className="stx "+(ok===true?
 const cardH=(c,cl="")=>{const s=c&3,r=s===1||s===2?"red":"";
  return `<div class="c ${r} ${cl}"><i>${R[c>>2]==="T"?"10":R[c>>2]}<br>${S[s]}</i><b>${S[s]}</b></div>`;};
 const backH=cl=>`<div class="c back ${cl}"></div>`;
+const EYESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>';
+const cardTxt=c=>(R[c>>2]==="T"?"10":R[c>>2])+S[c&3];
+const cardRed=c=>{const q=c&3;return q===1||q===2;};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]));
 
 /* =====================================================================
@@ -1303,7 +1309,8 @@ async function doSync(){
 }
 async function doAdvance(){
  if(!room||syncing)return;
- if(cfmGo)return;  /* กำลังถามย้ำเรื่องโชว์ไพ่อยู่ ยังไม่แจกมือใหม่ */
+ /* กำลังเลือกว่าจะโชว์ไพ่ใบไหนอยู่ ยังไม่แจกมือใหม่ จะได้มีเวลาตัดสินใจ */
+ {const w=document.getElementById("pick");if(w&&!w.classList.contains("hide"))return;}
  syncing=true;
  try{applyState(await call("advance",{room_id:room.id}));}
  catch(e){/* เงียบไว้ ไม่รบกวนจอ */}
@@ -1461,12 +1468,11 @@ function render(){
       (best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
     const bluffWin=isMe&&bluffWinSeat(h)===seat;
     if(isMe&&mine.length===2&&(bluffWin||(!h.complete&&pl&&!pl.folded))){
-     /* ชนะแบบคนอื่นหมอบหมด: โชว์ได้ทั้งสองใบ · ระหว่างเล่นอยู่: ใบเดียวต่อมือ */
-     const used=!bluffWin&&(shMine[0]!==undefined||shMine[1]!==undefined);
-     pcs+=[0,1].map(i=>{const done=shMine[i]!==undefined,off=used&&!done;
-      return `<button type="button" class="eye${done?" did":""}${off?" off":""}" data-i="${i}"`
-       +`${done||off?" disabled":""}`
-       +` aria-label="${done?"ใบนี้โชว์แล้ว":off?"มือนี้เปิดไพ่ไปแล้ว":"โชว์ไพ่ใบนี้ให้ทุกคนเห็น"}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg></button>`;}).join("");}
+     /* ลูกกะตาอันเดียว กดแล้วค่อยเลือกว่าจะเปิดใบไหน
+        ชนะเพราะคนอื่นหมอบหมด: เปิดได้ทั้งสองใบ · ระหว่างเล่นอยู่: ใบเดียวต่อมือ */
+     const n=(shMine[0]!==undefined?1:0)+(shMine[1]!==undefined?1:0);
+     if(n<(bluffWin?2:1))
+      pcs+=`<button type="button" class="eye" aria-label="โชว์ไพ่บลัฟ">${EYESVG}</button>`;}
    }else if(!pl||!pl.folded){
     /* ใบที่เจ้าตัวกดเปิดโชว์เอง ให้เห็นหน้าไพ่ ที่เหลือยังคว่ำ */
     const sh=shownCards[seat]||{};
@@ -2098,32 +2104,38 @@ $("trw").addEventListener("click",e=>{
  tog.classList.toggle("on",open);
  tog.setAttribute("aria-expanded",open?"true":"false");
 });
-/* ถามย้ำก่อนทำสิ่งที่ย้อนไม่ได้ */
-function askConfirm(title,sub,okText){
- const w=$("cfm");if(!w)return Promise.resolve(true);
- $("cfmT").textContent=title;$("cfmS").innerHTML=sub;
- $("cfmY").textContent=okText||"ตกลง";
- w.classList.remove("hide");
- return new Promise(res=>{cfmGo=v=>{w.classList.add("hide");cfmGo=null;res(v);};});
+/* ลูกกะตาอันเดียวบนไพ่: กดแล้วเปิดกล่องให้เลือกว่าจะโชว์ใบไหน */
+function closePick(){const w=$("pick");if(w)w.classList.add("hide");}
+$("pickN").onclick=closePick;
+$("pick").addEventListener("click",e=>{if(e.target===$("pick"))closePick();});
+function openPick(){
+ const h=hand,mine=h&&h.cards?h.cards[String(mySeat)]:null;
+ if(!mine||mine.length<2)return;
+ const bw=bluffWinSeat(h)===mySeat;
+ const sh=shownCards[mySeat]||{};
+ $("pickT").textContent=bw?"บลัฟสำเร็จ — โชว์ไพ่ไหม?":"โชว์ไพ่บลัฟ";
+ $("pickS").innerHTML="เลือกใบที่จะเปิดให้ทุกคนเห็น<br><b>เปิดแล้วย้อนกลับไม่ได้</b> · "
+  +(bw?"โชว์ได้ถึงก่อนแจกมือใหม่ จะโชว์ทั้งสองใบก็ได้":"มือนี้เปิดได้ใบเดียวเท่านั้น");
+ $("pickR").innerHTML=[0,1].map(i=>{
+  const done=sh[i]!==undefined;
+  return `<button type="button" data-i="${i}"${done?" disabled":""}`
+   +`${cardRed(mine[i])?' class="red"':''}>`
+   +`<span>${i===0?"ใบซ้าย":"ใบขวา"}</span><u>${esc(cardTxt(mine[i]))}</u>`
+   +`<span>${done?"โชว์แล้ว":"กดเพื่อเปิด"}</span></button>`;}).join("");
+ $("pick").classList.remove("hide");
 }
-$("cfmY").onclick=()=>{if(cfmGo)cfmGo(true);};
-$("cfmN").onclick=()=>{if(cfmGo)cfmGo(false);};
-$("cfm").addEventListener("click",e=>{if(e.target===$("cfm")&&cfmGo)cfmGo(false);});
-
-/* ลูกกะตาบนไพ่ของเรา: กดใบไหนเปิดใบนั้นให้ทุกคนเห็น เปิดได้ใบเดียวต่อมือ */
-$("ps").addEventListener("click",async e=>{
+$("ps").addEventListener("click",e=>{
  const b=e.target.closest(".eye");
  if(!b||b.disabled||!room)return;
  e.stopPropagation();
+ openPick();
+});
+$("pickR").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-i]");
+ if(!b||b.disabled||!room)return;
  const i=Number(b.dataset.i);
- const bw=bluffWinSeat(hand)===mySeat;
- const ok=await askConfirm(
-  "เปิดไพ่"+(i===0?"ใบซ้าย":"ใบขวา")+"?",
-  bw?"ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>โชว์ได้ถึงก่อนแจกมือใหม่ จะโชว์อีกใบด้วยก็ได้"
-    :"ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>และมือนี้เปิดได้ <b>ใบเดียวเท่านั้น</b>",
-  "เปิดเลย");
- if(!ok)return;
- if(!room||!hand)return;
+ closePick();
+ if(!hand)return;
  if(hand.complete&&bluffWinSeat(hand)!==mySeat)return;
  b.disabled=true;
  try{
