@@ -837,7 +837,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-1545">
+ <header class="top" data-build="20261218-1947">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -899,7 +899,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1545</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1947</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1024,6 +1024,7 @@ let shownHand=null,shownAt=0,iAmBusted=false;
    สถานะทั้งหมดมาจากเซิร์ฟเวอร์ หน้าเว็บแค่วาดตาม เปลี่ยนบอดเองไม่ได้
    นาฬิกานับถอยหลังอิงเวลาเซิร์ฟเวอร์ ชดเชยความต่างของนาฬิกาเครื่อง */
 let tour=null,tLevelSeen=null,tBreakSeen=null,tWarnAt=null,shownCards={};
+let cfmGo=null;
 /* ใบที่เพิ่งเปิดในเครื่องนี้ เก็บทับไว้จนกว่าเซิร์ฟเวอร์จะยืนยันกลับมา
    ไม่งั้นรอบซิงก์ถัดไปจะลบของที่เพิ่งเปิดทิ้ง ไพ่จะกะพริบกลับไปคว่ำ */
 let shownLocal={},shownForHand=null;
@@ -1302,6 +1303,7 @@ async function doSync(){
 }
 async function doAdvance(){
  if(!room||syncing)return;
+ if(cfmGo)return;  /* กำลังถามย้ำเรื่องโชว์ไพ่อยู่ ยังไม่แจกมือใหม่ */
  syncing=true;
  try{applyState(await call("advance",{room_id:room.id}));}
  catch(e){/* เงียบไว้ ไม่รบกวนจอ */}
@@ -1357,6 +1359,13 @@ function canStartHand(){
 }
 
 /* ---------- ผู้ชนะ / ผู้แพ้ ---------- */
+/* ชนะเพราะคนอื่นหมอบหมด (บลัฟสำเร็จ) -> เจ้าตัวเลือกโชว์ไพ่ได้ กี่ใบก็ได้ จนกว่าจะแจกมือใหม่ */
+function bluffWinSeat(h){
+ if(!h||!h.complete||!h.result||h.result.uncontested!==true)return null;
+ const by=h.result.bySeat||{};
+ const k=Object.keys(by);
+ return k.length===1?Number(k[0]):null;
+}
 function winnersOf(h){
  if(!h||!h.complete||!h.result)return null;
  const by=h.result.bySeat||{};
@@ -1450,8 +1459,10 @@ function render(){
     const shMine=shownCards[seat]||{};
     pcs=mine.map((c,i)=>cardH(c,(fresh?"flip ":"")+(shMine[i]!==undefined?"shown ":"")+
       (best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":""))).join("");
-    if(isMe&&!h.complete&&pl&&!pl.folded&&mine.length===2){
-     const used=shMine[0]!==undefined||shMine[1]!==undefined;
+    const bluffWin=isMe&&bluffWinSeat(h)===seat;
+    if(isMe&&mine.length===2&&(bluffWin||(!h.complete&&pl&&!pl.folded))){
+     /* ชนะแบบคนอื่นหมอบหมด: โชว์ได้ทั้งสองใบ · ระหว่างเล่นอยู่: ใบเดียวต่อมือ */
+     const used=!bluffWin&&(shMine[0]!==undefined||shMine[1]!==undefined);
      pcs+=[0,1].map(i=>{const done=shMine[i]!==undefined,off=used&&!done;
       return `<button type="button" class="eye${done?" did":""}${off?" off":""}" data-i="${i}"`
        +`${done||off?" disabled":""}`
@@ -2088,7 +2099,6 @@ $("trw").addEventListener("click",e=>{
  tog.setAttribute("aria-expanded",open?"true":"false");
 });
 /* ถามย้ำก่อนทำสิ่งที่ย้อนไม่ได้ */
-let cfmGo=null;
 function askConfirm(title,sub,okText){
  const w=$("cfm");if(!w)return Promise.resolve(true);
  $("cfmT").textContent=title;$("cfmS").innerHTML=sub;
@@ -2106,12 +2116,15 @@ $("ps").addEventListener("click",async e=>{
  if(!b||b.disabled||!room)return;
  e.stopPropagation();
  const i=Number(b.dataset.i);
+ const bw=bluffWinSeat(hand)===mySeat;
  const ok=await askConfirm(
   "เปิดไพ่"+(i===0?"ใบซ้าย":"ใบขวา")+"?",
-  "ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>และมือนี้เปิดได้ <b>ใบเดียวเท่านั้น</b>",
+  bw?"ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>โชว์ได้ถึงก่อนแจกมือใหม่ จะโชว์อีกใบด้วยก็ได้"
+    :"ทุกคนบนโต๊ะจะเห็นไพ่ใบนี้ทันที <b>ย้อนกลับไม่ได้</b><br>และมือนี้เปิดได้ <b>ใบเดียวเท่านั้น</b>",
   "เปิดเลย");
  if(!ok)return;
- if(!room||!hand||hand.complete)return;
+ if(!room||!hand)return;
+ if(hand.complete&&bluffWinSeat(hand)!==mySeat)return;
  b.disabled=true;
  try{
   const{data,error}=await sb.rpc("poker_show_card",{p_token:TOKEN,p_room:room.id,p_idx:i});
