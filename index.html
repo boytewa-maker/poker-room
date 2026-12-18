@@ -837,7 +837,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-1159">
+ <header class="top" data-build="20261218-1545">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -899,7 +899,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1159</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-1545</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -2000,11 +2000,19 @@ $("bNew").onclick=()=>guard("bNew",async()=>{
   `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
   `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
 });
+/* ยืนยันเจ้าของห้องผ่าน RPC ที่ตรวจรหัสแบบ hash และจำกัดจำนวนครั้งที่กรอกผิด */
+async function claimOwner(code,name){
+ const{data,error}=await sb.rpc("poker_claim_owner",
+   {p_token:TOKEN,p_code:code,p_name:name||"owner"});
+ if(error)throw new Error(error.message);
+ if(!data||data.ok!==true)throw new Error((data&&data.error)||"ยืนยันเจ้าของห้องไม่สำเร็จ");
+ return data;
+}
 $("lkOwner").onclick=()=>{$("claimBox").classList.remove("hide");$("oc").focus();};
 $("bClaim").onclick=()=>guard("bClaim",async()=>{
- const code=($("oc").value||"").trim().toUpperCase();
+ const code=($("oc").value||"").trim();
  if(!code)throw new Error("ใส่รหัสเจ้าของห้องก่อน");
- await call("claim_owner",{name:nameNow(),code});
+ await claimOwner(code,nameNow());
  setOwner(true);
  $("claimBox").classList.add("hide");
  $("wn").style.display="";
@@ -2238,7 +2246,7 @@ $("aR").onclick=()=>{
  paintSndBtn();
  const qs=new URLSearchParams(location.search);
  const q=(qs.get("r")||"").toUpperCase();
- const oc=(qs.get("owner")||"").toUpperCase();
+ const oc=(qs.get("owner")||"").trim();
  if(q)$("cd").value=q;
  try{
   const p=await call("ping");
@@ -2253,7 +2261,7 @@ $("aR").onclick=()=>{
  /* ลิงก์ยืนยันเจ้าของห้อง */
  if(oc&&!IS_OWNER){
   try{
-   await call("claim_owner",{name:NAME||"owner",code:oc});
+   await claimOwner(oc,NAME||"owner");
    setOwner(true);
    $("wn").innerHTML="<b>ยืนยันแล้ว คุณคือเจ้าของห้อง</b><br>ตั้งรหัสห้องแล้วกด \"สร้างห้อง\" เพื่อเปิดโต๊ะ";
   }catch(e){
