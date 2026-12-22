@@ -841,7 +841,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261218-2030">
+ <header class="top" data-build="20261222-2015">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -903,7 +903,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261218-2030</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261222-2015</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1022,7 +1022,7 @@ let NAME=localStorage.getItem("pr_name")||"";
 let room=null,seats=[],hand=null,legal=null,mySeat=null,nextInMs=null;
 /* โชว์ผลจบมือให้นานเท่ากันทุกมือ นับจากวินาทีที่ "เครื่องนี้" เห็นผลครั้งแรก
    ไม่ใช่นับจากเวลาที่เซิร์ฟเวอร์ปิดมือ ซึ่งแต่ละเครื่องรู้ช้าเร็วไม่เท่ากัน */
-const SHOW_MS=5000;
+const SHOW_MS=3000;
 let shownHand=null,shownAt=0,iAmBusted=false;
 /* ---------- โหมดทัวร์นาเมนต์ ----------
    สถานะทั้งหมดมาจากเซิร์ฟเวอร์ หน้าเว็บแค่วาดตาม เปลี่ยนบอดเองไม่ได้
@@ -1327,6 +1327,12 @@ function subscribe(){
       p=>onEvent(p.new))
   .on("broadcast",{event:"emo"},m=>{const d=(m&&m.payload)||{};
       if(d.seat!==mySeat&&d.e)showEmoji(d.seat,d.e);})
+  .on("postgres_changes",{event:"INSERT",schema:"poker",table:"shown_cards"},p=>{
+      const d=p&&p.new;
+      if(!d||d.seat===undefined||d.card===undefined)return;
+      if(!hand||d.hand_id!==hand.id)return;
+      if(shownCards[d.seat]&&shownCards[d.seat][d.idx]!==undefined)return;
+      noteShown(d.seat,d.idx,d.card);render();})
   .on("broadcast",{event:"show"},m=>{const d=(m&&m.payload)||{};
       if(d.seat===undefined||d.card===undefined)return;
       noteShown(d.seat,d.idx,d.card);
@@ -1974,7 +1980,7 @@ async function enterTable(st){
  $("lob").classList.add("hide");
  paintLobbySeats();
  if(tick)clearInterval(tick);
- tick=setInterval(()=>{doAdvance();},2000);
+ tick=setInterval(()=>{doAdvance();},700);
  if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();paintNextNote();paintTour();
   if(nextInMs!==null&&nextInMs>0)nextInMs=Math.max(0,nextInMs-250);},250);
  localStorage.setItem("pr_room",room.id);
@@ -2004,7 +2010,7 @@ $("bNew").onclick=()=>guard("bNew",async()=>{
  const mode=(($("nmode")||{}).value)||"cash";
  const stack=mode==="tournament"?10000:Number(($("nstack")||{}).value||10000);
  const st=await call("create_room",{name:nameNow(),room_name:"ห้องของ "+nameNow(),
-  starting_stack:stack,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:7});
+  starting_stack:stack,with_bots:Number(($("nbots")||{}).value||0),auto_next_seconds:3});
  if(mode==="tournament"&&st&&st.room){
   const{data,error}=await sb.rpc("poker_set_mode",{p_token:TOKEN,p_room:st.room.id,p_mode:"tournament"});
   if(error||!data||data.ok!==true)
