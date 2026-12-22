@@ -841,7 +841,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261222-2015">
+ <header class="top" data-build="20261222-2046">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -903,7 +903,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261222-2015</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261222-2046</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1022,7 +1022,13 @@ let NAME=localStorage.getItem("pr_name")||"";
 let room=null,seats=[],hand=null,legal=null,mySeat=null,nextInMs=null;
 /* โชว์ผลจบมือให้นานเท่ากันทุกมือ นับจากวินาทีที่ "เครื่องนี้" เห็นผลครั้งแรก
    ไม่ใช่นับจากเวลาที่เซิร์ฟเวอร์ปิดมือ ซึ่งแต่ละเครื่องรู้ช้าเร็วไม่เท่ากัน */
-const SHOW_MS=3000;
+/* หมอบหมดก่อนเปิดไพ่ -> กวาดชิปแล้วแจกต่อเลย 3 วิ
+   เปิดไพ่วัดกัน -> 5 วิ เพราะต้องดูอนิเมชันเปิดไพ่ ไฮไลต์ชุดที่ชนะ และชิปวิ่งเข้าผู้ชนะ */
+const SHOW_FOLD_MS=3000,SHOW_DOWN_MS=5000;
+function showMs(){
+ const h=hand;
+ return (h&&h.result&&h.result.uncontested===true)?SHOW_FOLD_MS:SHOW_DOWN_MS;
+}
 let shownHand=null,shownAt=0,iAmBusted=false;
 /* ---------- โหมดทัวร์นาเมนต์ ----------
    สถานะทั้งหมดมาจากเซิร์ฟเวอร์ หน้าเว็บแค่วาดตาม เปลี่ยนบอดเองไม่ได้
@@ -1078,7 +1084,7 @@ async function pollTour(){
   paintTour();
  }catch{}
 }
-function showLeftMs(){return shownAt?Math.max(0,SHOW_MS-(Date.now()-shownAt)):SHOW_MS;}
+function showLeftMs(){const M=showMs();return shownAt?Math.max(0,M-(Date.now()-shownAt)):M;}
 /* ชิปหมด = ยังนั่งอยู่ที่โต๊ะ แต่ไม่มีชิปและไม่ได้อยู่ในมือที่กำลังเล่น */
 function isBustedRow(row,h){
  if(!row||row.is_bot||Number(row.stack)>0)return false;
@@ -1311,6 +1317,9 @@ async function doAdvance(){
  if(!room||syncing)return;
  /* กำลังเลือกว่าจะโชว์ไพ่ใบไหนอยู่ ยังไม่แจกมือใหม่ จะได้มีเวลาตัดสินใจ */
  {const w=document.getElementById("pick");if(w&&!w.classList.contains("hide"))return;}
+ /* ให้เวลาดูผลให้ครบก่อน ทุกเครื่องนับเท่ากันเพราะอิงผลมือเดียวกัน
+    ระหว่างรอยังซิงก์สถานะตามปกติ แค่ไม่สั่งแจกมือใหม่ */
+ if(hand&&hand.complete&&showLeftMs()>0){doSync();return;}
  syncing=true;
  try{applyState(await call("advance",{room_id:room.id}));}
  catch(e){/* เงียบไว้ ไม่รบกวนจอ */}
@@ -1360,11 +1369,16 @@ function onEvent(e){
    จะได้ไม่มีกรณีบอกให้กดปุ่ม แต่ปุ่มไม่โผล่
    ห้องที่แจกอัตโนมัติ: ระหว่างมือจบไม่ต้องมีปุ่มมาบัง แต่ "ก่อนมือแรก" ต้องมีให้กด
    เผื่อตัวแจกอัตโนมัติยังไม่ทำงาน จะได้ไม่ค้างอยู่หน้าโต๊ะเปล่า */
+/* ห้องยังไม่ถูกกดเริ่ม รู้จาก poker_tstate
+   ถ้ายังไม่รู้สถานะ ให้ถือว่าเริ่มแล้ว จะได้ไม่ซ่อนปุ่มของห้องเก่าตอนโหลดไม่เสร็จ */
+function notStarted(){return !!(tour&&tour.play_started===false);}
 function canStartHand(){
  const h=hand;
  if(!room||mySeat===null||iAmBusted)return false;
  if(h&&!h.complete)return false;
  if(livePlayers().length<2)return false;
+ /* ก่อนเริ่มเกม เจ้าของห้องเท่านั้นที่กดได้ ไม่ว่าเพื่อนจะมากี่คน */
+ if(notStarted())return IS_OWNER;
  if(nextInMs!==null&&nextInMs>0)return false;
  if(h&&room.auto_next_seconds)return false;
  if(tour&&tour.mode==="tournament"&&(tour.on_break||tour.finished_at))return false;
@@ -1523,6 +1537,11 @@ function render(){
     "หรือกดไอคอนทัวร์มุมขวา &rarr; <b>อันดับ</b>"
    :"ชิปหมดแล้ว — กดปุ่ม <b>กลับเข้าโต๊ะ</b> ด้านล่าง รับชิปเริ่มต้นใหม่ได้ไม่จำกัด";
  else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
+ else if(notStarted())
+  note=livePlayers().length<2
+   ?"รอเพื่อนเข้าโต๊ะอีกอย่างน้อย 1 คน"
+   :(IS_OWNER?"พร้อมแล้ว — กด <b>เริ่มเกม</b> ด้านล่าง เพื่อแจกไพ่มือแรก"
+             :"รอเจ้าของห้องกด <b>เริ่มเกม</b>");
  else if(!h)note=canStartHand()
    ?"กด <b>เริ่มมือต่อไป</b> ด้านล่าง เพื่อแจกไพ่"
    :"กำลังแจกไพ่มือแรก…";
@@ -1692,6 +1711,7 @@ function renderActions(){
  const canStart=canStartHand();
  NX.style.display=canStart?"":"none";
  NX.disabled=busyAct;
+ NX.textContent=notStarted()?"▶ เริ่มเกม":"▶ เริ่มมือต่อไป";
  [F_,K,Rb,BT].forEach(b=>b.style.display=idle||iAmBusted?"none":"");
 
  [F_,K,Rb,BT].forEach(b=>b.disabled=!turn||busyAct);
@@ -1744,6 +1764,7 @@ function closeBet(){const b=BX();if(b)b.classList.remove("open");document.body.c
 /* นับถอยหลังจบมือ ใช้เวลาของเครื่องเราเอง ทุกมือจึงได้เวลาดูผลเท่ากัน */
 function nextNote(){
  /* ห้องที่ปิดแจกอัตโนมัติ ไม่มีอะไรให้นับถอยหลัง บอกให้กดปุ่มไปเลย */
+ if(notStarted())return IS_OWNER?"กด <b>เริ่มเกม</b> ด้านล่าง":"รอเจ้าของห้องกดเริ่มเกม";
  if(!room||!room.auto_next_seconds)return "จบมือแล้ว — กด <b>เริ่มมือต่อไป</b> ด้านล่าง";
  const left=Math.ceil(showLeftMs()/1000);
  return left>0?`แจกมือใหม่ใน ${left} วินาที`:"กำลังแจกมือใหม่…";
@@ -2059,6 +2080,12 @@ $("bLeave").onclick=()=>guard("bLeave",async()=>{
  $("wn").innerHTML="ออกจากโต๊ะแล้ว — ใส่รหัสห้องแล้วกด <b>เข้าห้อง</b> เพื่อเข้าโต๊ะใหม่";
 });
 $("aNext").onclick=()=>guard("aNext",async()=>{
+ if(notStarted()){
+  const{data,error}=await sb.rpc("poker_start_game",{p_token:TOKEN,p_room:room.id});
+  if(error)throw new Error(error.message);
+  if(!data||data.ok!==true)throw new Error((data&&data.error)||"เริ่มเกมไม่สำเร็จ");
+  if(tour)tour.play_started=true;
+ }
  applyState(await call("start_hand",{room_id:room.id}));
 });
 $("aBet").onclick=()=>{const b=BX();if(!b)return;
