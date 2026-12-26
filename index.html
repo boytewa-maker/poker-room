@@ -15,7 +15,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
  background:#0d151dcc;border:1px solid var(--line);border-radius:8px;margin-bottom:9px}
 .brand{font-weight:900;letter-spacing:1.5px;font-size:14px}.brand span{color:#8fc3d6}
 .top .r{display:flex;gap:6px;align-items:center}
-.top button,.top .code{background:#1c2a34;border:1px solid var(--line);color:#eef4f5;padding:7px 10px;border-radius:6px;font-size:11px}
+.top .code{background:#1c2a34;border:1px solid var(--line);color:#eef4f5;padding:7px 10px;border-radius:6px;font-size:11px}
 .ws{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:9px}
 .scene{position:relative;min-height:700px;overflow:hidden;border-radius:12px;
  background:radial-gradient(ellipse at 50% 28%,#65736f,#39494a 42%,#202b32 75%,#11191f 100%);
@@ -43,18 +43,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
  border-radius:20px;color:#f1d28d;font-size:12px;font-weight:700}
 .board{display:flex;justify-content:center;gap:5px;margin-top:11px}
 .note{font-size:11px;margin-top:9px;color:#edf0e9;text-shadow:0 2px 4px #000}
-.c{width:clamp(30px,4vw,48px);aspect-ratio:.7;position:relative;border-radius:5px;font-weight:900;
- background:linear-gradient(145deg,#fff,#f8f8f4 58%,#e4e7e4);color:#151b20;border:1px solid #d4d8d6;
- box-shadow:0 4px 8px #0008,inset 0 0 0 2px #fff}
-.c.red{color:#d52d35}
-.c i{position:absolute;left:4px;top:3px;font-style:normal;font-size:clamp(9px,1.1vw,13px);line-height:1}
-.c b{position:absolute;inset:9px 3px 3px;display:grid;place-items:center;font-size:clamp(20px,2.8vw,32px)}
-.c.back{border:2px solid #e6edf3;color:#eaf3ff;
- background:repeating-linear-gradient(45deg,#09234e 0 3px,#17477b 3px 6px,#0d2f60 6px 9px);
- box-shadow:0 4px 8px #0009,inset 0 0 0 2px #8fb9df}
-.c.back:after{content:"PR";position:absolute;inset:0;display:grid;place-items:center;font-size:10px;text-shadow:0 1px 3px #001}
-.c.best{box-shadow:0 0 0 2px #f3cf7d,0 0 14px #f3cf7daa,0 4px 8px #0008;z-index:2}
-.c.dim{opacity:.45;filter:grayscale(.5)}
+.c{width:clamp(30px,4vw,48px);aspect-ratio:.7;position:relative;border-radius:8%/5.6%;overflow:hidden;
+ background:#fdfcf8;color:#17181b;box-shadow:0 0 0 .5px #0007,0 2px 4px #0007}
+.c.red{color:#c8202f}
+.c svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;display:block}
+.c.back{background:#9c1c2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='p' width='10' height='10' patternUnits='userSpaceOnUse' patternTransform='translate(5 5)'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='none' stroke='%23f3dfd3' stroke-width='1.1'/%3E%3Ccircle cx='5' cy='5' r='1.3' fill='%23f3dfd3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='70' height='100' fill='%23fdfcf8'/%3E%3Crect x='5' y='5' width='60' height='90' rx='2.5' fill='%239c1c2b'/%3E%3Crect x='8' y='8' width='54' height='84' fill='url(%23p)'/%3E%3C/svg%3E") 0 0/100% 100%}
+.c.slot{background:#0000001c;box-shadow:inset 0 0 0 1px #ffffff2b}
+.c.best{box-shadow:0 0 0 2.5px #f3c14b,0 3px 8px #0009;z-index:2}
+.c.dim{filter:brightness(.58) saturate(.6)}
 .deal{animation:dz .32s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes dz{from{opacity:0;transform:translateY(-100px) scale(.5) rotate(-12deg)}to{opacity:1;transform:none}}
 .flip{animation:fz .4s ease both}
@@ -64,12 +60,12 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .p .av{width:66px;height:66px;border-radius:50%;display:grid;place-items:center;font-size:27px;
  background:radial-gradient(circle at 35% 30%,#44596a,#1b2730);border:2px solid #ffffff22}
 .pc{display:flex;gap:3px;margin:-8px 0 -3px;z-index:2}
-.pc .c{width:27px;border-radius:3px}.pc .c i{font-size:8px;left:3px;top:2px}.pc .c b{font-size:17px;inset:7px 2px 2px}
-.p.hero .pc .c{width:40px}.p.hero .pc .c i{font-size:12px}.p.hero .pc .c b{font-size:26px;inset:11px 2px 2px}
+.pc .c{width:27px}
+.p.hero .pc .c{width:40px}
 /* ตอนเปิดไพ่จบมือ ไพ่ของคนอื่นโตเท่าของเรา จะได้ดูออกว่าชนะด้วยอะไร
    จบมือแล้วไม่ต้องโชว์ป้ายตำแหน่งอีก ปล่อยที่ให้ไพ่ */
 .p.show:not(.hero) .bdg{display:none}
-.p.show .pc .c{width:40px}.p.show .pc .c i{font-size:12px}.p.show .pc .c b{font-size:26px;inset:11px 2px 2px}
+.p.show .pc .c{width:40px}
 .np{margin-top:-2px;min-width:124px;text-align:center;border-radius:5px;padding:5px 8px;
  background:linear-gradient(180deg,#17212aee,#0b1118f2);border:1px solid #ffffff35;box-shadow:0 4px 9px #0007}
 .nm{font-size:11px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -235,6 +231,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .pickr button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
  background:#1b2c36;border:1px solid #d5b77a66;color:#cfd8dc;border-radius:10px;
  padding:9px 6px;font-size:10px;font-weight:800;min-height:64px;cursor:pointer;line-height:1.2}
+.pickr .c{width:46px}
 .pickr button u{font-size:19px;font-weight:900;text-decoration:none;letter-spacing:.5px;color:#f0e2c2}
 .pickr button.red u{color:#ff9b9b}
 .pickr button[disabled]{opacity:.4;cursor:default}
@@ -276,18 +273,14 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
  .brand{font-size:11px;letter-spacing:1px;white-space:nowrap}
  .top .r{gap:4px;flex-shrink:0}
  .top .code{font-size:9px;padding:5px 6px;white-space:nowrap}
- .top button{padding:6px 8px;line-height:1}
- #bHist{font-size:0}#bHist:after{content:"\23F1";font-size:14px}
- #bInv{font-size:0}#bInv:after{content:"\1F517";font-size:13px}
- #bLob{font-size:0}#bLob:after{content:"\2630";font-size:14px}
 }
 @media(max-width:650px){
  .app{padding:6px}.scene{height:calc(100svh - 190px);min-height:470px;max-height:700px}
  .wall{inset:0 0 50%}.felt{left:1%;right:1%;top:29%;height:41%}
  .mid{top:44%;width:76%}.c{width:clamp(26px,8vw,36px)}
  .p{width:clamp(94px,28vw,118px);min-height:72px}.p .av{width:48px;height:48px;font-size:20px}
- .pc .c{width:22px}.pc .c i{font-size:7px}.pc .c b{font-size:14px}
- .p.hero .pc .c{width:32px}.p.hero .pc .c b{font-size:21px}
+ .pc .c{width:22px}
+ .p.hero .pc .c{width:32px}
  .np{min-width:86px;padding:4px 5px}.nm{font-size:9px}.st{font-size:11px}.sl{font-size:8px}
  .s0{bottom:11%}.s1{bottom:25%;left:0}.s2{top:18%;left:0}.s3{top:2%}.s4{top:18%;right:0}.s5{bottom:25%;right:0}
  .bar{left:5px;right:5px;bottom:5px;gap:4px}.a{min-height:44px;font-size:12px}.tm{padding:9px 5px;font-size:10px;min-width:58px}
@@ -324,7 +317,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .wpop .hd{font-size:12px;color:#cdd8da;margin-bottom:7px}
 .wpop .cs{display:flex;justify-content:center;gap:4px;flex-wrap:wrap;margin-bottom:8px}
 .wpop .cs .c{width:32px}
-.wpop .cs .c i{font-size:9px}.wpop .cs .c b{font-size:21px;inset:10px 2px 2px}
+
 .wpop .more{font-size:10px;color:#9fb0b6;margin-bottom:9px;line-height:1.6}
 .wpop .x{border:0;border-radius:8px;padding:7px 15px;font-weight:800;font-size:11px;
  background:#26343b;border:1px solid var(--line);color:#e4e9e7}
@@ -344,7 +337,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .hi .no{font-size:11px;font-weight:900;letter-spacing:1px;color:#f3cf7d}
 .hi .wnr{font-size:11px;color:#9ff0c2;font-weight:800}
 .hi .bo{display:flex;gap:4px;margin-bottom:9px;flex-wrap:wrap}
-.hi .bo .c{width:30px}.hi .bo .c i{font-size:8px}.hi .bo .c b{font-size:18px;inset:9px 2px 2px}
+.hi .bo .c{width:30px}
 .hi .sq{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:6px}
 .hi .sr{display:flex;align-items:center;gap:6px;background:#0b1319;border:1px solid #ffffff12;
  border-radius:7px;padding:6px 8px;font-size:10px}
@@ -354,12 +347,11 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .hi .sr .net{font-weight:900}
 .hi .sr .net.up{color:#9ff0c2}.hi .sr .net.dn{color:#ff9f9f}
 .hi .sr .mc{display:flex;gap:2px}
-.hi .sr .mc .c{width:19px;border-radius:3px}
-.hi .sr .mc .c i{font-size:6px;left:2px;top:1px}.hi .sr .mc .c b{font-size:12px;inset:6px 1px 1px}
+.hi .sr .mc .c{width:19px}
+
 .hi .acts{margin-top:8px;font-size:10px;color:#93a3a9;line-height:1.7}
 .hi .acts b{color:#cfe0e4}
 .hempty{text-align:center;font-size:11px;color:#9fb0b6;padding:22px}
-.top button.hbtn{border-color:#d5b77a66;color:#f1d28d}
 .ownly{display:none!important}
 body.owner #x4{display:inline-block!important}
 body.owner .ownly{display:flex!important}
@@ -413,13 +405,10 @@ body.atable .inroom{display:inline-block!important}
  .side{display:none}
 
  /* ---------- แถบบน ลอยบนฉาก ---------- */
- .top{height:40px;min-height:0;margin:5px 9px 3px;padding:0;background:transparent;border:0;flex:0 0 auto}
+ .top{height:48px;min-height:0;margin:4px 8px 3px;padding:0;background:transparent;border:0;flex:0 0 auto}
  .brand{font-size:11px;letter-spacing:1px}
  .top .r{gap:5px}
  .top .code{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;font-size:9px;padding:6px 10px}
- .top button{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;
-  width:34px;height:34px;padding:0;display:grid;place-items:center}
- #bSnd{font-size:14px}
 
  /* ---------- 2. ฉากคาสิโน ---------- */
  .scene{height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;
@@ -473,7 +462,7 @@ body.atable .inroom{display:inline-block!important}
  .sl{font-size:7.5px;margin-top:1px}
  .hn{font-size:8px}
  .pc{margin:-6px 0 -2px}
- .pc .c{width:21px}.pc .c i{font-size:6.5px;left:2px;top:1px}.pc .c b{font-size:13px;inset:6px 1px 1px}
+ .pc .c{width:21px}
  .bdg{top:-18px;right:2px;font-size:9px;padding:2px 6px;border-radius:5px}
  /* ที่นั่งบนสุดอยู่ชิดแถบหัวจอ ป้ายต้องอยู่ข้าง ๆ ไม่ใช่ด้านบน */
  .s3 .bdg{top:0;right:-6px}
@@ -494,9 +483,9 @@ body.atable .inroom{display:inline-block!important}
  /* ---------- ผู้เล่นปัจจุบัน: ไพ่ใหญ่ ไม่มีรูปโปรไฟล์ ---------- */
  .p.hero .av{display:none}
  .p.hero .pc{margin:0 0 -7px;gap:5px}
- .p.hero .pc .c{width:52px;border-radius:7px;box-shadow:0 7px 16px #000b,inset 0 0 0 2px #fff}
- .p.hero .pc .c i{font-size:13px;left:5px;top:4px}
- .p.hero .pc .c b{font-size:33px;inset:16px 3px 3px}
+ .p.hero .pc .c{width:52px;box-shadow:0 7px 16px #000b}
+
+
  .eye{width:36px;height:36px;bottom:7px;margin-left:-18px}
  .eye svg{width:19px;height:19px}
  .p.hero .pc .c:first-child{transform:rotate(-6deg)}
@@ -511,7 +500,6 @@ body.atable .inroom{display:inline-block!important}
  .a{min-height:52px;font-size:13px;border-radius:11px;letter-spacing:.5px}
  .a.n{font-size:13px}
  .a.bt{display:block}
- .top button{width:40px;height:40px}
  .pre button{min-height:46px}
 
  /* ---------- แผงเดิมพัน: bottom sheet ---------- */
@@ -549,7 +537,7 @@ body.atable .inroom{display:inline-block!important}
  /* ไพ่ของคนอื่น: โผล่ข้างรูปโปรไฟล์ ไม่ทับชื่อ */
  .p .av{position:relative;z-index:2}
  .p:not(.hero) .pc{position:absolute;top:6px;left:calc(50% + 4px);margin:0;gap:4px;z-index:1}
- .p:not(.hero) .pc .c{width:19px;box-shadow:0 3px 7px #000b,inset 0 0 0 2px #8fb9df}
+ .p:not(.hero) .pc .c{width:19px;box-shadow:0 3px 7px #000b}
  .p:not(.hero) .pc .c:first-child{transform:rotate(-10deg) translateY(1px)}
  .p:not(.hero) .pc .c:last-child{transform:rotate(8deg) translateY(1px)}
 
@@ -564,10 +552,10 @@ body.atable .inroom{display:inline-block!important}
  /* จบมือแล้วเปิดไพ่: ยกไพ่ของคนอื่นมาวางบนสักหลาด ขนาดใกล้เคียงของเรา */
  .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 13px);left:50%;right:auto;
   margin:0 0 0 -35px;gap:0;z-index:9}
- .p.show:not(.hero) .pc .c{width:46px;border-radius:7px;
-  box-shadow:0 7px 16px #000c,inset 0 0 0 2px #fff}
- .p.show:not(.hero) .pc .c i{font-size:12px;left:4px;top:3px}
- .p.show:not(.hero) .pc .c b{font-size:30px;inset:14px 3px 3px}
+ .p.show:not(.hero) .pc .c{width:46px;
+  box-shadow:0 7px 16px #000c}
+
+
  /* ซ้อนกันครึ่งใบแบบโต๊ะจริง กินที่น้อยลง ไม่ชิดขอบจอ */
  .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
  .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-22px;z-index:2}
@@ -602,15 +590,9 @@ body.atable .inroom{display:inline-block!important}
  .ws>section{position:relative;height:100%;display:block}
  .side{display:none}
 
- .top{height:34px;min-height:0;margin:4px 4px 2px;padding:0 4px;background:transparent;border:0;flex:0 0 auto}
+ .top{height:36px;min-height:0;margin:3px 4px 2px;padding:0 4px;background:transparent;border:0;flex:0 0 auto}
  .brand{font-size:11px}
  .top .code{font-size:9px;padding:5px 9px;border-radius:999px;background:#0d1726d9}
- .top button{background:#0d1726d9;border:1px solid #ffffff1c;border-radius:999px;
-  width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:0}
- #bHist:after{content:"\23F1";font-size:13px}
- #bInv:after{content:"\1F517";font-size:12px}
- #bLob:after{content:"\2630";font-size:13px}
- #bSnd{font-size:13px}
 
  .scene{height:100%;min-height:0;max-height:none;border:0;border-radius:0;box-shadow:none;
   background:radial-gradient(ellipse 110% 70% at 50% 2%,#1d4785 0%,#0d1e39 40%,#070e1b 74%,#03060c 100%)}
@@ -649,7 +631,7 @@ body.atable .inroom{display:inline-block!important}
  .clk{font-size:8px;padding:1px 5px;top:-4px}
  .p.act .av{border-color:#f3cf7d;box-shadow:0 0 0 2px #f3cf7d4d,0 0 18px #f3cf7d55}
  .p:not(.hero) .pc{position:absolute;top:4px;left:calc(50% + 3px);margin:0;gap:3px;z-index:1}
- .p:not(.hero) .pc .c{width:16px;box-shadow:0 2px 6px #000b,inset 0 0 0 2px #8fb9df}
+ .p:not(.hero) .pc .c{width:16px;box-shadow:0 2px 6px #000b}
  .p:not(.hero) .pc .c:first-child{transform:rotate(-10deg)}
  .p:not(.hero) .pc .c:last-child{transform:rotate(8deg)}
 
@@ -667,19 +649,19 @@ body.atable .inroom{display:inline-block!important}
   top:auto;bottom:0;left:auto;right:calc(100% + 6px);transform:none}
  .p.hero .clk b{font-size:16px}
  .p.hero .pc{margin:0 0 -6px;gap:4px}
- .p.hero .pc .c{width:40px;border-radius:6px;box-shadow:0 6px 14px #000b,inset 0 0 0 2px #fff}
- .p.hero .pc .c i{font-size:11px;left:4px;top:3px}
- .p.hero .pc .c b{font-size:26px;inset:13px 3px 3px}
+ .p.hero .pc .c{width:40px;box-shadow:0 6px 14px #000b}
+
+
  .p.hero .pc .c:first-child{transform:rotate(-6deg)}
  .p.hero .pc .c:last-child{transform:rotate(6deg)}
  .p.hero .np{min-width:130px;margin-top:0;padding:4px 10px;border-color:#d5b77a66}
  .p.hero .st{font-size:13px}
  .p.show:not(.hero) .pc{top:auto;bottom:calc(100% + 11px);left:50%;right:auto;
   margin:0 0 0 -29px;gap:0;z-index:9}
- .p.show:not(.hero) .pc .c{width:38px;border-radius:6px;
-  box-shadow:0 5px 13px #000c,inset 0 0 0 2px #fff}
- .p.show:not(.hero) .pc .c i{font-size:10px;left:3px;top:2px}
- .p.show:not(.hero) .pc .c b{font-size:25px;inset:12px 2px 2px}
+ .p.show:not(.hero) .pc .c{width:38px;
+  box-shadow:0 5px 13px #000c}
+
+
  .p.show:not(.hero) .pc .c:first-child{transform:rotate(-5deg);z-index:1}
  .p.show:not(.hero) .pc .c:last-child{transform:rotate(5deg);margin-left:-18px;z-index:2}
  .p.s3.show:not(.hero) .pc{top:0;bottom:auto;left:calc(100% + 5px);right:auto;margin:0}
@@ -795,6 +777,30 @@ body.atable .emoq{display:block}
 .bet b{display:block;background:#0b1620ec;border:1px solid #ffffff26;border-radius:8px;
  padding:3px 9px;font-size:11px;font-weight:900;color:#f0f5f7;letter-spacing:.3px}
 
+/* ---------- ปุ่มแถบบน: รูปคู่กับคำ ไม่ต้องเดา ---------- */
+.tl{display:flex;align-items:center;gap:10px;min-width:0}
+.top .code{white-space:nowrap}
+.top button{display:flex;align-items:center;justify-content:center;gap:6px;height:34px;padding:0 11px;
+ background:#16222c;border:1px solid #ffffff1f;border-radius:7px;color:#e6edef;
+ font-size:12px;font-weight:700;line-height:1;white-space:nowrap;cursor:pointer}
+.top button svg{width:18px;height:18px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round}
+.top button.off{color:#ff9d94;border-color:#ff9d9455}
+@media (max-width:760px) and (orientation:portrait){
+ .tl{flex-direction:column;align-items:flex-start;gap:4px}
+ .top .code{padding:0;background:none;border:0;font-size:11px;color:#b9c7cc}
+ .top .code b{color:#fff}
+ .top .r{gap:2px}
+ .top button{flex-direction:column;gap:4px;width:56px;height:46px;padding:0;background:none;border:0;font-size:10.5px}
+ .top button svg{width:22px;height:22px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .top button{height:32px;padding:0 9px;font-size:11px;gap:5px}
+ .top button svg{width:16px;height:16px}
+ .mid{margin-top:-11px}.mid .note{margin-top:2px}
+}
+@media (max-width:345px) and (orientation:portrait){.brand span{display:none}}
+
 /* ตำแหน่งของปุ่มด่วนกับอีโมจิตามขนาดจอ วางท้ายสุดกันโดนกฎอื่นทับ */
 @media (max-width:760px) and (orientation:portrait){
  .emoq{left:10px;bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -841,11 +847,15 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261226-1142">
-  <div class="brand">&#9824; POKER <span>ROOM</span></div>
-  <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
-   <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
-   <button id="bInv">คัดลอกลิงก์ชวนเพื่อน</button><button id="bSnd" title="เปิด/ปิดเสียง">🔊</button><button id="bLob">โต๊ะ/ออก</button></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="kr0" transform="translate(7.4 8)" d="M0.5 36V31.3L12.2 18.7Q14 16.7 15 15.2Q16 13.8 16.4 12.5Q16.9 11.3 16.9 10.1Q16.9 8 15.7 6.6Q14.5 5.1 12.1 5.1Q9.6 5.1 8.4 6.7Q7.1 8.3 7.1 11.2H0.1L0 11Q-0.1 7.8 1.4 5.2Q2.9 2.5 5.7 1Q8.4 -0.5 12.2 -0.5Q15.9 -0.5 18.6 0.8Q21.2 2.1 22.7 4.5Q24.1 6.9 24.1 10Q24.1 12.1 23.3 14Q22.6 15.9 20.9 18Q19.3 20.1 16.7 22.8L9.7 30.4L9.8 30.5H19.1L19.5 27H25.1V36Z"/><path id="kr1" transform="translate(7.6 8)" d="M12.3 36.5Q8.9 36.5 6 35.3Q3.2 34.1 1.6 31.8Q-0.1 29.5 0 26.2L0.1 26H7Q7 27.4 7.7 28.6Q8.3 29.7 9.5 30.3Q10.7 31 12.3 31Q14.8 31 16.2 29.6Q17.7 28.2 17.7 25.7Q17.7 23.2 16.2 21.8Q14.8 20.3 11.9 20.3H8V14.9H12.1Q13.8 14.9 14.9 14.3Q16 13.7 16.6 12.6Q17.1 11.5 17.1 10Q17.1 7.7 15.9 6.4Q14.6 5 12.3 5Q10.9 5 9.8 5.6Q8.7 6.2 8.1 7.2Q7.5 8.2 7.5 9.5H0.5L0.4 9.4Q0.4 6.5 1.9 4.3Q3.3 2 6 0.8Q8.8 -0.5 12.2 -0.5Q17.7 -0.5 21 2.1Q24.3 4.8 24.3 9.7Q24.3 12.2 22.9 14.2Q21.5 16.2 18.8 17.5Q21.8 18.6 23.3 20.8Q24.9 23 24.9 25.9Q24.9 29.2 23.3 31.6Q21.6 33.9 18.8 35.2Q16 36.5 12.3 36.5Z"/><path id="kr2" transform="translate(6.8 8)" d="M11.2 36V31.7L15 30.9V27.4H0.3L0 23.9L15 0H22.2V22.6H26.3V27.4H22.2V30.9L26.1 31.7V36ZM6.7 22.6H15V9.6L14.9 9.6L14.3 10.6Z"/><path id="kr3" transform="translate(8.0 8)" d="M11.9 36.5Q8.6 36.5 5.9 35.3Q3.1 34.1 1.5 31.8Q-0.1 29.5 0 26.4L0.1 26.2L7 25.9Q7 28.3 8.3 29.6Q9.7 31 11.9 31Q14.4 31 15.6 29.2Q16.8 27.4 16.8 24.5Q16.8 21.4 15.6 19.5Q14.3 17.6 11.7 17.6Q9.7 17.6 8.6 18.4Q7.5 19.2 7 20.5L0.6 20.1L2.7 0H23.4V8.2H19L18.3 5.8H8.6L7.6 14.1Q8.3 13.6 9.2 13.2Q10 12.8 11 12.6Q12 12.4 13.2 12.4Q16.6 12.3 19.1 13.7Q21.5 15.2 22.8 17.9Q24 20.6 24 24.5Q24 27.9 22.6 30.6Q21.2 33.4 18.5 34.9Q15.8 36.5 11.9 36.5Z"/><path id="kr4" transform="translate(7.5 8)" d="M12.9 36.5Q9.1 36.5 6.2 34.8Q3.3 33 1.6 29.8Q0 26.5 0 21.9V15.6Q0 10.5 1.8 6.9Q3.7 3.3 6.9 1.4Q10.2 -0.5 14.4 -0.5Q16.5 -0.5 18.2 -0.1Q19.9 0.2 21.6 1L20.4 6.3Q19 5.8 17.6 5.5Q16.2 5.1 14.6 5.1Q11.1 5.1 9.2 7.5Q7.4 9.8 7.4 14.4L7.4 14.5Q8.7 13.3 10.5 12.6Q12.4 11.8 14.6 11.8Q17.9 11.8 20.2 13.4Q22.5 15 23.8 17.7Q25 20.4 25 24Q25 27.6 23.5 30.4Q21.9 33.3 19.2 34.9Q16.4 36.5 12.9 36.5ZM12.7 31Q14.3 31 15.4 30Q16.5 29.1 17.2 27.5Q17.8 25.9 17.8 23.9Q17.8 21 16.4 19.1Q14.9 17.3 12.3 17.3Q11.2 17.3 10.2 17.6Q9.2 17.9 8.5 18.4Q7.7 18.9 7.2 19.7V22.1Q7.2 26.4 8.7 28.7Q10.3 31 12.7 31Z"/><path id="kr5" transform="translate(7.3 8)" d="M6.9 36 7.3 32.3Q7.9 27 9.3 22.3Q10.7 17.6 13 13.5Q15.3 9.3 18.5 5.6H5.8L5.5 9.1H0V0H25.4V5.6Q22.5 9 20.6 12Q18.7 15.1 17.6 18.2Q16.4 21.3 15.7 24.8Q15 28.2 14.5 32.3L14.2 36Z"/><path id="kr6" transform="translate(7.8 8)" d="M12.3 36.5Q8.7 36.5 5.9 35.3Q3.1 34.1 1.5 31.8Q0 29.5 0 26.2Q0 23.2 1.7 21Q3.3 18.8 6.2 17.6Q3.6 16.4 2.2 14.3Q0.8 12.2 0.8 9.5Q0.8 6.3 2.2 4.1Q3.7 1.9 6.3 0.7Q8.8 -0.5 12.2 -0.5Q15.7 -0.5 18.3 0.7Q20.8 1.9 22.3 4.1Q23.7 6.3 23.7 9.5Q23.7 12.2 22.3 14.3Q20.8 16.4 18.3 17.6Q21.2 18.8 22.9 21Q24.5 23.3 24.5 26.2Q24.5 29.5 23 31.8Q21.4 34.1 18.7 35.3Q15.9 36.5 12.3 36.5ZM12.3 31Q13.8 31 14.9 30.3Q16.1 29.7 16.7 28.5Q17.3 27.3 17.3 25.7Q17.3 24 16.7 22.8Q16 21.7 14.9 21Q13.7 20.3 12.2 20.3Q10.8 20.3 9.6 21Q8.5 21.7 7.9 22.9Q7.2 24.1 7.2 25.7Q7.2 28.1 8.6 29.6Q10 31 12.3 31ZM12.3 14.8Q13.6 14.8 14.5 14.2Q15.5 13.5 16 12.4Q16.5 11.3 16.5 9.9Q16.5 8.4 16 7.3Q15.5 6.3 14.5 5.6Q13.5 5 12.2 5Q10.3 5 9.2 6.3Q8.1 7.6 8.1 9.9Q8.1 12.1 9.2 13.4Q10.3 14.8 12.3 14.8Z"/><path id="kr7" transform="translate(7.8 8)" d="M10.8 36.5Q9 36.5 7 36.1Q5 35.8 3.3 35L4.1 29.8Q5.7 30.4 7.3 30.7Q9 31 10.5 31Q13.7 31 15.5 28.8Q17.3 26.7 17.3 22.1L17.3 21.6Q16.1 23.1 14.4 23.9Q12.7 24.8 10.7 24.8Q7.5 24.8 5.1 23.3Q2.6 21.8 1.3 19Q0 16.2 0 12.3Q0 8.7 1.6 5.8Q3.1 2.9 5.9 1.2Q8.6 -0.5 12.1 -0.5Q15.8 -0.5 18.6 1.2Q21.4 2.9 22.9 6.1Q24.5 9.4 24.5 13.9V21.8Q24.5 26.4 22.7 29.7Q21 33 17.9 34.8Q14.8 36.5 10.8 36.5ZM12.2 19.5Q13.9 19.5 15.2 18.8Q16.5 18.1 17.3 17V13.1Q17.3 9.1 15.9 7.1Q14.5 5 12.1 5Q10.7 5 9.6 6Q8.5 7 7.9 8.7Q7.2 10.3 7.2 12.3Q7.2 14.5 7.8 16.1Q8.3 17.7 9.4 18.6Q10.6 19.5 12.2 19.5Z"/><path id="kr8" transform="translate(4.0 8)" d="M0.1 36V31.7L4.2 30.9V6.6H0V2.4L9.2 0V30.9L13.4 31.7V36ZM23.6 36.5Q19.8 36.5 17.5 32.8Q15.2 29.1 15.2 22V14Q15.2 6.9 17.5 3.2Q19.7 -0.5 23.6 -0.5Q27.5 -0.5 29.7 3.2Q32 6.9 32 14V22Q32 29.1 29.7 32.8Q27.5 36.5 23.6 36.5ZM23.6 31Q25.3 31 26.2 29Q27 27 27 22.7V13.3Q27 9 26.2 7Q25.3 5 23.6 5Q21.9 5 21.1 7Q20.2 9 20.2 13.3V22.7Q20.2 27 21.1 29Q21.9 31 23.6 31Z"/><path id="kr9" transform="translate(6.0 8)" d="M12.7 36.5Q9 36.5 6.2 35.2Q3.4 34 1.8 31.4Q0.1 28.7 0 24.7L0 24.6H6.8Q7 28.1 8.4 29.5Q9.7 30.9 12 30.9Q13.5 30.9 14.6 30.2Q15.7 29.6 16.4 28.3Q17 27 17 25.2V5.1L12.2 4.4V0H28V4.4L24.2 5.1V25.2Q24.2 28.7 22.8 31.2Q21.5 33.8 19 35.1Q16.4 36.5 12.7 36.5Z"/><path id="kr10" transform="translate(6.0 8)" d="M25.1 42.9 16.7 36.1Q15.9 36.3 15.1 36.4Q14.2 36.5 13.4 36.5Q10.4 36.5 8 35.2Q5.5 33.8 3.7 31.4Q1.9 28.9 1 25.6Q0 22.2 0 18.3V17.7Q0 13.8 1 10.5Q1.9 7.1 3.7 4.7Q5.5 2.2 8 0.8Q10.4 -0.5 13.4 -0.5Q16.5 -0.5 18.9 0.8Q21.4 2.2 23.2 4.7Q25 7.1 26 10.5Q27 13.8 27 17.7V18.3Q27 23 25.6 26.9Q24.2 30.7 21.7 33.2L28 38ZM13.4 30.9Q16 30.9 17.7 29.3Q19.4 27.7 20.2 24.9Q21 22.1 21 18.3V17.7Q21 13.9 20.2 11.1Q19.3 8.3 17.6 6.7Q15.9 5.1 13.4 5.1Q10.9 5.1 9.3 6.7Q7.6 8.3 6.8 11.1Q6 13.9 6 17.7V18.3Q6 22.1 6.8 24.9Q7.6 27.7 9.3 29.3Q11 30.9 13.4 30.9Z"/><path id="kr11" transform="translate(6.0 8)" d="M7.4 27.2 4.5 22.9 18.2 4.7 18.3 4.6 15.5 4.4V0H27V4.4L24.4 5ZM0 36V31.7L3 30.9V5.1L0 4.4V0H11.4V4.4L8.6 5.1V30.9L11.4 31.7V36ZM16.1 36V31.7L18.7 31.4H18.7L11.6 18.8L15.3 14L25.3 31.1L28 31.7V36Z"/><path id="kr12" transform="translate(6.0 8)" d="M0 36V31.7L2 31.3L11.1 0H17L26 31.3L28 31.7V36H18.3V31.7L20.3 31.2L19 26.3H9L7.7 31.2L9.7 31.7V36ZM10.3 21H17.7L14.3 8.6L14.1 7.5H13.9L13.6 8.7Z"/><path id="ks0" d="M50 4C57 20 93 39 93 62C93 75 84 82 74 82C65 82 58 77 54 69C55 81 59 90 69 96H31C41 90 45 81 46 69C42 77 35 82 26 82C16 82 7 75 7 62C7 39 43 20 50 4Z"/><path id="ks1" d="M50 91C43 80 7 60 7 33C7 18 18 9 30 9C40 9 47 15 50 24C53 15 60 9 70 9C82 9 93 18 93 33C93 60 57 80 50 91Z"/><path id="ks2" d="M50 3C58 20 70 37 85 50C70 63 58 80 50 97C42 80 30 63 15 50C30 37 42 20 50 3Z"/><path id="ks3" d="M50 4A21 21 0 0 1 66 39A21 21 0 1 1 54 66C55 80 59 90 69 96H31C41 90 45 80 46 66A21 21 0 1 1 34 39A21 21 0 0 1 50 4Z"/></defs></svg>
+ <header class="top" data-build="20261226-1327">
+  <div class="tl"><div class="brand">&#9824; POKER <span>ROOM</span></div>
+   <span class="code">ห้อง <b id="rc">—</b></span></div>
+  <div class="r">
+   <button id="bHist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.8v4.6h4.6M12 7.5V12l3.2 2"/></svg><span>ประวัติ</span></button>
+   <button id="bInv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.8"/><path d="M2.8 20c.4-4 3-6.2 6.7-6.2s6.3 2.2 6.7 6.2M19 7v6M16 10h6"/></svg><span>ชวนเพื่อน</span></button>
+   <button id="bSnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></svg><span>เสียงเปิด</span></button>
+   <button id="bLob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5h-8v17h8M10 12h11M17.3 8.2 21 12l-3.7 3.8"/></svg><span>โต๊ะ/ออก</span></button></div>
  </header>
  <div class="ws">
   <section>
@@ -903,7 +913,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1142</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1327</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -969,7 +979,7 @@ body.atable .emoq{display:block}
 
 <!-- ======================= ประวัติแฮนด์ ======================= -->
 <div class="hov hide" id="hov"><div class="hc2">
- <div class="hh"><h2>&#9201; ประวัติแฮนด์ก่อนหน้า</h2>
+ <div class="hh"><h2>ประวัติแฮนด์ก่อนหน้า</h2>
   <button class="cl" id="hClose">ปิด</button></div>
  <div style="font-size:10px;color:#8b9a9e;margin-bottom:9px">ตัวเลขด้านขวาของแต่ละคน = กำไร/ขาดทุนสุทธิของมือนั้น</div>
  <div id="hbody"><div class="hempty">กำลังโหลด…</div></div>
@@ -1101,8 +1111,12 @@ function setUrl(u){try{history.replaceState(null,"",u);}catch{}}
 const log=(m,c="")=>{const d=document.createElement("div");d.innerHTML=`<span class="${c}">${m}</span>`;
  $("lg").prepend(d);while($("lg").children.length>60)$("lg").lastChild.remove();};
 const stx=(i,t,ok)=>{const e=$(i);e.textContent=t;e.className="stx "+(ok===true?"ok":ok===false?"bad":"");};
-const cardH=(c,cl="")=>{const s=c&3,r=s===1||s===2?"red":"";
- return `<div class="c ${r} ${cl}"><i>${R[c>>2]==="T"?"10":R[c>>2]}<br>${S[s]}</i><b>${S[s]}</b></div>`;};
+/* หน้าไพ่วาดเป็นเส้นทั้งใบ แบบสำรับเลขใหญ่ในห้องโป๊กเกอร์
+   ขยายย่อตามความกว้างไพ่เอง และหน้าตาเหมือนกันทุกเครื่อง ไม่ขึ้นกับฟอนต์ */
+const cardH=(c,cl="")=>{const q=c&3;
+ return `<div class="c ${q===1||q===2?"red":""} ${cl}" role="img" aria-label="${cardTxt(c)}"><svg viewBox="0 0 70 100" aria-hidden="true">`+
+  `<use href="#kr${c>>2}"/><use href="#ks${q}" transform="translate(9.5 49) scale(.21)"/>`+
+  `<use href="#ks${q}" transform="translate(29 56) scale(.37)"/></svg></div>`;};
 const backH=cl=>`<div class="c back ${cl}"></div>`;
 const EYESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>';
 const cardTxt=c=>(R[c>>2]==="T"?"10":R[c>>2])+S[c&3];
@@ -1257,7 +1271,12 @@ addEventListener("keydown",unlockAudio,true);
 /* กลับเข้าแอปแล้ว iOS มักพักเครื่องเสียงไว้ ต้องปลุกใหม่ */
 addEventListener("visibilitychange",()=>{if(!document.hidden&&AC)ac();});
 
-function paintSndBtn(){const b=$("bSnd");if(b)b.textContent=SND?"🔊":"🔇";}
+const SND_ON='<path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/>',SND_OFF='<path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>';
+/* ป้ายบอกสถานะตอนนี้ ไม่ใช่สิ่งที่จะเกิดเมื่อกด */
+function paintSndBtn(){const b=$("bSnd");if(!b)return;
+ b.querySelector("svg").innerHTML=SND?SND_ON:SND_OFF;
+ b.querySelector("span").textContent=SND?"เสียงเปิด":"ปิดเสียงอยู่";
+ b.classList.toggle("off",!SND);b.setAttribute("aria-pressed",SND?"true":"false");}
 /* ป้ายสถานะเสียงในหน้าเข้าเล่น ไว้ดูว่าไฟล์เสียงโหลดครบไหม และเครื่องเสียงปลดล็อกหรือยัง */
 function paintSndStat(){
  const el=$("x4");if(!el)return;
@@ -1436,7 +1455,7 @@ function render(){
   const cl=(i>=prevBoard?"deal ":"")+(best.length&&best.indexOf(c)<0?"dim":best.indexOf(c)>=0?"best":"");
   bh+=cardH(c,cl);
  });
- for(let i=board.length;i<5;i++)bh+=`<div class="c back" style="opacity:.18"></div>`;
+ for(let i=board.length;i<5;i++)bh+=`<div class="c slot"></div>`;
  if(board.length>prevBoard)play("deal");
  bdEl.innerHTML=bh;prevBoard=board.length;
 
@@ -1532,7 +1551,7 @@ function render(){
  }
  if(iAmBusted&&!(h&&h.complete))
   note=(tour&&tour.mode==="tournament")
-   ?"ตกรอบแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>&#9201;</b> ดูประวัติแฮนด์ "+
+   ?"ตกรอบแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>ประวัติ</b> ดูแฮนด์ก่อนหน้า "+
     "หรือกดไอคอนทัวร์มุมขวา &rarr; <b>อันดับ</b>"
    :"ชิปหมดแล้ว — กดปุ่ม <b>กลับเข้าโต๊ะ</b> ด้านล่าง รับชิปเริ่มต้นใหม่ได้ไม่จำกัด";
  else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
@@ -2041,7 +2060,7 @@ $("bNew").onclick=()=>guard("bNew",async()=>{
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
   `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
-  `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม 🔗 บนแถบบนเพื่อคัดลอกลิงก์`;
+  `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม <b>ชวนเพื่อน</b> ด้านบนเพื่อคัดลอกลิงก์`;
 });
 /* ยืนยันเจ้าของห้องผ่าน RPC ที่ตรวจรหัสแบบ hash และจำกัดจำนวนครั้งที่กรอกผิด */
 async function claimOwner(code,name){
@@ -2152,7 +2171,7 @@ function openPick(){
   const done=sh[i]!==undefined;
   return `<button type="button" data-i="${i}"${done?" disabled":""}`
    +`${cardRed(mine[i])?' class="red"':''}>`
-   +`<span>${i===0?"ใบซ้าย":"ใบขวา"}</span><u>${esc(cardTxt(mine[i]))}</u>`
+   +`<span>${i===0?"ใบซ้าย":"ใบขวา"}</span>${cardH(mine[i])}`
    +`<span>${done?"โชว์แล้ว":"กดเพื่อเปิด"}</span></button>`;}).join("");
  $("pick").classList.remove("hide");
 }
@@ -2190,9 +2209,9 @@ $("hov").onclick=e=>{if(e.target===$("hov"))$("hov").classList.add("hide");};
 $("bInv").onclick=async()=>{
  if(!room)return;
  const link=location.origin+location.pathname+"?r="+encodeURIComponent(room.code);
- try{await navigator.clipboard.writeText(link);$("bInv").textContent="คัดลอกแล้ว!";}
+ try{await navigator.clipboard.writeText(link);$("bInv").querySelector("span").textContent="คัดลอกแล้ว";}
  catch{prompt("คัดลอกลิงก์นี้ส่งให้เพื่อน",link);}
- setTimeout(()=>$("bInv").textContent="คัดลอกลิงก์ชวนเพื่อน",1800);
+ setTimeout(()=>$("bInv").querySelector("span").textContent="ชวนเพื่อน",1800);
 };
 
 
