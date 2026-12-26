@@ -44,8 +44,8 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .board{display:flex;justify-content:center;gap:5px;margin-top:11px}
 .note{font-size:11px;margin-top:9px;color:#edf0e9;text-shadow:0 2px 4px #000}
 .c{width:clamp(30px,4vw,48px);aspect-ratio:.7;position:relative;border-radius:8%/5.6%;overflow:hidden;
- background:#fdfcf8;color:#17181b;box-shadow:0 0 0 .5px #0007,0 2px 4px #0007}
-.c.red{color:#c8202f}
+ background:linear-gradient(#fff,#f4f0e8);color:#111;box-shadow:0 0 0 .5px #0007,0 2px 4px #0007}
+.c.red{color:#dd0a12}
 .c svg{position:absolute;inset:0;width:100%;height:100%;fill:currentColor;display:block}
 .c.back{background:#9c1c2b url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 70 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3Cpattern id='p' width='10' height='10' patternUnits='userSpaceOnUse' patternTransform='translate(5 5)'%3E%3Cpath d='M5 0L10 5L5 10L0 5Z' fill='none' stroke='%23f3dfd3' stroke-width='1.1'/%3E%3Ccircle cx='5' cy='5' r='1.3' fill='%23f3dfd3'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='70' height='100' fill='%23fdfcf8'/%3E%3Crect x='5' y='5' width='60' height='90' rx='2.5' fill='%239c1c2b'/%3E%3Crect x='8' y='8' width='54' height='84' fill='url(%23p)'/%3E%3C/svg%3E") 0 0/100% 100%}
 .c.slot{background:#0000001c;box-shadow:inset 0 0 0 1px #ffffff2b}
@@ -347,7 +347,7 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .hi .sr .net{font-weight:900}
 .hi .sr .net.up{color:#9ff0c2}.hi .sr .net.dn{color:#ff9f9f}
 .hi .sr .mc{display:flex;gap:2px}
-.hi .sr .mc .c{width:19px}
+.hi .sr .mc .c{width:25px}
 
 .hi .acts{margin-top:8px;font-size:10px;color:#93a3a9;line-height:1.7}
 .hi .acts b{color:#cfe0e4}
@@ -358,6 +358,24 @@ body.owner .ownly{display:flex!important}
 body.owner .ownly.inroom{display:none!important}
 body.owner.atable .ownly.inroom{display:inline-block!important}
 body.owner .ownly.blk{display:block!important}
+.who{margin:16px 0 14px}.who label{display:block;margin-bottom:7px}
+.lc .jrow{border-top:1px solid #ffffff14;padding-top:13px}
+body.atable .who,body.atable .lc .jrow{display:none}
+body.atable .codebox{margin-top:14px}
+.mem{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:8px}
+.mem i{font-style:normal;font-size:12px;color:#8b9a9e;padding:12px 0}
+.mem button{min-height:52px;padding:6px 8px;background:#22313a;border:1px solid #ffffff24;color:#f2f6f7;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer}
+.mem button b{font-size:15px;font-weight:700}
+.mem button small{font-size:10px;font-weight:600;color:#a9b6ba}
+.mem button.on{background:#d9b969;border-color:#f0dca9;color:#1b1407}
+.mem button[disabled]{opacity:.5;cursor:default}
+.mem.busy{opacity:.55;pointer-events:none}
+.who input{width:100%}
+.lkd{display:none;color:#8fc3d6}
+body.invited .lkd{display:inline}
+body.invited #cd{background:#ffffff0a;border-style:dashed;color:#c6d1d5;cursor:default;pointer-events:none}
+body.invited #ownerLine,body.invited #claimBox,body.invited #bJoin{display:none}
 .obadge{display:none;font-size:9px;font-weight:800;letter-spacing:1px;color:#1c2428;
  background:linear-gradient(#d7b66e,#9c7637);border-radius:12px;padding:2px 8px;margin-left:7px}
 body.owner .obadge{display:inline-block}
@@ -847,15 +865,15 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="kr0" transform="translate(7.4 8)" d="M0.5 36V31.3L12.2 18.7Q14 16.7 15 15.2Q16 13.8 16.4 12.5Q16.9 11.3 16.9 10.1Q16.9 8 15.7 6.6Q14.5 5.1 12.1 5.1Q9.6 5.1 8.4 6.7Q7.1 8.3 7.1 11.2H0.1L0 11Q-0.1 7.8 1.4 5.2Q2.9 2.5 5.7 1Q8.4 -0.5 12.2 -0.5Q15.9 -0.5 18.6 0.8Q21.2 2.1 22.7 4.5Q24.1 6.9 24.1 10Q24.1 12.1 23.3 14Q22.6 15.9 20.9 18Q19.3 20.1 16.7 22.8L9.7 30.4L9.8 30.5H19.1L19.5 27H25.1V36Z"/><path id="kr1" transform="translate(7.6 8)" d="M12.3 36.5Q8.9 36.5 6 35.3Q3.2 34.1 1.6 31.8Q-0.1 29.5 0 26.2L0.1 26H7Q7 27.4 7.7 28.6Q8.3 29.7 9.5 30.3Q10.7 31 12.3 31Q14.8 31 16.2 29.6Q17.7 28.2 17.7 25.7Q17.7 23.2 16.2 21.8Q14.8 20.3 11.9 20.3H8V14.9H12.1Q13.8 14.9 14.9 14.3Q16 13.7 16.6 12.6Q17.1 11.5 17.1 10Q17.1 7.7 15.9 6.4Q14.6 5 12.3 5Q10.9 5 9.8 5.6Q8.7 6.2 8.1 7.2Q7.5 8.2 7.5 9.5H0.5L0.4 9.4Q0.4 6.5 1.9 4.3Q3.3 2 6 0.8Q8.8 -0.5 12.2 -0.5Q17.7 -0.5 21 2.1Q24.3 4.8 24.3 9.7Q24.3 12.2 22.9 14.2Q21.5 16.2 18.8 17.5Q21.8 18.6 23.3 20.8Q24.9 23 24.9 25.9Q24.9 29.2 23.3 31.6Q21.6 33.9 18.8 35.2Q16 36.5 12.3 36.5Z"/><path id="kr2" transform="translate(6.8 8)" d="M11.2 36V31.7L15 30.9V27.4H0.3L0 23.9L15 0H22.2V22.6H26.3V27.4H22.2V30.9L26.1 31.7V36ZM6.7 22.6H15V9.6L14.9 9.6L14.3 10.6Z"/><path id="kr3" transform="translate(8.0 8)" d="M11.9 36.5Q8.6 36.5 5.9 35.3Q3.1 34.1 1.5 31.8Q-0.1 29.5 0 26.4L0.1 26.2L7 25.9Q7 28.3 8.3 29.6Q9.7 31 11.9 31Q14.4 31 15.6 29.2Q16.8 27.4 16.8 24.5Q16.8 21.4 15.6 19.5Q14.3 17.6 11.7 17.6Q9.7 17.6 8.6 18.4Q7.5 19.2 7 20.5L0.6 20.1L2.7 0H23.4V8.2H19L18.3 5.8H8.6L7.6 14.1Q8.3 13.6 9.2 13.2Q10 12.8 11 12.6Q12 12.4 13.2 12.4Q16.6 12.3 19.1 13.7Q21.5 15.2 22.8 17.9Q24 20.6 24 24.5Q24 27.9 22.6 30.6Q21.2 33.4 18.5 34.9Q15.8 36.5 11.9 36.5Z"/><path id="kr4" transform="translate(7.5 8)" d="M12.9 36.5Q9.1 36.5 6.2 34.8Q3.3 33 1.6 29.8Q0 26.5 0 21.9V15.6Q0 10.5 1.8 6.9Q3.7 3.3 6.9 1.4Q10.2 -0.5 14.4 -0.5Q16.5 -0.5 18.2 -0.1Q19.9 0.2 21.6 1L20.4 6.3Q19 5.8 17.6 5.5Q16.2 5.1 14.6 5.1Q11.1 5.1 9.2 7.5Q7.4 9.8 7.4 14.4L7.4 14.5Q8.7 13.3 10.5 12.6Q12.4 11.8 14.6 11.8Q17.9 11.8 20.2 13.4Q22.5 15 23.8 17.7Q25 20.4 25 24Q25 27.6 23.5 30.4Q21.9 33.3 19.2 34.9Q16.4 36.5 12.9 36.5ZM12.7 31Q14.3 31 15.4 30Q16.5 29.1 17.2 27.5Q17.8 25.9 17.8 23.9Q17.8 21 16.4 19.1Q14.9 17.3 12.3 17.3Q11.2 17.3 10.2 17.6Q9.2 17.9 8.5 18.4Q7.7 18.9 7.2 19.7V22.1Q7.2 26.4 8.7 28.7Q10.3 31 12.7 31Z"/><path id="kr5" transform="translate(7.3 8)" d="M6.9 36 7.3 32.3Q7.9 27 9.3 22.3Q10.7 17.6 13 13.5Q15.3 9.3 18.5 5.6H5.8L5.5 9.1H0V0H25.4V5.6Q22.5 9 20.6 12Q18.7 15.1 17.6 18.2Q16.4 21.3 15.7 24.8Q15 28.2 14.5 32.3L14.2 36Z"/><path id="kr6" transform="translate(7.8 8)" d="M12.3 36.5Q8.7 36.5 5.9 35.3Q3.1 34.1 1.5 31.8Q0 29.5 0 26.2Q0 23.2 1.7 21Q3.3 18.8 6.2 17.6Q3.6 16.4 2.2 14.3Q0.8 12.2 0.8 9.5Q0.8 6.3 2.2 4.1Q3.7 1.9 6.3 0.7Q8.8 -0.5 12.2 -0.5Q15.7 -0.5 18.3 0.7Q20.8 1.9 22.3 4.1Q23.7 6.3 23.7 9.5Q23.7 12.2 22.3 14.3Q20.8 16.4 18.3 17.6Q21.2 18.8 22.9 21Q24.5 23.3 24.5 26.2Q24.5 29.5 23 31.8Q21.4 34.1 18.7 35.3Q15.9 36.5 12.3 36.5ZM12.3 31Q13.8 31 14.9 30.3Q16.1 29.7 16.7 28.5Q17.3 27.3 17.3 25.7Q17.3 24 16.7 22.8Q16 21.7 14.9 21Q13.7 20.3 12.2 20.3Q10.8 20.3 9.6 21Q8.5 21.7 7.9 22.9Q7.2 24.1 7.2 25.7Q7.2 28.1 8.6 29.6Q10 31 12.3 31ZM12.3 14.8Q13.6 14.8 14.5 14.2Q15.5 13.5 16 12.4Q16.5 11.3 16.5 9.9Q16.5 8.4 16 7.3Q15.5 6.3 14.5 5.6Q13.5 5 12.2 5Q10.3 5 9.2 6.3Q8.1 7.6 8.1 9.9Q8.1 12.1 9.2 13.4Q10.3 14.8 12.3 14.8Z"/><path id="kr7" transform="translate(7.8 8)" d="M10.8 36.5Q9 36.5 7 36.1Q5 35.8 3.3 35L4.1 29.8Q5.7 30.4 7.3 30.7Q9 31 10.5 31Q13.7 31 15.5 28.8Q17.3 26.7 17.3 22.1L17.3 21.6Q16.1 23.1 14.4 23.9Q12.7 24.8 10.7 24.8Q7.5 24.8 5.1 23.3Q2.6 21.8 1.3 19Q0 16.2 0 12.3Q0 8.7 1.6 5.8Q3.1 2.9 5.9 1.2Q8.6 -0.5 12.1 -0.5Q15.8 -0.5 18.6 1.2Q21.4 2.9 22.9 6.1Q24.5 9.4 24.5 13.9V21.8Q24.5 26.4 22.7 29.7Q21 33 17.9 34.8Q14.8 36.5 10.8 36.5ZM12.2 19.5Q13.9 19.5 15.2 18.8Q16.5 18.1 17.3 17V13.1Q17.3 9.1 15.9 7.1Q14.5 5 12.1 5Q10.7 5 9.6 6Q8.5 7 7.9 8.7Q7.2 10.3 7.2 12.3Q7.2 14.5 7.8 16.1Q8.3 17.7 9.4 18.6Q10.6 19.5 12.2 19.5Z"/><path id="kr8" transform="translate(4.0 8)" d="M0.1 36V31.7L4.2 30.9V6.6H0V2.4L9.2 0V30.9L13.4 31.7V36ZM23.6 36.5Q19.8 36.5 17.5 32.8Q15.2 29.1 15.2 22V14Q15.2 6.9 17.5 3.2Q19.7 -0.5 23.6 -0.5Q27.5 -0.5 29.7 3.2Q32 6.9 32 14V22Q32 29.1 29.7 32.8Q27.5 36.5 23.6 36.5ZM23.6 31Q25.3 31 26.2 29Q27 27 27 22.7V13.3Q27 9 26.2 7Q25.3 5 23.6 5Q21.9 5 21.1 7Q20.2 9 20.2 13.3V22.7Q20.2 27 21.1 29Q21.9 31 23.6 31Z"/><path id="kr9" transform="translate(6.0 8)" d="M12.7 36.5Q9 36.5 6.2 35.2Q3.4 34 1.8 31.4Q0.1 28.7 0 24.7L0 24.6H6.8Q7 28.1 8.4 29.5Q9.7 30.9 12 30.9Q13.5 30.9 14.6 30.2Q15.7 29.6 16.4 28.3Q17 27 17 25.2V5.1L12.2 4.4V0H28V4.4L24.2 5.1V25.2Q24.2 28.7 22.8 31.2Q21.5 33.8 19 35.1Q16.4 36.5 12.7 36.5Z"/><path id="kr10" transform="translate(6.0 8)" d="M25.1 42.9 16.7 36.1Q15.9 36.3 15.1 36.4Q14.2 36.5 13.4 36.5Q10.4 36.5 8 35.2Q5.5 33.8 3.7 31.4Q1.9 28.9 1 25.6Q0 22.2 0 18.3V17.7Q0 13.8 1 10.5Q1.9 7.1 3.7 4.7Q5.5 2.2 8 0.8Q10.4 -0.5 13.4 -0.5Q16.5 -0.5 18.9 0.8Q21.4 2.2 23.2 4.7Q25 7.1 26 10.5Q27 13.8 27 17.7V18.3Q27 23 25.6 26.9Q24.2 30.7 21.7 33.2L28 38ZM13.4 30.9Q16 30.9 17.7 29.3Q19.4 27.7 20.2 24.9Q21 22.1 21 18.3V17.7Q21 13.9 20.2 11.1Q19.3 8.3 17.6 6.7Q15.9 5.1 13.4 5.1Q10.9 5.1 9.3 6.7Q7.6 8.3 6.8 11.1Q6 13.9 6 17.7V18.3Q6 22.1 6.8 24.9Q7.6 27.7 9.3 29.3Q11 30.9 13.4 30.9Z"/><path id="kr11" transform="translate(6.0 8)" d="M7.4 27.2 4.5 22.9 18.2 4.7 18.3 4.6 15.5 4.4V0H27V4.4L24.4 5ZM0 36V31.7L3 30.9V5.1L0 4.4V0H11.4V4.4L8.6 5.1V30.9L11.4 31.7V36ZM16.1 36V31.7L18.7 31.4H18.7L11.6 18.8L15.3 14L25.3 31.1L28 31.7V36Z"/><path id="kr12" transform="translate(6.0 8)" d="M0 36V31.7L2 31.3L11.1 0H17L26 31.3L28 31.7V36H18.3V31.7L20.3 31.2L19 26.3H9L7.7 31.2L9.7 31.7V36ZM10.3 21H17.7L14.3 8.6L14.1 7.5H13.9L13.6 8.7Z"/><path id="ks0" d="M50 4C57 20 93 39 93 62C93 75 84 82 74 82C65 82 58 77 54 69C55 81 59 90 69 96H31C41 90 45 81 46 69C42 77 35 82 26 82C16 82 7 75 7 62C7 39 43 20 50 4Z"/><path id="ks1" d="M50 91C43 80 7 60 7 33C7 18 18 9 30 9C40 9 47 15 50 24C53 15 60 9 70 9C82 9 93 18 93 33C93 60 57 80 50 91Z"/><path id="ks2" d="M50 3C58 20 70 37 85 50C70 63 58 80 50 97C42 80 30 63 15 50C30 37 42 20 50 3Z"/><path id="ks3" d="M50 4A21 21 0 0 1 66 39A21 21 0 1 1 54 66C55 80 59 90 69 96H31C41 90 45 80 46 66A21 21 0 1 1 34 39A21 21 0 0 1 50 4Z"/></defs></svg>
- <header class="top" data-build="20261226-1327">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="kr0" transform="translate(9.0 8)" d="M19 22.8V27H0.5V23.4L9.3 14.1Q10.6 12.6 11.3 11.5Q12.1 10.4 12.4 9.5Q12.8 8.6 12.8 7.8Q12.8 6.6 12.4 5.7Q12 4.8 11.2 4.3Q10.4 3.8 9.2 3.8Q8 3.8 7.1 4.4Q6.3 5 5.8 6.1Q5.3 7.1 5.3 8.5H0Q0 6.1 1.1 4.1Q2.3 2.1 4.4 0.9Q6.5 -0.3 9.3 -0.3Q12.2 -0.3 14.1 0.6Q16.1 1.5 17.1 3.2Q18.1 4.9 18.1 7.3Q18.1 8.6 17.7 9.9Q17.2 11.2 16.5 12.4Q15.7 13.7 14.6 14.9Q13.5 16.2 12.1 17.6L7.4 22.8Z"/><path id="kr1" transform="translate(9.1 8)" d="M6.1 11.2H9Q10.4 11.2 11.3 10.7Q12.1 10.3 12.6 9.4Q13 8.5 13 7.4Q13 6.4 12.6 5.6Q12.2 4.8 11.4 4.3Q10.6 3.8 9.3 3.8Q8.4 3.8 7.5 4.2Q6.7 4.6 6.2 5.3Q5.7 6 5.7 7H0.4Q0.4 4.8 1.5 3.2Q2.7 1.5 4.8 0.6Q6.8 -0.3 9.2 -0.3Q11.9 -0.3 14 0.5Q16 1.4 17.2 3.1Q18.3 4.8 18.3 7.3Q18.3 8.6 17.7 9.8Q17.2 11 16.1 12Q15 12.9 13.4 13.5Q11.8 14 9.8 14H6.1ZM6.1 15.3V12.5H9.8Q12 12.5 13.7 13Q15.4 13.5 16.5 14.4Q17.6 15.4 18.2 16.6Q18.8 17.9 18.8 19.4Q18.8 21.3 18.1 22.8Q17.3 24.3 16 25.3Q14.7 26.3 13 26.8Q11.3 27.4 9.2 27.4Q7.5 27.4 5.9 26.9Q4.2 26.4 2.9 25.5Q1.6 24.5 0.8 23.1Q0 21.6 0 19.6H5.3Q5.3 20.7 5.9 21.5Q6.4 22.3 7.3 22.7Q8.2 23.2 9.3 23.2Q10.6 23.2 11.5 22.7Q12.5 22.3 12.9 21.4Q13.4 20.5 13.4 19.4Q13.4 17.9 12.9 17Q12.4 16.1 11.4 15.7Q10.4 15.3 9 15.3Z"/><path id="kr2" transform="translate(8.7 8)" d="M19.7 16.9V21.1H0.3L0 17.9L11.2 0.1H15.5L10.9 7.7L5.3 16.9ZM16.6 0.1V27H11.3V0.1Z"/><path id="kr3" transform="translate(9.4 8)" d="M4.9 14.7 0.7 13.7 2.2 0.1H17.3V4.4H6.6L5.9 10.3Q6.5 10 7.6 9.7Q8.6 9.3 10 9.3Q12 9.3 13.5 9.9Q15 10.5 16.1 11.7Q17.1 12.9 17.7 14.5Q18.2 16.2 18.2 18.4Q18.2 20.2 17.7 21.8Q17.1 23.4 16 24.7Q14.9 25.9 13.2 26.6Q11.5 27.4 9.1 27.4Q7.4 27.4 5.8 26.9Q4.1 26.3 2.9 25.3Q1.6 24.3 0.8 22.8Q0 21.4 0 19.5H5.3Q5.4 20.7 5.9 21.5Q6.4 22.3 7.2 22.8Q8 23.2 9.1 23.2Q10.1 23.2 10.8 22.8Q11.6 22.4 12 21.7Q12.5 21 12.7 20.1Q12.9 19.2 12.9 18.1Q12.9 17 12.6 16.1Q12.4 15.2 11.8 14.6Q11.3 13.9 10.5 13.6Q9.6 13.2 8.5 13.2Q7.1 13.2 6.3 13.7Q5.5 14.1 4.9 14.7Z"/><path id="kr4" transform="translate(9.2 8)" d="M13.7 -0.2H14.5V4H14.2Q12.1 4 10.5 4.7Q8.8 5.3 7.7 6.4Q6.5 7.6 5.9 9.2Q5.3 10.9 5.3 12.9V17.4Q5.3 18.8 5.6 19.9Q5.9 21 6.4 21.7Q7 22.5 7.7 22.8Q8.5 23.2 9.4 23.2Q10.3 23.2 11 22.8Q11.7 22.4 12.2 21.8Q12.7 21.1 13 20.2Q13.3 19.3 13.3 18.2Q13.3 17.1 13 16.2Q12.7 15.2 12.2 14.6Q11.7 13.9 10.9 13.5Q10.2 13.1 9.3 13.1Q8 13.1 7.1 13.7Q6.1 14.3 5.6 15.2Q5 16.1 5 17.1L3.4 16.1Q3.4 14.7 4 13.4Q4.5 12.1 5.5 11.1Q6.5 10.1 7.8 9.6Q9.2 9 10.9 9Q12.8 9 14.3 9.7Q15.7 10.4 16.7 11.7Q17.6 13 18.1 14.6Q18.6 16.2 18.6 18.1Q18.6 20.1 17.9 21.8Q17.3 23.4 16.1 24.7Q14.9 26 13.3 26.7Q11.6 27.4 9.5 27.4Q7.4 27.4 5.6 26.6Q3.9 25.8 2.6 24.4Q1.4 22.9 0.7 21Q0 19 0 16.7V14.6Q0 11.4 1 8.7Q1.9 5.9 3.7 4Q5.5 2 8 0.9Q10.6 -0.2 13.7 -0.2Z"/><path id="kr5" transform="translate(9.0 8)" d="M19 0.1V2.9L8.6 27H3L13.4 4.2H0V0.1Z"/><path id="kr6" transform="translate(9.3 8)" d="M18.3 19.6Q18.3 22.2 17.1 23.9Q15.9 25.6 13.8 26.5Q11.8 27.4 9.2 27.4Q6.6 27.4 4.5 26.5Q2.4 25.6 1.2 23.9Q0 22.2 0 19.6Q0 17.9 0.7 16.5Q1.4 15.2 2.6 14.2Q3.8 13.2 5.5 12.6Q7.2 12.1 9.1 12.1Q11.8 12.1 13.8 13Q15.9 14 17.1 15.7Q18.3 17.3 18.3 19.6ZM12.9 19.3Q12.9 18 12.4 17.1Q12 16.2 11.1 15.7Q10.3 15.3 9.1 15.3Q8 15.3 7.1 15.7Q6.3 16.2 5.8 17.1Q5.3 18 5.3 19.3Q5.3 20.5 5.8 21.4Q6.3 22.3 7.2 22.7Q8 23.2 9.2 23.2Q10.3 23.2 11.1 22.7Q12 22.3 12.4 21.4Q12.9 20.5 12.9 19.3ZM17.7 7.2Q17.7 9.3 16.6 10.8Q15.5 12.4 13.6 13.3Q11.6 14.2 9.2 14.2Q6.7 14.2 4.7 13.3Q2.8 12.4 1.7 10.8Q0.6 9.3 0.6 7.2Q0.6 4.8 1.7 3.1Q2.8 1.4 4.7 0.5Q6.7 -0.3 9.1 -0.3Q11.6 -0.3 13.6 0.5Q15.5 1.4 16.6 3.1Q17.7 4.8 17.7 7.2ZM12.4 7.4Q12.4 6.3 12 5.5Q11.6 4.7 10.9 4.3Q10.2 3.8 9.1 3.8Q8.1 3.8 7.4 4.3Q6.7 4.7 6.3 5.5Q5.9 6.3 5.9 7.4Q5.9 8.5 6.3 9.4Q6.7 10.2 7.4 10.6Q8.1 11.1 9.2 11.1Q10.2 11.1 10.9 10.6Q11.6 10.2 12 9.4Q12.4 8.5 12.4 7.4Z"/><path id="kr7" transform="translate(9.4 8)" d="M4 22.9H4.4Q6.6 22.9 8.2 22.4Q9.8 21.9 10.8 20.8Q11.9 19.8 12.4 18.3Q12.9 16.8 12.9 14.8V9.7Q12.9 8.3 12.6 7.2Q12.3 6.1 11.8 5.3Q11.3 4.6 10.6 4.2Q9.9 3.8 9 3.8Q8.1 3.8 7.5 4.3Q6.8 4.7 6.3 5.5Q5.8 6.2 5.6 7.2Q5.3 8.1 5.3 9.1Q5.3 10.2 5.6 11.1Q5.8 12 6.3 12.8Q6.8 13.5 7.5 13.9Q8.2 14.3 9.2 14.3Q10.1 14.3 10.9 13.9Q11.6 13.6 12.2 13Q12.7 12.4 13 11.7Q13.3 11 13.3 10.2L15 11.2Q15 12.5 14.5 13.7Q13.9 15 12.9 16Q11.9 17 10.6 17.7Q9.3 18.3 7.9 18.3Q6 18.3 4.5 17.6Q3.1 16.9 2 15.6Q1 14.4 0.5 12.8Q0 11.1 0 9.2Q0 7.2 0.6 5.5Q1.3 3.8 2.5 2.5Q3.7 1.2 5.3 0.4Q7 -0.3 9.1 -0.3Q11.1 -0.3 12.8 0.5Q14.5 1.3 15.7 2.7Q16.9 4.2 17.6 6.2Q18.2 8.2 18.2 10.7V12.5Q18.2 15.1 17.6 17.4Q17.1 19.7 16 21.5Q14.8 23.3 13.2 24.6Q11.5 25.9 9.3 26.6Q7.2 27.3 4.5 27.3H4Z"/><path id="kr8" transform="translate(4.0 8)" d="M10.6 0V27H5.8V6.1L0 8.2V4L10.1 0ZM29 11.2V15.8Q29 18.9 28.4 21.1Q27.8 23.2 26.7 24.6Q25.6 26 24.1 26.7Q22.6 27.4 20.8 27.4Q19.3 27.4 18 27Q16.7 26.5 15.7 25.6Q14.7 24.8 14 23.4Q13.2 22 12.9 20.2Q12.5 18.3 12.5 15.8V11.2Q12.5 8.1 13.1 5.9Q13.7 3.8 14.8 2.4Q15.9 1 17.4 0.3Q18.9 -0.3 20.7 -0.3Q22.2 -0.3 23.5 0.1Q24.7 0.5 25.8 1.4Q26.8 2.3 27.5 3.6Q28.2 5 28.6 6.9Q29 8.7 29 11.2ZM24.2 16.5V10.4Q24.2 9 24 7.9Q23.9 6.8 23.6 6Q23.3 5.3 22.9 4.8Q22.5 4.3 21.9 4.1Q21.4 3.8 20.7 3.8Q19.9 3.8 19.3 4.2Q18.6 4.6 18.2 5.3Q17.8 6.1 17.5 7.4Q17.3 8.6 17.3 10.4V16.5Q17.3 18 17.5 19.1Q17.6 20.2 17.9 21Q18.2 21.8 18.6 22.3Q19 22.8 19.6 23Q20.1 23.2 20.8 23.2Q21.6 23.2 22.2 22.8Q22.8 22.5 23.3 21.7Q23.7 20.9 23.9 19.6Q24.2 18.4 24.2 16.5Z"/><path id="kr9" transform="translate(9.4 8)" d="M12.6 18.7V0H18.1V18.7Q18.1 21.4 16.9 23.4Q15.7 25.3 13.7 26.3Q11.6 27.4 9.1 27.4Q6.4 27.4 4.4 26.5Q2.3 25.6 1.2 23.7Q0 21.9 0 19.1H5.6Q5.6 20.5 6 21.4Q6.4 22.3 7.2 22.7Q8 23 9.1 23Q10.1 23 10.9 22.5Q11.7 22 12.1 21.1Q12.6 20.1 12.6 18.7Z"/><path id="kr10" transform="translate(7.0 8)" d="M15.5 23 22.8 28.8 19.3 31.8 12.1 26ZM23 12.9V14.1Q23 17.2 22.2 19.7Q21.4 22.1 19.8 23.8Q18.3 25.6 16.2 26.5Q14.1 27.4 11.5 27.4Q9 27.4 6.9 26.5Q4.8 25.6 3.2 23.8Q1.7 22.1 0.8 19.7Q0 17.2 0 14.1V12.9Q0 9.8 0.8 7.3Q1.7 4.9 3.2 3.2Q4.7 1.4 6.8 0.5Q9 -0.4 11.5 -0.4Q14.1 -0.4 16.2 0.5Q18.3 1.4 19.8 3.2Q21.3 4.9 22.2 7.3Q23 9.8 23 12.9ZM17.4 14.1V12.8Q17.4 10.7 17 9Q16.6 7.4 15.8 6.3Q15.1 5.2 14 4.6Q12.9 4.1 11.5 4.1Q10.1 4.1 9 4.6Q7.9 5.2 7.2 6.3Q6.4 7.4 6 9Q5.6 10.7 5.6 12.8V14.1Q5.6 16.3 6 17.9Q6.4 19.6 7.2 20.7Q7.9 21.8 9 22.4Q10.1 23 11.5 23Q12.9 23 14 22.4Q15.1 21.8 15.9 20.7Q16.6 19.6 17 17.9Q17.4 16.3 17.4 14.1Z"/><path id="kr11" transform="translate(7.5 8)" d="M5.6 0V27H0V0ZM21.7 0 11 13.3 4.9 20 3.9 14.7 8 9 14.9 0ZM15.4 27 7.5 14.5 11.6 11.1 22 27Z"/><path id="kr12" transform="translate(6.5 8)" d="M12.6 4.6 5.6 27H-0L9.5 0H13.1ZM18.4 27 11.4 4.6 10.8 0H14.4L24 27ZM18.1 16.9V21.3H4.5V16.9Z"/><path id="ks0" d="M50 4C57 20 93 39 93 62C93 75 84 82 74 82C65 82 58 77 54 69C55 81 59 90 69 96H31C41 90 45 81 46 69C42 77 35 82 26 82C16 82 7 75 7 62C7 39 43 20 50 4Z"/><path id="ks1" d="M50 91C43 80 7 60 7 33C7 18 18 9 30 9C40 9 47 15 50 24C53 15 60 9 70 9C82 9 93 18 93 33C93 60 57 80 50 91Z"/><path id="ks2" d="M50 3C58 20 70 37 85 50C70 63 58 80 50 97C42 80 30 63 15 50C30 37 42 20 50 3Z"/><path id="ks3" d="M50 4A21 21 0 0 1 66 39A21 21 0 1 1 54 66C55 80 59 90 69 96H31C41 90 45 80 46 66A21 21 0 1 1 34 39A21 21 0 0 1 50 4Z"/></defs></svg>
+ <header class="top" data-build="20261226-1352">
   <div class="tl"><div class="brand">&#9824; POKER <span>ROOM</span></div>
-   <span class="code">ห้อง <b id="rc">—</b></span></div>
+   <span class="code">Room <b id="rc">—</b></span></div>
   <div class="r">
-   <button id="bHist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.8v4.6h4.6M12 7.5V12l3.2 2"/></svg><span>ประวัติ</span></button>
-   <button id="bInv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.8"/><path d="M2.8 20c.4-4 3-6.2 6.7-6.2s6.3 2.2 6.7 6.2M19 7v6M16 10h6"/></svg><span>ชวนเพื่อน</span></button>
-   <button id="bSnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></svg><span>เสียงเปิด</span></button>
-   <button id="bLob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5h-8v17h8M10 12h11M17.3 8.2 21 12l-3.7 3.8"/></svg><span>โต๊ะ/ออก</span></button></div>
+   <button id="bHist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.4"/><path d="M3.5 3.8v4.6h4.6M12 7.5V12l3.2 2"/></svg><span>History</span></button>
+   <button id="bInv"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9.5" cy="8" r="3.8"/><path d="M2.8 20c.4-4 3-6.2 6.7-6.2s6.3 2.2 6.7 6.2M19 7v6M16 10h6"/></svg><span>Invite</span></button>
+   <button id="bSnd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="M15.4 9a4.2 4.2 0 0 1 0 6M18 6.4a8 8 0 0 1 0 11.2"/></svg><span>Sound</span></button>
+   <button id="bLob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3.5h-8v17h8M10 12h11M17.3 8.2 21 12l-3.7 3.8"/></svg><span>Exit</span></button></div>
  </header>
  <div class="ws">
   <section>
@@ -913,12 +931,11 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1327</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1352</span></div>
 
- <div class="row" style="margin-top:16px">
-  <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
-   <input id="nm" placeholder="เช่น บอย" maxlength="18"></div>
- </div>
+ <div class="who"><label>คุณคือใคร <span class="obadge">เจ้าของห้อง</span></label>
+  <input id="nm" type="hidden" maxlength="18" placeholder="ชื่อของคุณ">
+  <div class="mem" id="mem"><i>กำลังโหลดรายชื่อ…</i></div></div>
 
  <div class="row ownly" style="margin-top:-4px">
   <div class="f" style="flex:1;min-width:132px"><label>บอทในห้อง</label>
@@ -948,8 +965,8 @@ body.atable .emoq{display:block}
   สร้างห้องใหม่ = ห้องเก่าและบอทเก่าถูกล้างทั้งหมด
  </div>
 
- <div class="row" style="border-top:1px solid #ffffff14;padding-top:13px">
-  <div class="f" style="flex:1;min-width:150px"><label>รหัสห้อง</label>
+ <div class="row jrow">
+  <div class="f" style="flex:1;min-width:150px"><label>รหัสห้อง <span class="lkd">จากลิงก์ชวน</span></label>
    <input id="cd" placeholder="เช่น BOY01" maxlength="15"></div>
   <button class="pri" id="bJoin" style="min-height:44px">เข้าห้อง</button>
  </div>
@@ -972,8 +989,8 @@ body.atable .emoq{display:block}
   <button class="pri inroom" id="bStart" disabled>เริ่มแจกไพ่</button>
  </div>
  <div class="warn" id="wn">
-  <b>วิธีเล่นกับเพื่อน:</b> เจ้าของห้องเลือกจำนวนบอท แล้วกด "สร้างห้อง" ระบบจะสุ่มรหัสห้องให้ จากนั้นส่งรหัสหรือกดปุ่ม 🔗 คัดลอกลิงก์ให้เพื่อน<br>
-  เพื่อนเปิดลิงก์หรือพิมพ์รหัส ใส่ชื่อ กด "เข้าห้อง" ได้เลย ไม่ต้องสมัครอะไร
+  <b>วิธีเล่นกับเพื่อน:</b> เจ้าของห้องกด "สร้างห้อง" แล้วกดปุ่ม <b>Invite</b> ส่งลิงก์ให้เพื่อน<br>
+  เพื่อนเปิดลิงก์ แล้วจิ้มชื่อตัวเอง เข้าโต๊ะได้เลย
  </div>
 </div></div>
 
@@ -1105,7 +1122,7 @@ let chan=null,prevBoard=0,prevHole={},best=[],tick=null,syncing=false,pendSync=n
 let shownPopupFor=null,lastHandNo=0,busyAct=false;
 let sndTurn=false,sndHand=-1,sndTick=-1,sndDeal=-1;
 let IS_OWNER=false;
-function setOwner(v){IS_OWNER=!!v;document.body.classList.toggle("owner",IS_OWNER);}
+function setOwner(v){IS_OWNER=!!v;document.body.classList.toggle("owner",IS_OWNER);paintInvite();}
 function setUrl(u){try{history.replaceState(null,"",u);}catch{}}
 
 const log=(m,c="")=>{const d=document.createElement("div");d.innerHTML=`<span class="${c}">${m}</span>`;
@@ -1115,8 +1132,8 @@ const stx=(i,t,ok)=>{const e=$(i);e.textContent=t;e.className="stx "+(ok===true?
    ขยายย่อตามความกว้างไพ่เอง และหน้าตาเหมือนกันทุกเครื่อง ไม่ขึ้นกับฟอนต์ */
 const cardH=(c,cl="")=>{const q=c&3;
  return `<div class="c ${q===1||q===2?"red":""} ${cl}" role="img" aria-label="${cardTxt(c)}"><svg viewBox="0 0 70 100" aria-hidden="true">`+
-  `<use href="#kr${c>>2}"/><use href="#ks${q}" transform="translate(9.5 49) scale(.21)"/>`+
-  `<use href="#ks${q}" transform="translate(29 56) scale(.37)"/></svg></div>`;};
+  `<use href="#kr${c>>2}"/><use href="#ks${q}" transform="translate(9 39) scale(.19)"/>`+
+  `<use href="#ks${q}" transform="translate(26 53) scale(.38)"/></svg></div>`;};
 const backH=cl=>`<div class="c back ${cl}"></div>`;
 const EYESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>';
 const cardTxt=c=>(R[c>>2]==="T"?"10":R[c>>2])+S[c&3];
@@ -1275,7 +1292,7 @@ const SND_ON='<path d="M4 9.5v5h3.4l4.6 4v-13l-4.6 4z"/><path d="M15.4 9a4.2 4.2
 /* ป้ายบอกสถานะตอนนี้ ไม่ใช่สิ่งที่จะเกิดเมื่อกด */
 function paintSndBtn(){const b=$("bSnd");if(!b)return;
  b.querySelector("svg").innerHTML=SND?SND_ON:SND_OFF;
- b.querySelector("span").textContent=SND?"เสียงเปิด":"ปิดเสียงอยู่";
+ b.querySelector("span").textContent=SND?"Sound":"Muted";
  b.classList.toggle("off",!SND);b.setAttribute("aria-pressed",SND?"true":"false");}
 /* ป้ายสถานะเสียงในหน้าเข้าเล่น ไว้ดูว่าไฟล์เสียงโหลดครบไหม และเครื่องเสียงปลดล็อกหรือยัง */
 function paintSndStat(){
@@ -1546,12 +1563,12 @@ function render(){
  let note="";
  const waiting=livePlayers().length<2;
  if(mySeat===null){
-  $("nt").innerHTML="ชิปหมด คุณถูกลุกจากโต๊ะแล้ว — กด <b>โต๊ะ/ออก</b> แล้วเข้าห้องใหม่เพื่อซื้อเพิ่ม";
+  $("nt").innerHTML="ชิปหมด คุณถูกลุกจากโต๊ะแล้ว — กด <b>Exit</b> แล้วเข้าห้องใหม่เพื่อซื้อเพิ่ม";
   renderActions();renderWinPopup();chipFx();return;
  }
  if(iAmBusted&&!(h&&h.complete))
   note=(tour&&tour.mode==="tournament")
-   ?"ตกรอบแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>ประวัติ</b> ดูแฮนด์ก่อนหน้า "+
+   ?"ตกรอบแล้ว — นั่งดูเพื่อนเล่นต่อได้ กด <b>History</b> ดูแฮนด์ก่อนหน้า "+
     "หรือกดไอคอนทัวร์มุมขวา &rarr; <b>อันดับ</b>"
    :"ชิปหมดแล้ว — กดปุ่ม <b>กลับเข้าโต๊ะ</b> ด้านล่าง รับชิปเริ่มต้นใหม่ได้ไม่จำกัด";
  else if(waiting)note=`รอเพื่อนเข้าห้อง — ส่งรหัส <b>${esc(room.code)}</b> หรือกดคัดลอกลิงก์ด้านบน`;
@@ -2004,7 +2021,7 @@ function paintLobbySeats(){
  if(room){
   cb.classList.remove("hide");
   cb.innerHTML=`<div class="cc">${esc(room.code)}</div>
-   <div class="tx">ส่งรหัสนี้ให้เพื่อน แล้วให้เขาใส่ชื่อ พิมพ์รหัส กด "เข้าห้อง"<br>
+   <div class="tx">ส่งรหัสนี้ให้เพื่อน แล้วให้เขาจิ้มชื่อ พิมพ์รหัส กด "เข้าห้อง"<br>
    หรือกดปุ่มคัดลอกลิงก์ แล้วส่งลิงก์ไปให้เลย</div>
    <button id="bCopy2">คัดลอกลิงก์</button>`;
   $("bCopy2").onclick=()=>$("bInv").click();
@@ -2027,9 +2044,44 @@ async function enterTable(st){
  log(`เข้าโต๊ะ <b>${esc(room.code)}</b>`,"g");
 }
 
+/* ---------- จิ้มชื่อเข้าเล่น ----------
+   มาจากลิงก์ชวน: รหัสห้องล็อกไว้ จิ้มชื่อแล้วเข้าโต๊ะเลย
+   เข้าหน้าแรกเอง: จิ้มเลือกชื่อก่อน แล้วค่อยใส่รหัสหรือสร้างห้อง */
+let INVITE="",members=[],memTick=null;
+function paintInvite(){
+ const lock=!!INVITE&&!IS_OWNER;
+ document.body.classList.toggle("invited",lock);
+ $("cd").readOnly=lock;if(lock)$("cd").value=INVITE;
+}
+function paintMembers(){
+ const me=$("nm").value.trim().toLowerCase();
+ $("mem").innerHTML=members.map(m=>{const n=m.name.charAt(0).toUpperCase()+m.name.slice(1);
+  return `<button type="button" data-n="${esc(n)}" class="${n.toLowerCase()===me?"on":""}"${m.here?" disabled":""}>`+
+   `<b>${esc(n)}</b>${m.here?"<small>นั่งอยู่แล้ว</small>":""}</button>`;}).join("");
+}
+async function loadMembers(){
+ try{
+  const{data,error}=await sb.rpc("poker_members",{p_token:TOKEN,p_code:INVITE||null});
+  if(error||!Array.isArray(data)||!data.length)throw new Error("no list");
+  members=data;paintMembers();
+ }catch{
+  /* โหลดรายชื่อไม่ได้ ให้พิมพ์ชื่อเองแทน จะได้ไม่ติดอยู่หน้านี้ */
+  if(!members.length){$("mem").innerHTML="";$("nm").type="text";}
+ }
+}
+$("mem").addEventListener("click",async e=>{
+ const b=e.target.closest("button[data-n]");
+ if(!b||b.disabled||$("mem").classList.contains("busy"))return;
+ $("nm").value=b.dataset.n;paintMembers();
+ if(!document.body.classList.contains("invited"))return;
+ $("mem").classList.add("busy");
+ try{await guard("bJoin",joinNow);}
+ finally{$("mem").classList.remove("busy");loadMembers();}
+});
 function nameNow(){
  const v=($("nm").value||"").trim();
  if(v){NAME=v;localStorage.setItem("pr_name",v);}
+ if(!v&&members.length)throw new Error("จิ้มชื่อของคุณก่อน");
  return NAME||"Player";
 }
 async function guard(btn,fn){
@@ -2039,12 +2091,17 @@ async function guard(btn,fn){
  finally{b.disabled=false;b.textContent=old;}
 }
 
-$("bJoin").onclick=()=>guard("bJoin",async()=>{
- const code=($("cd").value||"").trim().toUpperCase();
+async function joinNow(){
+ const code=(document.body.classList.contains("invited")?INVITE:$("cd").value||"").trim().toUpperCase();
  if(!/^[A-Z0-9][A-Z0-9-]{1,13}[A-Z0-9]$/.test(code))
   throw new Error("ใส่รหัสห้องที่เจ้าของห้องให้มา (A-Z 0-9 ขีดกลาง 3-15 ตัว)");
- await enterTable(await call("join",{name:nameNow(),code}));
-});
+ try{await enterTable(await call("join",{name:nameNow(),code}));}
+ catch(e){
+  if(INVITE&&/ไม่พบห้อง/.test(e.message))throw new Error("ห้องนี้ปิดไปแล้ว ขอลิงก์ใหม่จากเจ้าของห้อง");
+  throw e;
+ }
+}
+$("bJoin").onclick=()=>guard("bJoin",joinNow);
 $("bNew").onclick=()=>guard("bNew",async()=>{
  const mode=(($("nmode")||{}).value)||"cash";
  const stack=mode==="tournament"?10000:Number(($("nstack")||{}).value||10000);
@@ -2060,7 +2117,7 @@ $("bNew").onclick=()=>guard("bNew",async()=>{
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
   `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
-  `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม <b>ชวนเพื่อน</b> ด้านบนเพื่อคัดลอกลิงก์`;
+  `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม <b>Invite</b> ด้านบนเพื่อคัดลอกลิงก์`;
 });
 /* ยืนยันเจ้าของห้องผ่าน RPC ที่ตรวจรหัสแบบ hash และจำกัดจำนวนครั้งที่กรอกผิด */
 async function claimOwner(code,name){
@@ -2074,7 +2131,7 @@ $("lkOwner").onclick=()=>{$("claimBox").classList.remove("hide");$("oc").focus()
 $("bClaim").onclick=()=>guard("bClaim",async()=>{
  const code=($("oc").value||"").trim();
  if(!code)throw new Error("ใส่รหัสเจ้าของห้องก่อน");
- await claimOwner(code,nameNow());
+ await claimOwner(code,$("nm").value.trim()||"owner");
  setOwner(true);
  $("claimBox").classList.add("hide");
  $("wn").style.display="";
@@ -2091,11 +2148,13 @@ $("bLeave").onclick=()=>guard("bLeave",async()=>{
  if(tick)clearInterval(tick);
  localStorage.removeItem("pr_room");
  room=null;seats=[];hand=null;mySeat=null;
- setUrl("./");
+ setUrl(INVITE&&!IS_OWNER?"?r="+encodeURIComponent(INVITE):"./");
  $("lseats").innerHTML="";$("codeBox").classList.add("hide");
  document.body.classList.remove("atable");
  $("wn").style.display="";
- $("wn").innerHTML="ออกจากโต๊ะแล้ว — ใส่รหัสห้องแล้วกด <b>เข้าห้อง</b> เพื่อเข้าโต๊ะใหม่";
+ $("wn").innerHTML=INVITE&&!IS_OWNER?"ออกจากโต๊ะแล้ว — จิ้มชื่อของคุณเพื่อกลับเข้าโต๊ะ"
+  :"ออกจากโต๊ะแล้ว — ใส่รหัสห้องแล้วกด <b>เข้าห้อง</b> เพื่อเข้าโต๊ะใหม่";
+ loadMembers();
 });
 $("aNext").onclick=()=>guard("aNext",async()=>{
  if(notStarted()){
@@ -2209,9 +2268,9 @@ $("hov").onclick=e=>{if(e.target===$("hov"))$("hov").classList.add("hide");};
 $("bInv").onclick=async()=>{
  if(!room)return;
  const link=location.origin+location.pathname+"?r="+encodeURIComponent(room.code);
- try{await navigator.clipboard.writeText(link);$("bInv").querySelector("span").textContent="คัดลอกแล้ว";}
+ try{await navigator.clipboard.writeText(link);$("bInv").querySelector("span").textContent="Copied";}
  catch{prompt("คัดลอกลิงก์นี้ส่งให้เพื่อน",link);}
- setTimeout(()=>$("bInv").querySelector("span").textContent="ชวนเพื่อน",1800);
+ setTimeout(()=>$("bInv").querySelector("span").textContent="Invite",1800);
 };
 
 
@@ -2323,7 +2382,10 @@ $("aR").onclick=()=>{
  const qs=new URLSearchParams(location.search);
  const q=(qs.get("r")||"").toUpperCase();
  const oc=(qs.get("owner")||"").trim();
- if(q)$("cd").value=q;
+ if(q){$("cd").value=q;INVITE=q;}
+ paintInvite();loadMembers();
+ /* คนอื่นเข้าโต๊ะไปแล้วชื่อจะได้เปลี่ยนเป็น "นั่งอยู่แล้ว" */
+ memTick=setInterval(()=>{if(!document.hidden&&!$("lob").classList.contains("hide")&&!room)loadMembers();},8000);
  try{
   const p=await call("ping");
   setOwner(p.is_owner);
