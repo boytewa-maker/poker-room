@@ -138,14 +138,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
 .a.r{background:linear-gradient(#d7b66e,#9c7637);color:#1c2428}
 .a.n{background:linear-gradient(#5bbd83,#24794c);flex:2}
 .a:disabled{opacity:.35}
-.bx{grid-column:1/-1;background:#131f28;border:1px solid var(--line);border-radius:9px;padding:10px;
- display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px}
-.bx label{font-size:10px;color:#bdc9cc}
-.bx input[type=range]{flex:1;min-width:70px;accent-color:#d4b56d}
-.bx input[type=number]{width:90px;background:#091219;color:#fff;border:1px solid var(--line);padding:8px;border-radius:5px}
-.pre{display:flex;gap:5px;flex-wrap:wrap}
-.pre button{background:#1d2c36;border:1px solid var(--line);color:#dfe8ea;border-radius:5px;padding:7px 9px;font-size:10px;font-weight:700}
-.pre button:disabled{opacity:.35}
 .info{font-size:10px;color:#9fb0b6;width:100%}
 .side{background:linear-gradient(160deg,#202d35,#111a22);border:1px solid var(--line);border-radius:10px;padding:12px}
 .side h3{font-size:11px;letter-spacing:1px;margin:0 0 9px}
@@ -284,7 +276,6 @@ body{margin:0;background:radial-gradient(ellipse at 50% 0,#394c54,#111a22 70%);c
  .np{min-width:86px;padding:4px 5px}.nm{font-size:9px}.st{font-size:11px}.sl{font-size:8px}
  .s0{bottom:11%}.s1{bottom:25%;left:0}.s2{top:18%;left:0}.s3{top:2%}.s4{top:18%;right:0}.s5{bottom:25%;right:0}
  .bar{left:5px;right:5px;bottom:5px;gap:4px}.a{min-height:44px;font-size:12px}.tm{padding:9px 5px;font-size:10px;min-width:58px}
- .bx input[type=number]{width:70px}
 }
 @media(prefers-reduced-motion:reduce){.deal,.flip,.p.act .np,.clk.w,.tm.w{animation:none!important}}
 /* ---------- v2: จบตา ผู้ไม่ชนะเป็นเงาเทา ---------- */
@@ -407,9 +398,7 @@ body.atable .inroom{display:inline-block!important}
 
 /* ป้าย TOTAL POT ใช้ร่วมกันทั้งจอใหญ่จอเล็ก */
 .pot i{font-style:normal;margin-right:7px;opacity:.75;letter-spacing:1.5px;font-size:10px}
-.pre button i{display:block;font-style:normal;font-size:9px;color:#f3cf7d;margin-top:2px;letter-spacing:.5px}
 .a.bt{display:none;flex:0 0 46px;background:linear-gradient(#2b3d4a,#17242e);border:1px solid #ffffff22;font-size:16px}
-.bxg{display:none}
 
 @media (max-width:760px) and (orientation:portrait){
 
@@ -519,21 +508,8 @@ body.atable .inroom{display:inline-block!important}
  .a{min-height:52px;font-size:13px;border-radius:11px;letter-spacing:.5px}
  .a.n{font-size:13px}
  .a.bt{display:block}
- .pre button{min-height:46px}
 
  /* ---------- แผงเดิมพัน: bottom sheet ---------- */
- .bx{position:absolute;left:9px;right:9px;z-index:11;margin:0;
-  bottom:calc(192px + env(safe-area-inset-bottom));
-  background:#0a1320f7;border:1px solid #ffffff1c;border-radius:14px;padding:11px 11px 9px;
-  box-shadow:0 -10px 40px #000a;gap:7px;
-  transform:translateY(calc(100% + 90px));opacity:0;pointer-events:none;
-  transition:transform .26s cubic-bezier(.2,.8,.3,1),opacity .2s ease}
- .bx.open{transform:none;opacity:1;pointer-events:auto}
- .bxg{display:block;width:40px;height:4px;border-radius:3px;background:#ffffff2e;margin:-4px auto 4px}
- .bx>label{font-size:9px;letter-spacing:1px}
- .bx input[type=number]{width:84px;padding:9px;font-size:13px}
- .pre{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
- .pre button{padding:7px 2px;font-size:10px;line-height:1.1;border-radius:8px}
  .info{font-size:9px;line-height:1.5}
 
  /* ---------- ป๊อปอัพผู้ชนะ / ประวัติ ---------- */
@@ -702,20 +678,7 @@ body.atable .inroom{display:inline-block!important}
  .tm{flex:0 0 50px;min-width:0;padding:8px 2px;font-size:9px;border-radius:9px}
  .a{min-height:38px;font-size:12px;border-radius:10px}
  .a.bt{display:block;flex:0 0 40px;font-size:14px}
- .pre button{min-height:42px}
 
- .bx{position:absolute;left:6px;right:6px;z-index:11;margin:0;
-  bottom:calc(50px + env(safe-area-inset-bottom));
-  background:#0a1320f7;border:1px solid #ffffff1c;border-radius:13px;padding:8px 10px;
-  box-shadow:0 -10px 36px #000a;gap:7px;
-  transform:translateY(calc(100% + 70px));opacity:0;pointer-events:none;
-  transition:transform .24s cubic-bezier(.2,.8,.3,1),opacity .18s ease}
- .bx.open{transform:none;opacity:1;pointer-events:auto}
- .bxg{display:none}
- .bx>label{font-size:9px;letter-spacing:1px}
- .bx input[type=number]{width:78px;padding:7px;font-size:12px}
- .pre{display:flex;gap:5px}
- .pre button{padding:6px 10px;font-size:10px;line-height:1.1;border-radius:8px}
  .info{font-size:9px}
 
  .wpop{top:3%;width:min(420px,70%)}
@@ -734,7 +697,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{-webkit-tap-highlight-color:transparent}
 .scene,.bar,.bx,.top,.lob,.hov,.wpop,.emoq,#rq{touch-action:manipulation}
 button,.p,.lk,.codebox,.ls div{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.scene,.top,.bar,.wpop,.p,.a,.pre button,.tm,.badge,.hcount,#rq,.emoq{
+.scene,.top,.bar,.wpop,.p,.a,.tm,.badge,.hcount,#rq,.emoq{
  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,textarea,select,.log,.hi{-webkit-user-select:auto;user-select:auto}
 input,select{touch-action:manipulation}
@@ -752,7 +715,7 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bor
 input[type=range]:disabled::-webkit-slider-thumb{filter:grayscale(.7);opacity:.5}
 /* กดแล้วรู้สึกว่าติด */
 .a:active:not(:disabled){transform:translateY(2px);box-shadow:0 2px 0 #0005}
-.pre button:active:not(:disabled),.top button:active,.lc button:active{filter:brightness(1.35)}
+.top button:active,.lc button:active{filter:brightness(1.35)}
 .p.empty{cursor:pointer}
 .p.empty:active .av{border-color:var(--gold);background:#1d3542cc}
 
@@ -861,13 +824,149 @@ body.atable .emoq{display:block}
 .hn b{display:block;color:#f3cf7d;font-size:8px;letter-spacing:2px;font-weight:900}
 /* นาฬิกาเดิมที่แถบล่างไม่ต้องแล้ว ใช้วงแหวนที่ตัวผู้เล่นแทน (เก็บ element ไว้ให้สคริปต์เดิมทำงานได้) */
 .tm{display:none!important}
+/* ---------- แถบเลือกยอดเดิมพัน: สามเหลี่ยมคว่ำ ลากแล้วปล่อย = ลงเงิน ---------- */
+.a.bt{display:block}
+.bx{--tw:min(162px,41vw);position:absolute;z-index:13;right:8px;bottom:calc(70px + env(safe-area-inset-bottom));
+ width:var(--tw);opacity:0;pointer-events:none;transform:translateY(24px);visibility:hidden;
+ transition:transform .2s cubic-bezier(.2,.8,.3,1),opacity .16s ease,visibility 0s .2s;
+ user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.bx.open{opacity:1;pointer-events:auto;transform:none;visibility:visible;transition-delay:0s}
+.bv{display:flex;align-items:center;gap:4px;height:48px;padding:3px;border-radius:13px;
+ background:linear-gradient(#1c2836,#0b131c);border:1.5px solid var(--gold);box-shadow:0 6px 20px #000b,0 0 14px #d5b77a40}
+.bv button{flex:0 0 42px;height:40px;border-radius:9px;border:1px solid #f3cf7d88;font-size:24px;font-weight:800;line-height:1;
+ color:#fff;background:linear-gradient(#22303d,#111a24);touch-action:none}
+.bv #bPl{background:linear-gradient(#f0cd82,#a87e36);color:#1b2127;border-color:#ffe9b0}
+.bv button:active{filter:brightness(1.3)}
+.bvv{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:5px}
+.bvv u{flex:0 0 auto;width:15px;height:15px;border-radius:50%;
+ background:repeating-conic-gradient(#b32a2a 0 24deg,#f2f5f7 24deg 48deg);box-shadow:inset 0 0 0 2.5px #b32a2a,inset 0 0 0 3.5px #ffffffd9,0 2px 0 #7a1717}
+.bvv b{font-size:16px;font-weight:900;color:#f3cf7d;font-variant-numeric:tabular-nums}
+/* กันหน้าเลื่อนเฉพาะตรงแถบนี้เท่านั้น */
+.bt3{touch-action:none;cursor:ns-resize;outline:0;filter:drop-shadow(0 0 9px #ff8a2b66) drop-shadow(0 8px 16px #000b)}
+.bt3 svg{display:block;width:100%;height:auto;overflow:visible}
+.bt3:focus-visible svg{outline:2px solid #ffe9a8;outline-offset:3px;border-radius:8px}
+.bt3 text{font-weight:800;font-size:11.5px;fill:#fff;paint-order:stroke;stroke:#0a0d14cc;stroke-width:3px}
+.bt3 text.g{fill:#ffe08a}
+.bh{position:absolute;left:0;right:0;top:-24px;text-align:center;font-size:11px;font-weight:800;color:#fff;
+ text-shadow:0 1px 4px #000,0 0 6px #000;white-space:nowrap;pointer-events:none}
+.bx.drag .bv{box-shadow:0 0 0 2px #ffe08a88,0 0 22px #ff9a3b88}
+.bx.drag .bvv b{color:#fff}
+.bx.off .bt3{filter:grayscale(1) brightness(.6)}
+.bx.off .bh{color:#ff9d94}
+body.betopen .emoq,body.betopen #rq.on{display:none}
+@media (orientation:landscape) and (max-height:560px){
+ .bx{--tw:min(172px,calc((100dvh - 210px)*.8));min-width:146px;right:7px;bottom:calc(52px + env(safe-area-inset-bottom))}
+ .bvv u{display:none}.bv{height:40px}.bv button{flex-basis:36px;height:32px;font-size:20px}
+ .bt3{width:var(--tw);margin:0 auto}
+}
+
+@media (max-width:385px) and (orientation:portrait){.bvv u{display:none}.bv button{flex-basis:38px}.bv{gap:2px}}
+@media (min-width:761px) and (min-height:561px){.bx{--tw:190px}}
+
+/* ---------- สติ๊กเกอร์ ---------- */
+.emol{grid-template-columns:repeat(3,72px);gap:6px}
+.emol button{width:72px;height:72px;padding:3px;border-radius:12px}
+.emol img,.emoq>button img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.emoq>button{padding:4px}
+.emo.stk{width:92px;height:92px}
+.emo.stk img{display:block;width:100%;height:100%}
+
+/* ---------- ป้ายผู้ชนะของแต่ละมือ: เล็ก ไม่บังไพ่ แตะทะลุได้ ---------- */
+.wpop{width:auto;min-width:0;max-width:196px;padding:0;background:none;border:0;box-shadow:none;border-radius:0;
+ pointer-events:none;animation:none;backdrop-filter:none;top:17%;text-align:center;transition:opacity .35s}
+.wpop.out{opacity:0}
+.wpop .cup{position:relative;height:84px;display:grid;place-items:center}
+.wpop .cup:before{content:"";position:absolute;inset:-26px -34px;background:radial-gradient(closest-side,#ffcf5c66,#ffcf5c00)}
+.wpop .cup img{position:relative;height:84px;width:auto;display:block}
+.wpop .wc{position:relative;margin-top:-5px;padding:6px 14px 7px;border-radius:12px;background:#07100dd9;border:1px solid #d5b77acc;box-shadow:0 8px 22px #0009}
+.wpop .wn{font-size:14px;font-weight:900;color:#fff;overflow-wrap:anywhere;line-height:1.25}
+.wpop .wn i{font-style:normal;color:#f3cf7d;font-size:10px;margin:0 3px;vertical-align:1px}
+.wpop .wa{font-size:19px;font-weight:900;color:#f3cf7d;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wpop .wa small{font-size:10px;letter-spacing:1px}
+.wpop .wh{font-size:10px;color:#cdd8da;font-weight:700}
+.wpop.go .cup{animation:vRise .5s cubic-bezier(.2,.9,.3,1.15) both}
+.wpop.go .wc{animation:vUp .35s ease .22s both}
+
+/* จอเตี้ยแนวตั้ง: ย่อให้พอดีช่องว่างเหนือกองกลาง */
+@media (max-height:740px) and (orientation:portrait){
+ .wpop{top:21%}.wpop .cup,.wpop .cup img{height:54px}.wpop .wh{display:none}
+ .wpop .wc{padding:3px 11px 4px}.wpop .wn{font-size:12px}.wpop .wa{font-size:16px}
+}
+/* แนวนอนและคอม: วางข้างซ้ายของกองกลาง ไม่ทับที่นั่งบนกับไพ่กลาง */
+@media (min-width:761px),(orientation:landscape) and (max-height:560px){
+ .wpop{top:39%;left:26%;max-width:230px}
+ .wpop:not(.hide){display:flex;align-items:center;gap:2px}
+ .wpop .cup,.wpop .cup img{height:62px}
+ .wpop .wc{margin:0;padding:4px 12px 5px}
+}
+@media (orientation:landscape) and (max-height:560px){
+ .wpop{top:25%;left:33%}.wpop .cup,.wpop .cup img{height:44px}
+ .wpop .wh{display:none}.wpop .wa{font-size:15px}.wpop .wn{font-size:12px}
+}
+
+/* ---------- หน้าจบทัวร์นาเมนต์ ---------- */
+.vic{position:fixed;inset:0;z-index:28;overflow:auto;display:flex;color:#fff;text-align:center;
+ background:radial-gradient(90% 46% at 50% 30%,#0f5a41,#06281e 58%,#020b09);
+ padding:calc(14px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.vic.hide{display:none}
+.vin{position:relative;margin:auto;width:min(480px,100%)}
+.vrk{display:flex;align-items:center;justify-content:center;gap:10px;font-style:italic}
+.vrk svg{width:34px;height:70px;fill:#e2b552;flex:0 0 auto}
+.vrk>b{font-size:78px;font-weight:900;line-height:.95;padding-right:6px}
+.vrk span{text-align:left;font-size:32px;font-weight:900;line-height:1.05}
+.vrk span small{display:block;font-size:15px;font-weight:700;color:#c3cdca;-webkit-text-fill-color:#c3cdca}
+.au{background:linear-gradient(#fff0b8,#eebd4f 48%,#b67a1d);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#eebd4f}
+.vcup{position:relative;margin:2px auto -6px}
+.vcup:before{content:"";position:absolute;left:50%;top:-150px;width:300px;height:calc(100% + 130px);transform:translateX(-50%);
+ background:linear-gradient(#ffe7a000,#ffe08a40);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+.vcup img{position:relative;display:block;width:100%;height:auto}
+.vnm{position:relative;display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 6px;
+ border-block:1px solid;border-image:linear-gradient(90deg,#d5b77a00,#d5b77a,#d5b77a00) 1;background:linear-gradient(90deg,#0000,#000a 30%,#000a 70%,#0000)}
+.vav{position:relative;flex:0 0 auto;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:32px;
+ background:radial-gradient(circle at 35% 30%,#44596a,#1b2730);border:2.5px solid #eebd4f}
+.vav svg{position:absolute;top:-19px;left:50%;width:36px;margin-left:-18px;fill:#eebd4f;stroke:#8f5c12;stroke-width:1}
+.vnm b{font-size:27px;font-weight:900;font-style:italic;line-height:1.2;overflow-wrap:anywhere;min-width:0}
+.vnm i{font-style:normal;color:#eebd4f;font-size:18px}
+.vcd{position:relative;margin:30px 0 0;padding:30px 14px 13px;border:2px solid #d5a84a;border-radius:18px;background:linear-gradient(#17191de6,#07090bf0);box-shadow:0 0 26px #d5a84a40}
+.vcd h3{position:absolute;left:50%;top:-19px;transform:translateX(-50%);margin:0;padding:8px 26px;width:max-content;max-width:94%;
+ background:linear-gradient(#fff0b8,#e4b14a);color:#241a08;font-size:16px;font-weight:900;font-style:italic;letter-spacing:0;
+ clip-path:polygon(0 0,100% 0,calc(100% - 13px) 100%,13px 100%)}
+.vcd .n{font-size:clamp(29px,9.6vw,42px);font-weight:900;line-height:1.15;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vcd .n small{font-size:.55em}
+.vcd p{margin:7px 0 0;padding-top:7px;border-top:1px solid #d5a84a44;font-size:14px;color:#c3cdca}
+.vcd p b{color:#fff}
+.vbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.vbt button{min-height:50px;border-radius:13px;border:1.5px solid #d5a84a;background:linear-gradient(#24282c,#101316);color:#f6ead0;font-size:15px;font-weight:800}
+.vbt .pa{grid-column:1/-1;background:linear-gradient(#ffe9a8,#d39b36);color:#241a08;font-size:17px;font-weight:900}
+.vbt .pa:disabled{background:#1a2224;color:#b9c4c4;border-color:#ffffff2e;font-size:14px}
+.vcf{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.vcf i{position:absolute;top:-24px;width:8px;height:14px;background:linear-gradient(#ffe9a8,#c98d2c);opacity:0;animation:vFall 3.4s linear both}
+.vic.go .vin{animation:vUp .3s ease both}
+.vic.go .vcup:before{animation:vFade .5s ease .1s both}
+.vic.go .vcup img{animation:vRise .75s cubic-bezier(.2,.9,.3,1.1) .25s both}
+.vic.go .vrk{animation:vDown .45s ease .8s both}
+.vic.go .vnm{animation:vUp .4s ease 1.1s both}
+.vic.go .vcd{animation:vUp .4s ease 1.35s both}
+.vic.go .vbt{animation:vUp .4s ease 1.7s both}
+@keyframes vFade{from{opacity:0}}
+@keyframes vUp{from{opacity:0;transform:translateY(16px)}}
+@keyframes vDown{from{opacity:0;transform:translateY(-26px)}}
+@keyframes vRise{from{opacity:0;transform:translateY(46px) scale(.82)}}
+@keyframes vFall{0%{opacity:0;transform:translateY(0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(104vh) rotate(620deg)}}
+@media (orientation:landscape) and (max-height:560px){
+ .vin{width:min(760px,100%);display:grid;grid-template-columns:1fr 1.1fr;column-gap:22px;align-items:center}
+ .vrk{grid-area:1/1}.vcup{grid-area:2/1/5/2;margin:0}.vnm{grid-area:1/2}.vcd{grid-area:2/2;margin-top:26px}.vbt{grid-area:3/2;margin-top:11px}
+ .vrk>b{font-size:48px}.vrk span{font-size:21px}.vrk span small{font-size:12px}.vrk svg{height:46px;width:24px}
+ .vbt button{min-height:42px}.vcd{padding:25px 12px 9px}.vcd .n{font-size:30px}.vav{width:44px;height:44px;font-size:24px}.vnm b{font-size:21px}
+}
+@media (prefers-reduced-motion:reduce){.vic *,.wpop *{animation:none!important}.vcf{display:none}}
 </style>
 
 </head>
 <body>
 <div class="app">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="kr0" transform="translate(9.0 8)" d="M19 22.8V27H0.5V23.4L9.3 14.1Q10.6 12.6 11.3 11.5Q12.1 10.4 12.4 9.5Q12.8 8.6 12.8 7.8Q12.8 6.6 12.4 5.7Q12 4.8 11.2 4.3Q10.4 3.8 9.2 3.8Q8 3.8 7.1 4.4Q6.3 5 5.8 6.1Q5.3 7.1 5.3 8.5H0Q0 6.1 1.1 4.1Q2.3 2.1 4.4 0.9Q6.5 -0.3 9.3 -0.3Q12.2 -0.3 14.1 0.6Q16.1 1.5 17.1 3.2Q18.1 4.9 18.1 7.3Q18.1 8.6 17.7 9.9Q17.2 11.2 16.5 12.4Q15.7 13.7 14.6 14.9Q13.5 16.2 12.1 17.6L7.4 22.8Z"/><path id="kr1" transform="translate(9.1 8)" d="M6.1 11.2H9Q10.4 11.2 11.3 10.7Q12.1 10.3 12.6 9.4Q13 8.5 13 7.4Q13 6.4 12.6 5.6Q12.2 4.8 11.4 4.3Q10.6 3.8 9.3 3.8Q8.4 3.8 7.5 4.2Q6.7 4.6 6.2 5.3Q5.7 6 5.7 7H0.4Q0.4 4.8 1.5 3.2Q2.7 1.5 4.8 0.6Q6.8 -0.3 9.2 -0.3Q11.9 -0.3 14 0.5Q16 1.4 17.2 3.1Q18.3 4.8 18.3 7.3Q18.3 8.6 17.7 9.8Q17.2 11 16.1 12Q15 12.9 13.4 13.5Q11.8 14 9.8 14H6.1ZM6.1 15.3V12.5H9.8Q12 12.5 13.7 13Q15.4 13.5 16.5 14.4Q17.6 15.4 18.2 16.6Q18.8 17.9 18.8 19.4Q18.8 21.3 18.1 22.8Q17.3 24.3 16 25.3Q14.7 26.3 13 26.8Q11.3 27.4 9.2 27.4Q7.5 27.4 5.9 26.9Q4.2 26.4 2.9 25.5Q1.6 24.5 0.8 23.1Q0 21.6 0 19.6H5.3Q5.3 20.7 5.9 21.5Q6.4 22.3 7.3 22.7Q8.2 23.2 9.3 23.2Q10.6 23.2 11.5 22.7Q12.5 22.3 12.9 21.4Q13.4 20.5 13.4 19.4Q13.4 17.9 12.9 17Q12.4 16.1 11.4 15.7Q10.4 15.3 9 15.3Z"/><path id="kr2" transform="translate(8.7 8)" d="M19.7 16.9V21.1H0.3L0 17.9L11.2 0.1H15.5L10.9 7.7L5.3 16.9ZM16.6 0.1V27H11.3V0.1Z"/><path id="kr3" transform="translate(9.4 8)" d="M4.9 14.7 0.7 13.7 2.2 0.1H17.3V4.4H6.6L5.9 10.3Q6.5 10 7.6 9.7Q8.6 9.3 10 9.3Q12 9.3 13.5 9.9Q15 10.5 16.1 11.7Q17.1 12.9 17.7 14.5Q18.2 16.2 18.2 18.4Q18.2 20.2 17.7 21.8Q17.1 23.4 16 24.7Q14.9 25.9 13.2 26.6Q11.5 27.4 9.1 27.4Q7.4 27.4 5.8 26.9Q4.1 26.3 2.9 25.3Q1.6 24.3 0.8 22.8Q0 21.4 0 19.5H5.3Q5.4 20.7 5.9 21.5Q6.4 22.3 7.2 22.8Q8 23.2 9.1 23.2Q10.1 23.2 10.8 22.8Q11.6 22.4 12 21.7Q12.5 21 12.7 20.1Q12.9 19.2 12.9 18.1Q12.9 17 12.6 16.1Q12.4 15.2 11.8 14.6Q11.3 13.9 10.5 13.6Q9.6 13.2 8.5 13.2Q7.1 13.2 6.3 13.7Q5.5 14.1 4.9 14.7Z"/><path id="kr4" transform="translate(9.2 8)" d="M13.7 -0.2H14.5V4H14.2Q12.1 4 10.5 4.7Q8.8 5.3 7.7 6.4Q6.5 7.6 5.9 9.2Q5.3 10.9 5.3 12.9V17.4Q5.3 18.8 5.6 19.9Q5.9 21 6.4 21.7Q7 22.5 7.7 22.8Q8.5 23.2 9.4 23.2Q10.3 23.2 11 22.8Q11.7 22.4 12.2 21.8Q12.7 21.1 13 20.2Q13.3 19.3 13.3 18.2Q13.3 17.1 13 16.2Q12.7 15.2 12.2 14.6Q11.7 13.9 10.9 13.5Q10.2 13.1 9.3 13.1Q8 13.1 7.1 13.7Q6.1 14.3 5.6 15.2Q5 16.1 5 17.1L3.4 16.1Q3.4 14.7 4 13.4Q4.5 12.1 5.5 11.1Q6.5 10.1 7.8 9.6Q9.2 9 10.9 9Q12.8 9 14.3 9.7Q15.7 10.4 16.7 11.7Q17.6 13 18.1 14.6Q18.6 16.2 18.6 18.1Q18.6 20.1 17.9 21.8Q17.3 23.4 16.1 24.7Q14.9 26 13.3 26.7Q11.6 27.4 9.5 27.4Q7.4 27.4 5.6 26.6Q3.9 25.8 2.6 24.4Q1.4 22.9 0.7 21Q0 19 0 16.7V14.6Q0 11.4 1 8.7Q1.9 5.9 3.7 4Q5.5 2 8 0.9Q10.6 -0.2 13.7 -0.2Z"/><path id="kr5" transform="translate(9.0 8)" d="M19 0.1V2.9L8.6 27H3L13.4 4.2H0V0.1Z"/><path id="kr6" transform="translate(9.3 8)" d="M18.3 19.6Q18.3 22.2 17.1 23.9Q15.9 25.6 13.8 26.5Q11.8 27.4 9.2 27.4Q6.6 27.4 4.5 26.5Q2.4 25.6 1.2 23.9Q0 22.2 0 19.6Q0 17.9 0.7 16.5Q1.4 15.2 2.6 14.2Q3.8 13.2 5.5 12.6Q7.2 12.1 9.1 12.1Q11.8 12.1 13.8 13Q15.9 14 17.1 15.7Q18.3 17.3 18.3 19.6ZM12.9 19.3Q12.9 18 12.4 17.1Q12 16.2 11.1 15.7Q10.3 15.3 9.1 15.3Q8 15.3 7.1 15.7Q6.3 16.2 5.8 17.1Q5.3 18 5.3 19.3Q5.3 20.5 5.8 21.4Q6.3 22.3 7.2 22.7Q8 23.2 9.2 23.2Q10.3 23.2 11.1 22.7Q12 22.3 12.4 21.4Q12.9 20.5 12.9 19.3ZM17.7 7.2Q17.7 9.3 16.6 10.8Q15.5 12.4 13.6 13.3Q11.6 14.2 9.2 14.2Q6.7 14.2 4.7 13.3Q2.8 12.4 1.7 10.8Q0.6 9.3 0.6 7.2Q0.6 4.8 1.7 3.1Q2.8 1.4 4.7 0.5Q6.7 -0.3 9.1 -0.3Q11.6 -0.3 13.6 0.5Q15.5 1.4 16.6 3.1Q17.7 4.8 17.7 7.2ZM12.4 7.4Q12.4 6.3 12 5.5Q11.6 4.7 10.9 4.3Q10.2 3.8 9.1 3.8Q8.1 3.8 7.4 4.3Q6.7 4.7 6.3 5.5Q5.9 6.3 5.9 7.4Q5.9 8.5 6.3 9.4Q6.7 10.2 7.4 10.6Q8.1 11.1 9.2 11.1Q10.2 11.1 10.9 10.6Q11.6 10.2 12 9.4Q12.4 8.5 12.4 7.4Z"/><path id="kr7" transform="translate(9.4 8)" d="M4 22.9H4.4Q6.6 22.9 8.2 22.4Q9.8 21.9 10.8 20.8Q11.9 19.8 12.4 18.3Q12.9 16.8 12.9 14.8V9.7Q12.9 8.3 12.6 7.2Q12.3 6.1 11.8 5.3Q11.3 4.6 10.6 4.2Q9.9 3.8 9 3.8Q8.1 3.8 7.5 4.3Q6.8 4.7 6.3 5.5Q5.8 6.2 5.6 7.2Q5.3 8.1 5.3 9.1Q5.3 10.2 5.6 11.1Q5.8 12 6.3 12.8Q6.8 13.5 7.5 13.9Q8.2 14.3 9.2 14.3Q10.1 14.3 10.9 13.9Q11.6 13.6 12.2 13Q12.7 12.4 13 11.7Q13.3 11 13.3 10.2L15 11.2Q15 12.5 14.5 13.7Q13.9 15 12.9 16Q11.9 17 10.6 17.7Q9.3 18.3 7.9 18.3Q6 18.3 4.5 17.6Q3.1 16.9 2 15.6Q1 14.4 0.5 12.8Q0 11.1 0 9.2Q0 7.2 0.6 5.5Q1.3 3.8 2.5 2.5Q3.7 1.2 5.3 0.4Q7 -0.3 9.1 -0.3Q11.1 -0.3 12.8 0.5Q14.5 1.3 15.7 2.7Q16.9 4.2 17.6 6.2Q18.2 8.2 18.2 10.7V12.5Q18.2 15.1 17.6 17.4Q17.1 19.7 16 21.5Q14.8 23.3 13.2 24.6Q11.5 25.9 9.3 26.6Q7.2 27.3 4.5 27.3H4Z"/><path id="kr8" transform="translate(4.0 8)" d="M10.6 0V27H5.8V6.1L0 8.2V4L10.1 0ZM29 11.2V15.8Q29 18.9 28.4 21.1Q27.8 23.2 26.7 24.6Q25.6 26 24.1 26.7Q22.6 27.4 20.8 27.4Q19.3 27.4 18 27Q16.7 26.5 15.7 25.6Q14.7 24.8 14 23.4Q13.2 22 12.9 20.2Q12.5 18.3 12.5 15.8V11.2Q12.5 8.1 13.1 5.9Q13.7 3.8 14.8 2.4Q15.9 1 17.4 0.3Q18.9 -0.3 20.7 -0.3Q22.2 -0.3 23.5 0.1Q24.7 0.5 25.8 1.4Q26.8 2.3 27.5 3.6Q28.2 5 28.6 6.9Q29 8.7 29 11.2ZM24.2 16.5V10.4Q24.2 9 24 7.9Q23.9 6.8 23.6 6Q23.3 5.3 22.9 4.8Q22.5 4.3 21.9 4.1Q21.4 3.8 20.7 3.8Q19.9 3.8 19.3 4.2Q18.6 4.6 18.2 5.3Q17.8 6.1 17.5 7.4Q17.3 8.6 17.3 10.4V16.5Q17.3 18 17.5 19.1Q17.6 20.2 17.9 21Q18.2 21.8 18.6 22.3Q19 22.8 19.6 23Q20.1 23.2 20.8 23.2Q21.6 23.2 22.2 22.8Q22.8 22.5 23.3 21.7Q23.7 20.9 23.9 19.6Q24.2 18.4 24.2 16.5Z"/><path id="kr9" transform="translate(9.4 8)" d="M12.6 18.7V0H18.1V18.7Q18.1 21.4 16.9 23.4Q15.7 25.3 13.7 26.3Q11.6 27.4 9.1 27.4Q6.4 27.4 4.4 26.5Q2.3 25.6 1.2 23.7Q0 21.9 0 19.1H5.6Q5.6 20.5 6 21.4Q6.4 22.3 7.2 22.7Q8 23 9.1 23Q10.1 23 10.9 22.5Q11.7 22 12.1 21.1Q12.6 20.1 12.6 18.7Z"/><path id="kr10" transform="translate(7.0 8)" d="M15.5 23 22.8 28.8 19.3 31.8 12.1 26ZM23 12.9V14.1Q23 17.2 22.2 19.7Q21.4 22.1 19.8 23.8Q18.3 25.6 16.2 26.5Q14.1 27.4 11.5 27.4Q9 27.4 6.9 26.5Q4.8 25.6 3.2 23.8Q1.7 22.1 0.8 19.7Q0 17.2 0 14.1V12.9Q0 9.8 0.8 7.3Q1.7 4.9 3.2 3.2Q4.7 1.4 6.8 0.5Q9 -0.4 11.5 -0.4Q14.1 -0.4 16.2 0.5Q18.3 1.4 19.8 3.2Q21.3 4.9 22.2 7.3Q23 9.8 23 12.9ZM17.4 14.1V12.8Q17.4 10.7 17 9Q16.6 7.4 15.8 6.3Q15.1 5.2 14 4.6Q12.9 4.1 11.5 4.1Q10.1 4.1 9 4.6Q7.9 5.2 7.2 6.3Q6.4 7.4 6 9Q5.6 10.7 5.6 12.8V14.1Q5.6 16.3 6 17.9Q6.4 19.6 7.2 20.7Q7.9 21.8 9 22.4Q10.1 23 11.5 23Q12.9 23 14 22.4Q15.1 21.8 15.9 20.7Q16.6 19.6 17 17.9Q17.4 16.3 17.4 14.1Z"/><path id="kr11" transform="translate(7.5 8)" d="M5.6 0V27H0V0ZM21.7 0 11 13.3 4.9 20 3.9 14.7 8 9 14.9 0ZM15.4 27 7.5 14.5 11.6 11.1 22 27Z"/><path id="kr12" transform="translate(6.5 8)" d="M12.6 4.6 5.6 27H-0L9.5 0H13.1ZM18.4 27 11.4 4.6 10.8 0H14.4L24 27ZM18.1 16.9V21.3H4.5V16.9Z"/><path id="ks0" d="M50 4C57 20 93 39 93 62C93 75 84 82 74 82C65 82 58 77 54 69C55 81 59 90 69 96H31C41 90 45 81 46 69C42 77 35 82 26 82C16 82 7 75 7 62C7 39 43 20 50 4Z"/><path id="ks1" d="M50 91C43 80 7 60 7 33C7 18 18 9 30 9C40 9 47 15 50 24C53 15 60 9 70 9C82 9 93 18 93 33C93 60 57 80 50 91Z"/><path id="ks2" d="M50 3C58 20 70 37 85 50C70 63 58 80 50 97C42 80 30 63 15 50C30 37 42 20 50 3Z"/><path id="ks3" d="M50 4A21 21 0 0 1 66 39A21 21 0 1 1 54 66C55 80 59 90 69 96H31C41 90 45 80 46 66A21 21 0 1 1 34 39A21 21 0 0 1 50 4Z"/></defs></svg>
- <header class="top" data-build="20261226-1406">
+ <header class="top" data-build="20261226-1452">
   <div class="tl"><div class="brand">&#9824; POKER <span>ROOM</span></div>
    <span class="code">Room <b id="rc">—</b></span></div>
   <div class="r">
@@ -889,7 +988,7 @@ body.atable .emoq{display:block}
     <div id="fx"></div>
     <div id="rq"></div>
     <div class="emoq" id="emoq"><div class="emol" id="emol"></div>
-     <button id="bEmo" title="ส่งอีโมจิ">🙂</button></div>
+     <button id="bEmo" title="ส่งสติ๊กเกอร์" aria-label="ส่งสติ๊กเกอร์"><img src="img/s2.webp" alt="" draggable="false"></button></div>
     <div class="tw hide" id="trw">
      <button type="button" class="twt" id="trT" aria-expanded="false" aria-label="รายละเอียดทัวร์นาเมนต์">
       <b id="trC">--:--</b><i id="trL">L1</i></button>
@@ -901,6 +1000,24 @@ body.atable .emoq{display:block}
      <div class="pickr" id="pickR"></div>
      <div class="cfmr"><button type="button" id="pickN">ยกเลิก</button></div></div></div>
     <div class="wpop hide" id="wpop"></div>
+    <div class="bx" id="bx" aria-label="เลือกยอดเดิมพัน">
+     <div class="bv"><button type="button" id="bMi" aria-label="ลดยอด">−</button>
+      <div class="bvv"><u></u><b id="bV">0</b></div>
+      <button type="button" id="bPl" aria-label="เพิ่มยอด">+</button></div>
+     <div class="bt3" id="tri" role="slider" tabindex="0" aria-label="ยอดเดิมพัน" aria-orientation="vertical">
+      <svg viewBox="0 0 200 250" aria-hidden="true"><defs>
+       <linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5c0a10"/><stop offset=".45" stop-color="#d3201c"/><stop offset=".78" stop-color="#f58a1f"/><stop offset="1" stop-color="#ffdf6e"/></linearGradient>
+       <linearGradient id="te" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3cf7d"/><stop offset="1" stop-color="#ffb52e"/></linearGradient>
+       <clipPath id="tc"><path d="M5 5H195L100 245Z"/></clipPath></defs>
+       <g clip-path="url(#tc)"><rect width="200" height="250" fill="url(#tg)"/>
+        <rect id="tdim" width="200" height="0" fill="#0a0d14" opacity=".66"/>
+        <g id="tln"></g>
+        <g id="tbd"><rect y="-11" width="200" height="22" fill="#fff" opacity=".3"/><rect y="-5" width="200" height="10" fill="#fff3c4" opacity=".5"/><rect y="-12" width="200" height="2.4" fill="#fff3c4"/><rect y="9.6" width="200" height="2.4" fill="#fff3c4"/></g></g>
+       <path d="M5 5H195L100 245Z" fill="none" stroke="url(#te)" stroke-width="4" stroke-linejoin="round"/>
+       <path id="tl" d="M0-8 11 0 0 8Z" fill="#ffe9a8"/><path id="trr" d="M0-8-11 0 0 8Z" fill="#ffe9a8"/>
+       <g id="ttx"></g></svg></div>
+     <div class="bh" id="bH"></div>
+     <input id="sl" type="hidden"><input id="am" type="hidden"></div>
     <div class="bar"><div class="tm" id="tm">&#9201; --<u id="tb"></u></div>
      <button class="a n" id="aBuy" style="display:none">กลับเข้าโต๊ะ</button>
      <button class="a f" id="aF" disabled>FOLD</button>
@@ -909,12 +1026,6 @@ body.atable .emoq{display:block}
      <button class="a n" id="aNext" style="display:none">▶ เริ่มมือต่อไป</button>
      <button class="a bt" id="aBet" title="ตั้งจำนวนเงิน" disabled>▲</button></div>
    </div>
-   <div class="bx"><div class="bxg"></div><label>BET</label>
-    <input id="sl" type="range" min="0" max="100" value="0">
-    <input id="am" type="number"><label>CHIPS</label>
-    <div class="pre"><button data-p=".33">1/3</button><button data-p=".5">1/2</button>
-     <button data-p=".66">2/3</button><button data-p="1">POT</button><button data-p="max">MAX</button></div>
-    <div class="info" id="inf">—</div></div>
   </section>
   <aside class="side">
    <h3>TABLE</h3>
@@ -928,11 +1039,14 @@ body.atable .emoq{display:block}
  </div>
 </div>
 
+<!-- ======================= จบทัวร์นาเมนต์ ======================= -->
+<div class="vic hide" id="vic" role="dialog" aria-label="ผลการแข่งขัน"></div>
+
 <!-- ======================= หน้าเข้าเล่น ======================= -->
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1406</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1452</span></div>
 
  <div class="who"><label>คุณคือใคร <span class="obadge">เจ้าของห้อง</span></label>
   <input id="nm" type="hidden" maxlength="18" placeholder="ชื่อของคุณ">
@@ -1133,8 +1247,9 @@ const stx=(i,t,ok)=>{const e=$(i);e.textContent=t;e.className="stx "+(ok===true?
    ขยายย่อตามความกว้างไพ่เอง และหน้าตาเหมือนกันทุกเครื่อง ไม่ขึ้นกับฟอนต์ */
 const cardH=(c,cl="")=>{const q=c&3;
  return `<div class="c ${q===1||q===2?"red":""} ${cl}" role="img" aria-label="${cardTxt(c)}"><svg viewBox="0 0 70 100" aria-hidden="true">`+
-  `<use href="#kr${c>>2}"/><use href="#ks${q}" transform="translate(9 39) scale(.19)"/>`+
-  `<use href="#ks${q}" transform="translate(26 53) scale(.38)"/></svg></div>`;};
+  `<use href="#kr${c>>2}" transform="translate(.9 2) scale(.83)"/>`+
+  `<use href="#ks${q}" transform="translate(8 35) scale(.165)"/>`+
+  `<use href="#ks${q}" transform="translate(30 58) scale(.33)"/></svg></div>`;};
 const backH=cl=>`<div class="c back ${cl}"></div>`;
 const EYESVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1.8 12S5.6 5.4 12 5.4 22.2 12 22.2 12 18.4 18.6 12 18.6 1.8 12 1.8 12Z"/><circle cx="12" cy="12" r="3.3"/></svg>';
 const cardTxt=c=>(R[c>>2]==="T"?"10":R[c>>2])+S[c&3];
@@ -1751,30 +1866,23 @@ function renderActions(){
  [F_,K,Rb,BT].forEach(b=>b.style.display=idle||iAmBusted?"none":"");
 
  [F_,K,Rb,BT].forEach(b=>b.disabled=!turn||busyAct);
- sl.disabled=am.disabled=!turn||busyAct;
- document.querySelectorAll(".pre button").forEach(b=>b.disabled=!turn||busyAct);
+ if(!turn||busyAct||!(legal.canBet||legal.canRaise)){dropDrag();if(!busyAct)closeBet();}
+ else if(drag&&drag.key!==turnKey())dropDrag();
+ BT.disabled=!turn||busyAct||!(legal.canBet||legal.canRaise);
 
  if(!turn){
-  $("inf").textContent=h&&h.complete?"จบมือ":"รอตาคุณ";
   $("tm").className="tm";$("tm").innerHTML="&#9201; --<u id='tb'></u>";
   K.textContent="CHECK";Rb.textContent="BET";
-  document.querySelectorAll(".pre button").forEach(b=>{if(b.dataset.lab)b.textContent=b.dataset.lab;});
   const RQ0=$("rq");if(RQ0){RQ0.className="";RQ0.innerHTML="";}
   return;
  }
  const l=legal;
  K.textContent=l.toCall>0?`CALL ${F(l.callAmount)}`:"CHECK";
- sl.min=l.minTo;sl.max=l.maxTo;
  if(Number(am.value)<l.minTo||Number(am.value)>l.maxTo){am.value=l.minTo;sl.value=l.minTo;}
- am.min=l.minTo;am.max=l.maxTo;
  /* ปุ่มลงเงินโชว์จำนวนที่จะลงจริง จะได้ไม่ต้องเดา */
  const curv=Math.max(l.minTo,Math.min(l.maxTo,Math.floor(Number(am.value)||l.minTo)));
  Rb.textContent=l.canBet?("BET "+F(curv)):(l.canRaise?("RAISE "+F(curv)):"ALL-IN");
- $("inf").textContent=`ต้องตาม ${F(l.toCall)} · ขั้นต่ำ ${F(l.minTo)} · สูงสุด ${F(l.maxTo)} · กองกลาง ${F(l.potTotal)}`;
- document.querySelectorAll(".pre button").forEach(b=>{
-  const lab=b.dataset.lab||(b.dataset.lab=b.textContent);
-  b.innerHTML=esc(lab)+"<i>"+F(presetVal(b.dataset.p))+"</i>";
- });
+ paintTri();
 
  /* ปุ่มลงเงินด่วนแนวตั้งด้านขวา เห็นจำนวนจริงโดยไม่ต้องเปิดแผง
     กดแล้วแค่ตั้งจำนวน ยังไม่ส่ง ต้องกด BET/RAISE อีกทีถึงลงเงิน กันกดพลาด */
@@ -1792,7 +1900,7 @@ function renderActions(){
  }
 }
 
-/* แผงเดิมพันล่าง — เปิด/ปิดด้วยปุ่ม ▲ บนมือถือ */
+/* แถบเลือกยอดเดิมพัน — เปิด/ปิดด้วยปุ่ม ▲ */
 const BX=()=>document.querySelector(".bx");
 function closeBet(){const b=BX();if(b)b.classList.remove("open");document.body.classList.remove("betopen");const t=$("aBet");if(t)t.textContent="▲";}
 
@@ -1826,6 +1934,7 @@ function banner(title,sub,ms,snd){
 function paintTour(){
  const el=$("tr"),wrap=$("trw"),tog=$("trT"),bu=$("aBuy");
  const T=tour;
+ paintVictory();
  if(!el)return;
  if(!T||T.mode!=="tournament"){
   if(wrap)wrap.className="tw hide";
@@ -1913,57 +2022,94 @@ function paintClock(){
  }
 }
 
-/* ---------- ป๊อบอัพผู้ชนะ ---------- */
-/* จบมือแล้วอ่านผลจากบนโต๊ะได้เลย (ชื่อไพ่กลางโต๊ะ + ป้าย WINNER + ชิปวิ่งเข้าผู้ชนะ)
-   จึงไม่ต้องมีป๊อปอัพมาบังโต๊ะอีก */
+/* ---------- ป้ายผู้ชนะของแต่ละมือ ----------
+   ผลทั้งหมดมาจาก hand.result ที่เซิร์ฟเวอร์ตัดสิน เครื่องนี้แค่วาด
+   โชว์ครั้งเดียวต่อมือ และเฉพาะมือที่เห็นตอนกำลังเล่น เปิดหน้าใหม่กลางคันจะไม่เล่นซ้ำ */
+let liveHand=null,wpT=[];
+function hideWin(){wpT.forEach(clearTimeout);wpT=[];const el=$("wpop");if(el)el.className="wpop hide";}
+function countUp(el,to,ms){
+ if(!el)return;
+ if(FX_SLOW||!ms){el.textContent=F(to);return;}
+ const t0=perf();
+ (function f(){const p=Math.min(1,(perf()-t0)/ms);el.textContent=F(Math.round(to*(1-Math.pow(1-p,3))));
+  if(p<1&&el.isConnected)requestAnimationFrame(f);})();
+}
+function seatName(st){return(seats.find(x=>x.seat===st)||{}).display_name||("Seat "+(st+1));}
 function renderWinPopup(){
- const el=$("wpop");
- if(el)el.classList.add("hide");
-}
-function renderWinPopupOld(){
- const h=hand,el=$("wpop");
- const win=winnersOf(h);
- if(!h||!h.complete||!win||!win.length){el.classList.add("hide");return;}
- const key=room.id+":"+h.hand_no;
- if(shownPopupFor===key&&el.classList.contains("hide"))return;   /* ผู้ใช้ปิดแล้ว ไม่เด้งซ้ำ */
- if(shownPopupFor===key){paintPopupCountdown();return;}
+ const h=hand,el=$("wpop");if(!el||!room)return;
+ const key=h?room.id+":"+h.hand_no:null;
+ if(!h||!h.complete){liveHand=key;if(!el.classList.contains("hide"))hideWin();return;}
+ if(liveHand!==key||shownPopupFor===key)return;
+ const by=(h.result&&h.result.bySeat)||{};
+ const win=(winnersOf(h)||[]).sort((a,b)=>Number(by[b])-Number(by[a]));
+ if(!win.length)return;
  shownPopupFor=key;
-
- const res=h.result,by=res.bySeat||{};
- const main=win[0];
- const nm=(seats.find(s=>s.seat===main)||{}).display_name||("Seat "+(main+1));
- const sc=res.scores?res.scores[String(main)]:null;
- const multi=win.length>1;
-
- let cs="";
- if(sc&&sc.cards)cs=sc.cards.map(c=>cardH(c,"best")).join("");
- else if(h.cards&&h.cards[String(main)])cs=h.cards[String(main)].map(c=>cardH(c)).join("");
-
- let more="";
- if(multi){
-  more=`<div class="more">แบ่งกองกลางกับ ${win.slice(1).map(s=>
-   esc((seats.find(x=>x.seat===s)||{}).display_name||("Seat "+(s+1)))+" (+"+F(by[String(s)])+")").join(" · ")}</div>`;
- }else if(res.uncontested){
-  more=`<div class="more">ชนะเพราะคนอื่นหมอบทั้งหมด — ไม่ต้องเปิดไพ่</div>`;
- }
-
- el.innerHTML=`<div class="ttl">${multi?"แบ่งกองกลาง":"ผู้ชนะมือนี้"}</div>
-  <div class="who"><div class="av">${AV[main%AV.length]}</div>
-   <div class="n">${esc(nm)}<small>SEAT ${main+1}</small></div></div>
-  <div class="amt">+${F(by[String(main)])}</div>
-  <div class="hd">${sc?esc(sc.name):(res.uncontested?"ไม่มีการเปิดไพ่":"")}</div>
-  <div class="cs">${cs}</div>
-  ${more}
-  <button class="x" id="wpX">ปิด</button>
-  <div class="nx" id="wpN"></div>`;
- el.classList.remove("hide");
- $("wpX").onclick=()=>el.classList.add("hide");
- paintPopupCountdown();
+ const main=win[0],sc=h.result.scores?h.result.scores[String(main)]:null,multi=win.length>1;
+ const sub=multi?"SPLIT POT":sc?sc.name:"WINNER";
+ hideWin();
+ /* รอให้เห็นไพ่ที่เปิดก่อน แล้วค่อยขึ้นป้าย เก็บก่อนแจกมือใหม่ */
+ const wait=h.result.uncontested?250:900;
+ wpT.push(setTimeout(()=>{
+  el.innerHTML=`<div class="cup"><img src="img/cup-s.webp" alt=""></div><div class="wc">`+
+   `<div class="wn"><i>✦</i>${multi?win.map(w=>esc(seatName(w))+" +"+F(by[String(w)])).join("<br>"):esc(seatName(main))}<i>✦</i></div>`+
+   (multi?"":`<div class="wa">+<span id="wpA">0</span> <small>CHIPS</small></div>`)+
+   `<div class="wh">${esc(sub)}</div></div>`;
+  el.className="wpop go";
+  if(!multi)countUp($("wpA"),Number(by[String(main)]),600);
+ },wait));
+ wpT.push(setTimeout(()=>el.classList.add("out"),showMs()-450),setTimeout(hideWin,showMs()));
 }
-function paintPopupCountdown(){return;}
-function paintPopupCountdownOld(){
- const n=$("wpN");if(!n)return;
- n.textContent=nextInMs!==null&&nextInMs>0?`มือต่อไปใน ${Math.ceil(nextInMs/1000)} วินาที`:"";
+
+/* ---------- หน้าจบทัวร์นาเมนต์ ----------
+   ขึ้นเมื่อเซิร์ฟเวอร์ประกาศ finished_at อันดับมาจาก finish_rank ในฐานข้อมูล
+   แอนิเมชันเล่นครั้งเดียวต่อรายการ เปิดหน้าใหม่ยังเห็นผลเหมือนเดิมแต่ไม่เล่นซ้ำ */
+let vicShown=null,vicClosed=null;
+const LAUREL=f=>{let h="";for(let i=0;i<8;i++){const a=i/7,x=24-19*Math.sin(Math.PI*(.12+.76*a)),y=74-68*a,d=-62+a*96;
+  h+=`<ellipse cx="0" cy="-6" rx="2.9" ry="7.2" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(d-34).toFixed(0)})"/>`+
+     `<ellipse cx="0" cy="-6" rx="2.6" ry="6.4" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(d+52).toFixed(0)})"/>`;}
+ return `<svg viewBox="-6 -8 40 90" aria-hidden="true"${f?' style="transform:scaleX(-1)"':""}>${h}</svg>`;};
+function hideVictory(){const el=$("vic");if(el&&!el.classList.contains("hide")){el.classList.add("hide");el.innerHTML="";}}
+function paintVictory(){
+ const T=tour,el=$("vic");if(!el)return;
+ if(!room||!T||T.mode!=="tournament"||!T.finished_at){vicShown=null;hideVictory();return;}
+ const id=room.id+":"+T.finished_at;
+ if(vicClosed===id)return;
+ const champ=(T.rank||[]).find(x=>Number(x.rank)===1);
+ if(!champ)return;                       /* เซิร์ฟเวอร์ยังไม่บอกผู้ชนะ ไม่เดาเอง */
+ const me=(T.rank||[]).find(x=>x.seat===mySeat),mine=!!me&&me.seat===champ.seat;
+ const sig=[id,champ.name,champ.stack,T.total,me?me.rank:"",IS_OWNER].join("|");
+ if(vicShown===sig)return;
+ let seen=true;try{seen=localStorage.getItem("pr_vic")===id;localStorage.setItem("pr_vic",id);}catch{seen=vicShown!==null;}
+ vicShown=sig;
+ const go=!seen&&!FX_SLOW;
+ hideWin();closePick();
+ let cf="";
+ if(go)for(let i=0;i<20;i++)cf+=`<i style="left:${(i*37+11)%100}%;animation-delay:${(.5+(i*7%20)*.09).toFixed(2)}s;animation-duration:${(2.8+(i*5%9)*.22).toFixed(2)}s;width:${6+i%4*2}px"></i>`;
+ el.innerHTML=`<div class="vcf">${cf}</div><div class="vin">
+  <div class="vrk">${LAUREL(0)}<b class="au">1</b><span class="au">RANK<small>/ ${F(T.total)} PLAYERS</small></span>${LAUREL(1)}</div>
+  <div class="vcup"><img src="img/cup.webp" width="666" height="390" alt="ถ้วยรางวัล"></div>
+  <div class="vnm"><div class="vav"><svg viewBox="0 0 36 22"><path d="M3 20 1 5l9 6 8-10 8 10 9-6-2 15Z"/></svg>${AV[champ.seat%AV.length]}</div>
+   <i>✦</i><b class="au">${esc(champ.name||("Seat "+(champ.seat+1)))}</b><i>✦</i></div>
+  <div class="vcd"><h3>${mine?"Congratulations! You Won":"Tournament Champion"}</h3>
+   <div class="n au">+<span id="vicN">0</span> <small>CHIPS</small></div>
+   <p>Total Winnings${!mine&&me&&me.rank?` · Your rank <b>#${Number(me.rank)} / ${F(T.total)}</b>`:""}</p></div>
+  <div class="vbt"><button type="button" class="pa" id="vAgain"${IS_OWNER?"":" disabled"}>${IS_OWNER?"▶ Play Again":"รอเจ้าของห้องเปิดรอบใหม่ จะย้ายให้เอง"}</button>
+   <button type="button" id="vBack">Back to Room</button><button type="button" id="vExit">Exit</button></div></div>`;
+ el.className="vic"+(go?" go":"");
+ if(go){setTimeout(()=>countUp($("vicN"),Number(champ.stack),900),1400);play("win");}
+ else countUp($("vicN"),Number(champ.stack),0);
+ $("vBack").onclick=()=>{vicClosed=id;hideVictory();};
+ $("vExit").onclick=()=>{vicClosed=id;hideVictory();$("lob").classList.remove("hide");paintLobbySeats();$("bLeave").click();};
+ $("vAgain").onclick=()=>{
+  /* เล่นใหม่ = เปิดห้องทัวร์นาเมนต์ใหม่ด้วยระบบเดิม คนเดิมย้ายตามมาเอง */
+  if(creating)return;
+  $("nmode").value="tournament";paintModeRow();
+  $("nbots").value=String(Math.min(5,(T.rank||[]).filter(x=>x.bot).length));
+  const rid=room.id;creating=true;
+  guard("vAgain",createRoom).finally(()=>{creating=false;disarmNew();
+   hideVictory();
+   if(room&&room.id===rid){vicClosed=id;$("lob").classList.remove("hide");paintLobbySeats();$("wn").style.display="";}});
+ };
 }
 
 /* ---------- ประวัติแฮนด์ ---------- */
@@ -2085,7 +2231,7 @@ async function enterTable(st){
  paintLobbySeats();
  if(tick)clearInterval(tick);
  tick=setInterval(()=>{doAdvance();},700);
- if(!window._clk)window._clk=setInterval(()=>{paintClock();paintPopupCountdown();paintNextNote();paintTour();
+ if(!window._clk)window._clk=setInterval(()=>{paintClock();paintNextNote();paintTour();
   if(nextInMs!==null&&nextInMs>0)nextInMs=Math.max(0,nextInMs-250);},250);
  localStorage.setItem("pr_room",room.id);localStorage.setItem("pr_code",room.code);
  setUrl("?r="+encodeURIComponent(room.code));
@@ -2231,7 +2377,8 @@ $("aNext").onclick=()=>guard("aNext",async()=>{
 $("aBet").onclick=()=>{const b=BX();if(!b)return;
  const open=b.classList.toggle("open");
  document.body.classList.toggle("betopen",open);
- $("aBet").textContent=open?"▼":"▲";};
+ $("aBet").textContent=open?"▼":"▲";
+ if(open)paintTri();else dropDrag();};
 /* ทัวร์นาเมนต์ใช้ชิปเริ่มต้น 10,000 ตายตัว */
 function paintModeRow(){
  const m=$("nmode"),k=$("nstack");if(!m||!k)return;
@@ -2371,60 +2518,172 @@ $("rq").addEventListener("click",e=>{
  const b=e.target.closest("button");
  if(!b||!legal||busyAct)return;
  const v=presetVal(b.dataset.p);
+ dropDrag();
  $("am").value=v;$("sl").value=v;
  if(legal.canBet)act("BET",v);
  else if(legal.canRaise)act("RAISE",v);
 });
 
-/* อีโมจิ */
-const EMO=["\u{1F600}","\u{1F602}","\u{1F60E}","\u{1F62E}","\u{1F621}","\u{1F44D}","\u{1F525}","\u{1F4B0}"];
-$("emol").innerHTML=EMO.map(x=>'<button type="button">'+x+"</button>").join("");
+/* สติ๊กเกอร์: ส่งเป็นรหัส s1-s6 ผ่านช่อง realtime เดิม */
+const EMO=[["s1","โมโห"],["s2","ขำลั่น"],["s3","เก๊กคิด"],["s4","ตกใจ"],["s5","ยิ้มมั่นใจ"],["s6","เซ็ง"]];
+const stkH=(k,alt)=>`<img src="img/${k}.webp" alt="${alt||""}" draggable="false">`;
+$("emol").innerHTML=EMO.map(x=>`<button type="button" class="stk-${x[0]}" data-e="${x[0]}">${stkH(x[0],x[1])}</button>`).join("");
 $("bEmo").onclick=()=>$("emol").classList.toggle("on");
 $("emol").addEventListener("click",e=>{
  const b=e.target.closest("button");if(!b)return;
  $("emol").classList.remove("on");
- const x=b.textContent;
+ const x=b.dataset.e;
  if(mySeat!==null)showEmoji(mySeat,x);
  if(chan)try{chan.send({type:"broadcast",event:"emo",payload:{seat:mySeat,e:x}});}catch{}
 });
 function showEmoji(seat,x){
  const el=fxSeat(seat),L=$("fx");
- if(!el||!L)return;
+ if(!el||!L||!EMO.some(k=>k[0]===x))return;   /* รับเฉพาะสติ๊กเกอร์ที่มีในชุด */
  const c=fxCenter(el);if(!c)return;
  const d=document.createElement("div");
- d.className="emo";d.textContent=x;
- d.style.transform="translate("+(c.x-16)+"px,"+(c.y-46)+"px)";
+ d.className="emo stk";d.innerHTML=stkH(x);
+ /* ที่นั่งริมจอ ขยับเข้ามาไม่ให้สติ๊กเกอร์ตกขอบ */
+ const px=Math.max(4,Math.min(L.clientWidth-96,c.x-46)),py=Math.max(24,c.y-78);
+ d.style.transform="translate("+px+"px,"+py+"px) scale(.3)";d.style.opacity="0";
  L.appendChild(d);
  requestAnimationFrame(()=>requestAnimationFrame(()=>{
-  d.style.transition="transform 1.4s cubic-bezier(.2,.8,.3,1),opacity 1.4s ease .3s";
-  d.style.transform="translate("+(c.x-16)+"px,"+(c.y-112)+"px) scale(1.35)";
-  d.style.opacity="0";
+  d.style.transition="transform .28s cubic-bezier(.2,1.4,.4,1),opacity .15s";
+  d.style.transform="translate("+px+"px,"+py+"px)";d.style.opacity="1";
  }));
- setTimeout(()=>d.remove(),1800);
+ setTimeout(()=>{d.style.transition="transform .5s ease,opacity .5s ease";
+  d.style.transform="translate("+px+"px,"+(py-22)+"px)";d.style.opacity="0";},2000);
+ setTimeout(()=>d.remove(),2600);
 }
 
 /* ---------- ปุ่มเดิมพัน ---------- */
-$("sl").oninput=()=>{$("am").value=$("sl").value;};
-$("am").oninput=()=>{$("sl").value=$("am").value;};
 function presetVal(p){
  if(!legal)return 0;
  const l=legal;
  const v=p==="max"?l.maxTo:Math.round((l.potTotal+l.toCall*2)*Number(p))+l.toCall;
  return Math.max(l.minTo,Math.min(l.maxTo,v));
 }
-/* ปุ่มสัดส่วนในแผงล่าง: กดทีเดียวลงเงินเลย ไม่ต้องไปกด BET/RAISE ซ้ำ
-   ถ้าตานี้ลงเงินไม่ได้ (ได้แค่ call) ก็แค่ตั้งตัวเลขไว้เหมือนเดิม */
-document.querySelectorAll(".pre button").forEach(b=>b.onclick=()=>{
- if(!legal||busyAct)return;
- const v=presetVal(b.dataset.p);
- $("am").value=v;$("sl").value=v;
- if(legal.canBet)act("BET",v);
- else if(legal.canRaise)act("RAISE",v);
-});
+/* ---------- แถบสามเหลี่ยม ----------
+   เป็นแค่ตัวเลือกยอด: ลาก = เปลี่ยนตัวเลขในเครื่องนี้ ปล่อย = ส่งผ่าน act() ตัวเดิม
+   เซิร์ฟเวอร์เป็นคนตรวจและตัดชิปเหมือนเดิม
+   ช่วงล่างละเอียดกว่าช่วงบน (ยกกำลังสอง) เพราะยอดที่ใช้บ่อยอยู่ใกล้ขั้นต่ำ */
+const TY0=212,TY1=24;              /* ตำแหน่งขั้นต่ำ / สูงสุด ในหน่วยของรูป */
+let drag=null;
+const turnKey=()=>hand&&room?[room.id,hand.hand_no,hand.street,hand.actor_seat,legal?legal.toCall+":"+legal.minTo+":"+legal.maxTo:""].join("|"):"";
+const betStep=()=>Math.max(1,Number(room&&room.small_blind)||1);
+function betClamp(v){const l=legal;return Math.max(l.minTo,Math.min(l.maxTo,Math.round(v)));}
+function triVal(t){
+ const l=legal;t=Math.max(0,Math.min(1,t));
+ if(t<=0)return l.minTo;if(t>=1)return l.maxTo;
+ const st=betStep();
+ return betClamp(Math.round((l.minTo+(l.maxTo-l.minTo)*t*t)/st)*st);
+}
+const triPos=v=>legal.maxTo>legal.minTo?Math.sqrt((betClamp(v)-legal.minTo)/(legal.maxTo-legal.minTo)):1;
+const triY=t=>TY0+(TY1-TY0)*t;
+function setBet(v){
+ v=betClamp(v);
+ if(Number($("am").value)!==v){$("am").value=v;$("sl").value=v;}
+ $("aR").textContent=(legal.canBet?"BET ":"RAISE ")+F(v);
+ paintTri();
+}
+let triSig="";
+function paintTri(){
+ if(!legal||!BX().classList.contains("open"))return;
+ const l=legal,v=betClamp(Number($("am").value)||l.minTo),y=triY(triPos(v));
+ const half=yy=>95*(245-yy)/240;
+ $("bV").textContent=F(v);
+ $("tdim").setAttribute("height",Math.max(0,y-11));
+ $("tbd").setAttribute("transform","translate(0 "+y+")");
+ $("tl").setAttribute("transform","translate("+(100-half(y)-3)+" "+y+")");
+ $("trr").setAttribute("transform","translate("+(100+half(y)+3)+" "+y+")");
+ const T=$("tri");
+ T.setAttribute("aria-valuemin",l.minTo);T.setAttribute("aria-valuemax",l.maxTo);T.setAttribute("aria-valuenow",v);
+ if(!drag)$("bH").textContent=v>=l.maxTo?"ALL-IN":"ลากแล้วปล่อย = ลงเงิน";
+ const sig=l.minTo+":"+l.maxTo+":"+l.potTotal+":"+l.toCall+":"+betStep();
+ if(sig===triSig)return;
+ triSig=sig;
+ let ln="",tx="";
+ for(let i=0;i<=8;i++){const yy=triY(i/8);ln+=`<rect y="${yy-.6}" width="200" height="1.2" fill="#fff" opacity="${i%2?.22:.5}"/>`;}
+ /* ตัวเลขช่วงบนอยู่ในสามเหลี่ยม ช่วงล่างที่แคบย้ายไปอยู่ข้างขวา ไม่ทับไพ่ในมือ */
+ [[1,"MAX "],[.75,""],[.5,""],[.25,""],[0,"MIN "]].forEach(([t,n])=>{
+  const yy=triY(t)+4,val=n+F(triVal(t));
+  tx+=t>.5?`<text x="100" y="${yy}" text-anchor="middle">${val}</text>`
+   :`<text x="${100+half(yy)+13}" y="${yy}">${val}</text>`;
+ });
+ const pv=presetVal("1"),pt=triPos(pv);
+ if(pv>l.minTo&&pt<.6){const yy=triY(pt);tx+=`<text class="g" x="${100-half(yy)-13}" y="${yy+4}" text-anchor="end">POT</text>`;}
+ $("tln").innerHTML=ln;$("ttx").innerHTML=tx;
+}
+/* เลิกลากโดยไม่ส่ง: หมดเวลา ตาเปลี่ยน หรือกดปุ่มอื่นไปแล้ว */
+function dropDrag(){
+ if(!drag)return;
+ const d=drag;drag=null;
+ BX().classList.remove("drag","off");
+ try{$("tri").releasePointerCapture(d.id);}catch{}
+}
+(function(){
+ const T=$("tri");
+ const at=e=>{const b=T.getBoundingClientRect(),y=(e.clientY-b.top)/b.height*250;return(TY0-y)/(TY0-TY1);};
+ /* ลากเลยปลายล่างลงไปอีก = เปลี่ยนใจ ปล่อยแล้วไม่ลงเงิน */
+ const away=e=>e.clientY>T.getBoundingClientRect().bottom+34;
+ function follow(e){
+  drag.off=away(e);
+  BX().classList.toggle("off",drag.off);
+  if(!drag.off)setBet(triVal(at(e)));
+  $("bH").textContent=drag.off?"ปล่อยเพื่อยกเลิก":(Number($("am").value)>=legal.maxTo?"ปล่อย = ALL-IN":"ปล่อย = ลงเงิน");
+ }
+ T.addEventListener("pointerdown",e=>{
+  if(drag||!legal||busyAct||!(legal.canBet||legal.canRaise)||(e.pointerType==="mouse"&&e.button!==0))return;
+  if(!hand||hand.complete||hand.actor_seat!==mySeat)return;
+  e.preventDefault();
+  drag={id:e.pointerId,key:turnKey(),y:e.clientY,at:Date.now(),moved:false,off:false};
+  try{T.setPointerCapture(e.pointerId);}catch{}
+  BX().classList.add("drag");follow(e);
+ });
+ T.addEventListener("pointermove",e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  if(Math.abs(e.clientY-drag.y)>5)drag.moved=true;
+  follow(e);
+ });
+ /* ใช้ pointerup อย่างเดียว ไม่ฟัง touchend ด้วย จึงไม่มีทางส่งซ้ำ */
+ T.addEventListener("pointerup",e=>{
+  if(!drag||e.pointerId!==drag.id)return;
+  follow(e);
+  const d=drag,v=betClamp(Number($("am").value));
+  dropDrag();
+  const ok=legal&&!busyAct&&hand&&!hand.complete&&hand.actor_seat===mySeat&&d.key===turnKey();
+  /* แตะแวบเดียวไม่ได้ลาก แค่ตั้งยอดไว้ก่อน กันนิ้วโดนพลาด */
+  if(!ok||d.off||(!d.moved&&Date.now()-d.at<220)){if(legal)paintTri();return;}
+  if(legal.canBet)act("BET",v);else if(legal.canRaise)act("RAISE",v);
+ });
+ const stop=e=>{if(drag&&e.pointerId===drag.id){dropDrag();if(legal)paintTri();}};
+ T.addEventListener("pointercancel",stop);T.addEventListener("lostpointercapture",stop);
+ T.addEventListener("contextmenu",e=>e.preventDefault());
+ T.addEventListener("keydown",e=>{
+  const k={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];
+  if(!k||!legal||drag)return;
+  e.preventDefault();nudge(k);
+ });
+ /* ปุ่ม + − ปรับทีละบอดเล็ก กดค้างไล่ต่อเนื่อง แล้วกด BET/RAISE ที่แถบล่างเพื่อลงเงิน */
+ function nudge(k,m=1){
+  if(!legal||busyAct||drag)return;
+  const st=betStep()*m,v=Number($("am").value)||legal.minTo;
+  setBet(k>0?(Math.floor(v/st)+1)*st:(Math.ceil(v/st)-1)*st);
+ }
+ [["bPl",1],["bMi",-1]].forEach(([id,k])=>{
+  const b=$(id);let t=null,n=0;
+  const end=()=>{clearTimeout(t);t=null;};
+  b.addEventListener("pointerdown",e=>{e.preventDefault();end();n=0;nudge(k);
+   const loop=()=>{n++;nudge(k,n>24?10:n>10?4:1);t=setTimeout(loop,85);};
+   t=setTimeout(loop,420);});
+  ["pointerup","pointercancel","pointerleave"].forEach(x=>b.addEventListener(x,end));
+  b.addEventListener("click",e=>{if(e.detail===0)nudge(k);});   /* กดด้วยคีย์บอร์ด */
+ });
+})();
 let actLock=0;
 async function act(type,amount){
  if(busyAct||Date.now()<actLock)return;
  actLock=Date.now()+700;
+ dropDrag();
  busyAct=true;renderActions();
  try{applyState(await call("act",{room_id:room.id,action:type,amount}));}
  catch(e){log("ส่งคำสั่งไม่สำเร็จ: "+esc(e.message),"e");scheduleSync(50);}
