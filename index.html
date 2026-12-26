@@ -925,6 +925,10 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
 .vcd .n small{font-size:.55em}
 .vcd p{margin:7px 0 0;padding-top:7px;border-top:1px solid #d5a84a44;font-size:14px;color:#c3cdca}
 .vcd p b{color:#fff}
+.vlv{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:14px;font-size:13px;color:#c3cdca}
+.vlv span{flex:0 0 100%}
+.vlv button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid #d5a84a66;background:#101316;color:#f6ead0;font-size:13px;font-weight:800}
+.vlv button.on{background:#d5a84a;color:#241a08;border-color:#ffe9a8}
 .vbt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .vbt button{min-height:50px;border-radius:13px;border:1.5px solid #d5a84a;background:linear-gradient(#24282c,#101316);color:#f6ead0;font-size:15px;font-weight:800}
 .vbt .pa{grid-column:1/-1;background:linear-gradient(#ffe9a8,#d39b36);color:#241a08;font-size:17px;font-weight:900}
@@ -937,7 +941,7 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
 .vic.go .vrk{animation:vDown .45s ease .8s both}
 .vic.go .vnm{animation:vUp .4s ease 1.1s both}
 .vic.go .vcd{animation:vUp .4s ease 1.35s both}
-.vic.go .vbt{animation:vUp .4s ease 1.7s both}
+.vic.go .vlv,.vic.go .vbt{animation:vUp .4s ease 1.7s both}
 @keyframes vFade{from{opacity:0}}
 @keyframes vUp{from{opacity:0;transform:translateY(16px)}}
 @keyframes vDown{from{opacity:0;transform:translateY(-26px)}}
@@ -945,7 +949,7 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
 @keyframes vFall{0%{opacity:0;transform:translateY(0) rotate(0)}8%{opacity:1}85%{opacity:1}100%{opacity:0;transform:translateY(104vh) rotate(620deg)}}
 @media (orientation:landscape) and (max-height:560px){
  .vin{width:min(760px,100%);display:grid;grid-template-columns:1fr 1.1fr;column-gap:22px;align-items:center}
- .vrk{grid-area:1/1}.vcup{grid-area:2/1/5/2;margin:0}.vnm{grid-area:1/2}.vcd{grid-area:2/2;margin-top:26px}.vbt{grid-area:3/2;margin-top:11px}
+ .vrk{grid-area:1/1}.vcup{grid-area:2/1/6/2;margin:0}.vnm{grid-area:1/2}.vcd{grid-area:2/2;margin-top:26px}.vlv{grid-area:3/2;margin-top:8px}.vlv span{flex:0 0 auto}.vlv button{min-height:34px}.vbt{grid-area:4/2;margin-top:8px}
  .vrk>b{font-size:48px}.vrk span{font-size:21px}.vrk span small{font-size:12px}.vrk svg{height:46px;width:24px}
  .vbt button{min-height:42px}.vcd{padding:25px 12px 9px}.vcd .n{font-size:30px}.vav{width:44px;height:44px;font-size:24px}.vnm b{font-size:21px}
 }
@@ -956,7 +960,7 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
 <body>
 <div class="app">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="kr0" transform="translate(9.0 8)" d="M19 22.8V27H0.5V23.4L9.3 14.1Q10.6 12.6 11.3 11.5Q12.1 10.4 12.4 9.5Q12.8 8.6 12.8 7.8Q12.8 6.6 12.4 5.7Q12 4.8 11.2 4.3Q10.4 3.8 9.2 3.8Q8 3.8 7.1 4.4Q6.3 5 5.8 6.1Q5.3 7.1 5.3 8.5H0Q0 6.1 1.1 4.1Q2.3 2.1 4.4 0.9Q6.5 -0.3 9.3 -0.3Q12.2 -0.3 14.1 0.6Q16.1 1.5 17.1 3.2Q18.1 4.9 18.1 7.3Q18.1 8.6 17.7 9.9Q17.2 11.2 16.5 12.4Q15.7 13.7 14.6 14.9Q13.5 16.2 12.1 17.6L7.4 22.8Z"/><path id="kr1" transform="translate(9.1 8)" d="M6.1 11.2H9Q10.4 11.2 11.3 10.7Q12.1 10.3 12.6 9.4Q13 8.5 13 7.4Q13 6.4 12.6 5.6Q12.2 4.8 11.4 4.3Q10.6 3.8 9.3 3.8Q8.4 3.8 7.5 4.2Q6.7 4.6 6.2 5.3Q5.7 6 5.7 7H0.4Q0.4 4.8 1.5 3.2Q2.7 1.5 4.8 0.6Q6.8 -0.3 9.2 -0.3Q11.9 -0.3 14 0.5Q16 1.4 17.2 3.1Q18.3 4.8 18.3 7.3Q18.3 8.6 17.7 9.8Q17.2 11 16.1 12Q15 12.9 13.4 13.5Q11.8 14 9.8 14H6.1ZM6.1 15.3V12.5H9.8Q12 12.5 13.7 13Q15.4 13.5 16.5 14.4Q17.6 15.4 18.2 16.6Q18.8 17.9 18.8 19.4Q18.8 21.3 18.1 22.8Q17.3 24.3 16 25.3Q14.7 26.3 13 26.8Q11.3 27.4 9.2 27.4Q7.5 27.4 5.9 26.9Q4.2 26.4 2.9 25.5Q1.6 24.5 0.8 23.1Q0 21.6 0 19.6H5.3Q5.3 20.7 5.9 21.5Q6.4 22.3 7.3 22.7Q8.2 23.2 9.3 23.2Q10.6 23.2 11.5 22.7Q12.5 22.3 12.9 21.4Q13.4 20.5 13.4 19.4Q13.4 17.9 12.9 17Q12.4 16.1 11.4 15.7Q10.4 15.3 9 15.3Z"/><path id="kr2" transform="translate(8.7 8)" d="M19.7 16.9V21.1H0.3L0 17.9L11.2 0.1H15.5L10.9 7.7L5.3 16.9ZM16.6 0.1V27H11.3V0.1Z"/><path id="kr3" transform="translate(9.4 8)" d="M4.9 14.7 0.7 13.7 2.2 0.1H17.3V4.4H6.6L5.9 10.3Q6.5 10 7.6 9.7Q8.6 9.3 10 9.3Q12 9.3 13.5 9.9Q15 10.5 16.1 11.7Q17.1 12.9 17.7 14.5Q18.2 16.2 18.2 18.4Q18.2 20.2 17.7 21.8Q17.1 23.4 16 24.7Q14.9 25.9 13.2 26.6Q11.5 27.4 9.1 27.4Q7.4 27.4 5.8 26.9Q4.1 26.3 2.9 25.3Q1.6 24.3 0.8 22.8Q0 21.4 0 19.5H5.3Q5.4 20.7 5.9 21.5Q6.4 22.3 7.2 22.8Q8 23.2 9.1 23.2Q10.1 23.2 10.8 22.8Q11.6 22.4 12 21.7Q12.5 21 12.7 20.1Q12.9 19.2 12.9 18.1Q12.9 17 12.6 16.1Q12.4 15.2 11.8 14.6Q11.3 13.9 10.5 13.6Q9.6 13.2 8.5 13.2Q7.1 13.2 6.3 13.7Q5.5 14.1 4.9 14.7Z"/><path id="kr4" transform="translate(9.2 8)" d="M13.7 -0.2H14.5V4H14.2Q12.1 4 10.5 4.7Q8.8 5.3 7.7 6.4Q6.5 7.6 5.9 9.2Q5.3 10.9 5.3 12.9V17.4Q5.3 18.8 5.6 19.9Q5.9 21 6.4 21.7Q7 22.5 7.7 22.8Q8.5 23.2 9.4 23.2Q10.3 23.2 11 22.8Q11.7 22.4 12.2 21.8Q12.7 21.1 13 20.2Q13.3 19.3 13.3 18.2Q13.3 17.1 13 16.2Q12.7 15.2 12.2 14.6Q11.7 13.9 10.9 13.5Q10.2 13.1 9.3 13.1Q8 13.1 7.1 13.7Q6.1 14.3 5.6 15.2Q5 16.1 5 17.1L3.4 16.1Q3.4 14.7 4 13.4Q4.5 12.1 5.5 11.1Q6.5 10.1 7.8 9.6Q9.2 9 10.9 9Q12.8 9 14.3 9.7Q15.7 10.4 16.7 11.7Q17.6 13 18.1 14.6Q18.6 16.2 18.6 18.1Q18.6 20.1 17.9 21.8Q17.3 23.4 16.1 24.7Q14.9 26 13.3 26.7Q11.6 27.4 9.5 27.4Q7.4 27.4 5.6 26.6Q3.9 25.8 2.6 24.4Q1.4 22.9 0.7 21Q0 19 0 16.7V14.6Q0 11.4 1 8.7Q1.9 5.9 3.7 4Q5.5 2 8 0.9Q10.6 -0.2 13.7 -0.2Z"/><path id="kr5" transform="translate(9.0 8)" d="M19 0.1V2.9L8.6 27H3L13.4 4.2H0V0.1Z"/><path id="kr6" transform="translate(9.3 8)" d="M18.3 19.6Q18.3 22.2 17.1 23.9Q15.9 25.6 13.8 26.5Q11.8 27.4 9.2 27.4Q6.6 27.4 4.5 26.5Q2.4 25.6 1.2 23.9Q0 22.2 0 19.6Q0 17.9 0.7 16.5Q1.4 15.2 2.6 14.2Q3.8 13.2 5.5 12.6Q7.2 12.1 9.1 12.1Q11.8 12.1 13.8 13Q15.9 14 17.1 15.7Q18.3 17.3 18.3 19.6ZM12.9 19.3Q12.9 18 12.4 17.1Q12 16.2 11.1 15.7Q10.3 15.3 9.1 15.3Q8 15.3 7.1 15.7Q6.3 16.2 5.8 17.1Q5.3 18 5.3 19.3Q5.3 20.5 5.8 21.4Q6.3 22.3 7.2 22.7Q8 23.2 9.2 23.2Q10.3 23.2 11.1 22.7Q12 22.3 12.4 21.4Q12.9 20.5 12.9 19.3ZM17.7 7.2Q17.7 9.3 16.6 10.8Q15.5 12.4 13.6 13.3Q11.6 14.2 9.2 14.2Q6.7 14.2 4.7 13.3Q2.8 12.4 1.7 10.8Q0.6 9.3 0.6 7.2Q0.6 4.8 1.7 3.1Q2.8 1.4 4.7 0.5Q6.7 -0.3 9.1 -0.3Q11.6 -0.3 13.6 0.5Q15.5 1.4 16.6 3.1Q17.7 4.8 17.7 7.2ZM12.4 7.4Q12.4 6.3 12 5.5Q11.6 4.7 10.9 4.3Q10.2 3.8 9.1 3.8Q8.1 3.8 7.4 4.3Q6.7 4.7 6.3 5.5Q5.9 6.3 5.9 7.4Q5.9 8.5 6.3 9.4Q6.7 10.2 7.4 10.6Q8.1 11.1 9.2 11.1Q10.2 11.1 10.9 10.6Q11.6 10.2 12 9.4Q12.4 8.5 12.4 7.4Z"/><path id="kr7" transform="translate(9.4 8)" d="M4 22.9H4.4Q6.6 22.9 8.2 22.4Q9.8 21.9 10.8 20.8Q11.9 19.8 12.4 18.3Q12.9 16.8 12.9 14.8V9.7Q12.9 8.3 12.6 7.2Q12.3 6.1 11.8 5.3Q11.3 4.6 10.6 4.2Q9.9 3.8 9 3.8Q8.1 3.8 7.5 4.3Q6.8 4.7 6.3 5.5Q5.8 6.2 5.6 7.2Q5.3 8.1 5.3 9.1Q5.3 10.2 5.6 11.1Q5.8 12 6.3 12.8Q6.8 13.5 7.5 13.9Q8.2 14.3 9.2 14.3Q10.1 14.3 10.9 13.9Q11.6 13.6 12.2 13Q12.7 12.4 13 11.7Q13.3 11 13.3 10.2L15 11.2Q15 12.5 14.5 13.7Q13.9 15 12.9 16Q11.9 17 10.6 17.7Q9.3 18.3 7.9 18.3Q6 18.3 4.5 17.6Q3.1 16.9 2 15.6Q1 14.4 0.5 12.8Q0 11.1 0 9.2Q0 7.2 0.6 5.5Q1.3 3.8 2.5 2.5Q3.7 1.2 5.3 0.4Q7 -0.3 9.1 -0.3Q11.1 -0.3 12.8 0.5Q14.5 1.3 15.7 2.7Q16.9 4.2 17.6 6.2Q18.2 8.2 18.2 10.7V12.5Q18.2 15.1 17.6 17.4Q17.1 19.7 16 21.5Q14.8 23.3 13.2 24.6Q11.5 25.9 9.3 26.6Q7.2 27.3 4.5 27.3H4Z"/><path id="kr8" transform="translate(4.0 8)" d="M10.6 0V27H5.8V6.1L0 8.2V4L10.1 0ZM29 11.2V15.8Q29 18.9 28.4 21.1Q27.8 23.2 26.7 24.6Q25.6 26 24.1 26.7Q22.6 27.4 20.8 27.4Q19.3 27.4 18 27Q16.7 26.5 15.7 25.6Q14.7 24.8 14 23.4Q13.2 22 12.9 20.2Q12.5 18.3 12.5 15.8V11.2Q12.5 8.1 13.1 5.9Q13.7 3.8 14.8 2.4Q15.9 1 17.4 0.3Q18.9 -0.3 20.7 -0.3Q22.2 -0.3 23.5 0.1Q24.7 0.5 25.8 1.4Q26.8 2.3 27.5 3.6Q28.2 5 28.6 6.9Q29 8.7 29 11.2ZM24.2 16.5V10.4Q24.2 9 24 7.9Q23.9 6.8 23.6 6Q23.3 5.3 22.9 4.8Q22.5 4.3 21.9 4.1Q21.4 3.8 20.7 3.8Q19.9 3.8 19.3 4.2Q18.6 4.6 18.2 5.3Q17.8 6.1 17.5 7.4Q17.3 8.6 17.3 10.4V16.5Q17.3 18 17.5 19.1Q17.6 20.2 17.9 21Q18.2 21.8 18.6 22.3Q19 22.8 19.6 23Q20.1 23.2 20.8 23.2Q21.6 23.2 22.2 22.8Q22.8 22.5 23.3 21.7Q23.7 20.9 23.9 19.6Q24.2 18.4 24.2 16.5Z"/><path id="kr9" transform="translate(9.4 8)" d="M12.6 18.7V0H18.1V18.7Q18.1 21.4 16.9 23.4Q15.7 25.3 13.7 26.3Q11.6 27.4 9.1 27.4Q6.4 27.4 4.4 26.5Q2.3 25.6 1.2 23.7Q0 21.9 0 19.1H5.6Q5.6 20.5 6 21.4Q6.4 22.3 7.2 22.7Q8 23 9.1 23Q10.1 23 10.9 22.5Q11.7 22 12.1 21.1Q12.6 20.1 12.6 18.7Z"/><path id="kr10" transform="translate(7.0 8)" d="M15.5 23 22.8 28.8 19.3 31.8 12.1 26ZM23 12.9V14.1Q23 17.2 22.2 19.7Q21.4 22.1 19.8 23.8Q18.3 25.6 16.2 26.5Q14.1 27.4 11.5 27.4Q9 27.4 6.9 26.5Q4.8 25.6 3.2 23.8Q1.7 22.1 0.8 19.7Q0 17.2 0 14.1V12.9Q0 9.8 0.8 7.3Q1.7 4.9 3.2 3.2Q4.7 1.4 6.8 0.5Q9 -0.4 11.5 -0.4Q14.1 -0.4 16.2 0.5Q18.3 1.4 19.8 3.2Q21.3 4.9 22.2 7.3Q23 9.8 23 12.9ZM17.4 14.1V12.8Q17.4 10.7 17 9Q16.6 7.4 15.8 6.3Q15.1 5.2 14 4.6Q12.9 4.1 11.5 4.1Q10.1 4.1 9 4.6Q7.9 5.2 7.2 6.3Q6.4 7.4 6 9Q5.6 10.7 5.6 12.8V14.1Q5.6 16.3 6 17.9Q6.4 19.6 7.2 20.7Q7.9 21.8 9 22.4Q10.1 23 11.5 23Q12.9 23 14 22.4Q15.1 21.8 15.9 20.7Q16.6 19.6 17 17.9Q17.4 16.3 17.4 14.1Z"/><path id="kr11" transform="translate(7.5 8)" d="M5.6 0V27H0V0ZM21.7 0 11 13.3 4.9 20 3.9 14.7 8 9 14.9 0ZM15.4 27 7.5 14.5 11.6 11.1 22 27Z"/><path id="kr12" transform="translate(6.5 8)" d="M12.6 4.6 5.6 27H-0L9.5 0H13.1ZM18.4 27 11.4 4.6 10.8 0H14.4L24 27ZM18.1 16.9V21.3H4.5V16.9Z"/><path id="ks0" d="M50 4C57 20 93 39 93 62C93 75 84 82 74 82C65 82 58 77 54 69C55 81 59 90 69 96H31C41 90 45 81 46 69C42 77 35 82 26 82C16 82 7 75 7 62C7 39 43 20 50 4Z"/><path id="ks1" d="M50 91C43 80 7 60 7 33C7 18 18 9 30 9C40 9 47 15 50 24C53 15 60 9 70 9C82 9 93 18 93 33C93 60 57 80 50 91Z"/><path id="ks2" d="M50 3C58 20 70 37 85 50C70 63 58 80 50 97C42 80 30 63 15 50C30 37 42 20 50 3Z"/><path id="ks3" d="M50 4A21 21 0 0 1 66 39A21 21 0 1 1 54 66C55 80 59 90 69 96H31C41 90 45 80 46 66A21 21 0 1 1 34 39A21 21 0 0 1 50 4Z"/></defs></svg>
- <header class="top" data-build="20261226-2058">
+ <header class="top" data-build="20261226-2113">
   <div class="tl"><div class="brand">&#9824; POKER <span>ROOM</span></div>
    <span class="code">Room <b id="rc">—</b></span></div>
   <div class="r">
@@ -1040,7 +1044,7 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-2058</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-2113</span></div>
 
  <div class="who"><label>คุณคือใคร <span class="obadge">เจ้าของห้อง</span></label>
   <input id="nm" type="hidden" maxlength="18" placeholder="ชื่อของคุณ">
@@ -1059,13 +1063,19 @@ body.owner .p:not(.empty):not(.me){cursor:pointer}
   <div class="f" style="flex:1;min-width:132px"><label>โหมดเกม</label>
    <select id="nmode">
     <option value="cash" selected>เกมปกติ — ซื้อชิปใหม่ได้</option>
-    <option value="tournament">ทัวร์นาเมนต์ — บอดขึ้นทุก 12 นาที</option>
+    <option value="tournament">ทัวร์นาเมนต์ — บอดขึ้นตามเวลา</option>
    </select></div>
   <div class="f" style="flex:1;min-width:132px"><label>ชิปเริ่มต้นต่อคน</label>
    <select id="nstack">
     <option value="1000">1,000 ชิป</option>
     <option value="5000">5,000 ชิป</option>
     <option value="10000" selected>10,000 ชิป</option>
+   </select></div>
+  <div class="f" id="nlevelF" style="flex:1;min-width:132px;display:none"><label>เวลาขึ้นบอด (ทัวร์)</label>
+   <select id="nlevel">
+    <option value="5">ทุก 5 นาที</option>
+    <option value="10" selected>ทุก 10 นาที</option>
+    <option value="12">ทุก 12 นาที</option>
    </select></div>
   <button class="pri" id="bNew" style="min-height:44px">สร้างห้อง &#9654;</button>
  </div>
@@ -2141,11 +2151,15 @@ function paintVictory(){
   <div class="vcd"><h3>${mine?"Congratulations! You Won":"Tournament Champion"}</h3>
    <div class="n au">+<span id="vicN">0</span> <small>CHIPS</small></div>
    <p>Total Winnings${!mine&&me&&me.rank?` · Your rank <b>#${Number(me.rank)} / ${F(T.total)}</b>`:""}</p></div>
+  ${IS_OWNER?`<div class="vlv" id="vLv"><span>รอบใหม่ บอดขึ้นทุก</span>${["5","10","12"].map(m=>`<button type="button" data-m="${m}"${$("nlevel").value===m?' class="on"':""}>${m} นาที</button>`).join("")}</div>`:""}
   <div class="vbt"><button type="button" class="pa" id="vAgain"${IS_OWNER?"":" disabled"}>${IS_OWNER?"▶ Play Again":"รอเจ้าของห้องเปิดรอบใหม่ จะย้ายให้เอง"}</button>
    <button type="button" id="vBack">Back to Room</button><button type="button" id="vExit">Exit</button></div></div>`;
  el.className="vic"+(go?" go":"");
  if(go){setTimeout(()=>countUp($("vicN"),Number(champ.stack),900),1400);play("win");}
  else countUp($("vicN"),Number(champ.stack),0);
+ if($("vLv"))$("vLv").onclick=e=>{const b=e.target.closest("button[data-m]");if(!b)return;
+  $("nlevel").value=b.dataset.m;localStorage.setItem("pr_lv",b.dataset.m);
+  $("vLv").querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));};
  $("vBack").onclick=()=>{vicClosed=id;hideVictory();};
  $("vExit").onclick=()=>{vicClosed=id;hideVictory();$("lob").classList.remove("hide");paintLobbySeats();$("bLeave").click();};
  $("vAgain").onclick=()=>{
@@ -2373,12 +2387,16 @@ async function createRoom(){
   const{data,error}=await sb.rpc("poker_set_mode",{p_token:TOKEN,p_room:st.room.id,p_mode:"tournament"});
   if(error||!data||data.ok!==true)
    throw new Error("ตั้งโหมดทัวร์นาเมนต์ไม่สำเร็จ: "+((data&&data.error)||(error&&error.message)||""));
+  const q=await sb.rpc("poker_set_level_minutes",{p_token:TOKEN,p_room:st.room.id,p_minutes:Number($("nlevel").value)||10});
+  if(q.error||!q.data||q.data.ok!==true)
+   throw new Error("ตั้งเวลาขึ้นบอดไม่สำเร็จ: "+((q.data&&q.data.error)||(q.error&&q.error.message)||""));
   st.room.small_blind=50;st.room.big_blind=100;st.room.starting_stack=10000;
  }
  await enterTable(st);
  $("wn").style.display="";
  $("wn").innerHTML=`<b>สร้างห้องแล้ว รหัส ${esc(room.code)}</b><br>`+
-  `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}<br>`+
+  `ชิปเริ่มต้นคนละ ${F(room.starting_stack)} · บอด ${F(room.small_blind)}/${F(room.big_blind)}`+
+  (mode==="tournament"?` · ขึ้นทุก ${$("nlevel").value} นาที`:"")+`<br>`+
   `ส่งรหัสนี้ให้เพื่อน หรือกดปุ่ม <b>Invite</b> ด้านบนเพื่อคัดลอกลิงก์`;
  if(moved)banner("NEW ROOM","เพื่อนที่เปิดหน้าเกมค้างไว้จะตามมาเอง",3200,"");
 }
@@ -2482,9 +2500,13 @@ function paintModeRow(){
  const m=$("nmode"),k=$("nstack");if(!m||!k)return;
  const t=m.value==="tournament";
  k.disabled=t;
+ const lv=$("nlevelF");if(lv)lv.style.display=t?"":"none";
  if(t)k.value="10000";
  k.title=t?"ทัวร์นาเมนต์กำหนดไว้ที่ 10,000 ชิป":"";
 }
+/* จำเวลาที่เจ้าของเลือกครั้งล่าสุดไว้ */
+{const v=localStorage.getItem("pr_lv");if(["5","10","12"].includes(v))$("nlevel").value=v;
+ $("nlevel").onchange=()=>localStorage.setItem("pr_lv",$("nlevel").value);}
 if($("nmode")){$("nmode").onchange=paintModeRow;paintModeRow();}
 
 $("bSnd").onclick=()=>{SND=!SND;localStorage.setItem("pr_snd",SND?"1":"0");paintSndBtn();};
