@@ -841,7 +841,7 @@ body.atable .emoq{display:block}
 </head>
 <body>
 <div class="app">
- <header class="top" data-build="20261222-2046">
+ <header class="top" data-build="20261226-1142">
   <div class="brand">&#9824; POKER <span>ROOM</span></div>
   <div class="r"><span class="code">ROOM <b id="rc">—</b></span>
    <button id="bHist" class="hbtn">&#9201; ประวัติแฮนด์</button>
@@ -903,7 +903,7 @@ body.atable .emoq{display:block}
 <div class="lob" id="lob"><div class="lc">
  <h1>&#9824; POKER ROOM <span>ONLINE</span></h1>
  <p>TEXAS HOLD'EM · NO-LIMIT · กฎตัดสินที่เซิร์ฟเวอร์</p>
- <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261222-2046</span></div>
+ <div><span class="stx" id="x2">server —</span><span class="stx" id="x3">realtime —</span><span class="stx ownly" id="x4">build 20261226-1142</span></div>
 
  <div class="row" style="margin-top:16px">
   <div class="f" style="flex:1;min-width:190px"><label>ใส่ชื่อของคุณ<span class="obadge">เจ้าของห้อง</span></label>
@@ -1317,9 +1317,8 @@ async function doAdvance(){
  if(!room||syncing)return;
  /* กำลังเลือกว่าจะโชว์ไพ่ใบไหนอยู่ ยังไม่แจกมือใหม่ จะได้มีเวลาตัดสินใจ */
  {const w=document.getElementById("pick");if(w&&!w.classList.contains("hide"))return;}
- /* ให้เวลาดูผลให้ครบก่อน ทุกเครื่องนับเท่ากันเพราะอิงผลมือเดียวกัน
-    ระหว่างรอยังซิงก์สถานะตามปกติ แค่ไม่สั่งแจกมือใหม่ */
- if(hand&&hand.complete&&showLeftMs()>0){doSync();return;}
+ /* จังหวะแจกมือใหม่ให้เซิร์ฟเวอร์คุมอย่างเดียว (หมอบหมด 3 วิ · วัดไพ่ 5 วิ)
+    ถ้าฝั่งเครื่องหน่วงเองด้วยจะกลายเป็นหน่วงซ้อนกัน และแต่ละเครื่องนับไม่ตรงกัน */
  syncing=true;
  try{applyState(await call("advance",{room_id:room.id}));}
  catch(e){/* เงียบไว้ ไม่รบกวนจอ */}
